@@ -14,6 +14,7 @@ flowchart TD
     https___humphries_tech_phase_Budget["«Finance»\nBudget"]
     https___humphries_tech_phase_Capability["«Planning and Investment»\nCapability"]
     https___humphries_tech_phase_Claim["«Evidence and Research»\nClaim"]
+    https___humphries_tech_phase_Condition["«Planning and Investment»\nCondition"]
     https___humphries_tech_phase_Constraint["«Planning and Investment»\nConstraint"]
     https___humphries_tech_phase_Contingency["«Finance»\nContingency"]
     https___humphries_tech_phase_Control["«Control»\nControl"]
@@ -48,11 +49,12 @@ flowchart TD
     https___humphries_tech_phase_Asset --&gt;|"extends"| https___humphries_tech_phase_Element
     https___humphries_tech_phase_Asset --&gt;|"extends"| https___humphries_tech_phase_Time
     https___humphries_tech_phase_Benefit --&gt;|"extends"| https___humphries_tech_phase_Element
-    https___humphries_tech_phase_Budget --&gt;|"extends"| https___humphries_tech_phase_Constraint
+    https___humphries_tech_phase_Budget --&gt;|"extends"| https___humphries_tech_phase_Condition
     https___humphries_tech_phase_Budget --&gt;|"extends"| https___humphries_tech_phase_Time
     https___humphries_tech_phase_Capability --&gt;|"extends"| https___humphries_tech_phase_Element
     https___humphries_tech_phase_Claim --&gt;|"extends"| https___humphries_tech_phase_Element
-    https___humphries_tech_phase_Constraint --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Condition --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Constraint --&gt;|"extends"| https___humphries_tech_phase_Condition
     https___humphries_tech_phase_Contingency --&gt;|"extends"| https___humphries_tech_phase_Cost
     https___humphries_tech_phase_Contingency --&gt;|"extends"| https___humphries_tech_phase_Time
     https___humphries_tech_phase_Control --&gt;|"extends"| https___humphries_tech_phase_Element

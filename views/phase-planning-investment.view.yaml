@@ -5,6 +5,9 @@ nodes:
 - id: "https://humphries.tech/phase#Capability"
   type_iri: Planning and Investment
   label: Capability
+- id: "https://humphries.tech/phase#Condition"
+  type_iri: Planning and Investment
+  label: Condition
 - id: "https://humphries.tech/phase#Constraint"
   type_iri: Planning and Investment
   label: Constraint
@@ -23,4 +26,8 @@ nodes:
 - id: "https://humphries.tech/phase#Programme"
   type_iri: Planning and Investment
   label: Programme
-edges: []
+edges:
+- id: "https://humphries.tech/phase#Constraint>https://humphries.tech/phase#Condition"
+  type_iri: extends
+  source: "https://humphries.tech/phase#Constraint"
+  target: "https://humphries.tech/phase#Condition"

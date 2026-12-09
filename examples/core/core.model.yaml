@@ -1,4 +1,4 @@
-# The core. De minimis: one element for each of the 29 core classes, joined into one story, using every core property and reference. Written in the core alone.
+# The core. De minimis: one element for each of the 30 core classes, joined into one story, using every core property and reference. Written in the core alone.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-core
 schemas:
@@ -14,7 +14,7 @@ elements:
   - {id: intervention, type: Intervention, properties: {name: ["Weekend clinics"]}, references: {remediates: [problem]}}
   - {id: programme, type: Programme, properties: {name: ["Brackenshire joint care programme"]}, references: {hasProject: [project], delivers: [strategy, intervention], hasOutcome: [outcome], hasMilestone: [milestone], hasOption: [option-buy, option-build], dependsOn: [programme-workforce], addresses: [need], limitedBy: [constraint], incurs: [cost-team], ownedBy: [owner]}}
   - {id: programme-workforce, type: Programme, properties: {name: ["Brackenshire therapy workforce programme"]}}
-  - {id: option-buy, type: Option, properties: {name: ["Buy a triage service"], status: ["preferred"]}, references: {incurs: [cost-licence], yields: [benefit], uses: [capability], limitedBy: [constraint]}}
+  - {id: option-buy, type: Option, properties: {name: ["Buy a triage service"], status: ["preferred"]}, references: {incurs: [cost-licence], yields: [benefit], uses: [capability], limitedBy: [constraint, condition-staff], favouredBy: [condition-online], changes: [condition-gp]}}
   - {id: option-build, type: Option, properties: {name: ["Build triage into the existing booking system"], status: ["rejected"]}}
   - {id: outcome, type: Outcome, properties: {name: ["People are seen sooner"]}, references: {leadsTo: [outcome-work], yields: [benefit]}}
   - {id: outcome-work, type: Outcome, properties: {name: ["Fewer days off work with joint pain"]}}
@@ -22,7 +22,10 @@ elements:
   - {id: cost-licence, type: Cost, properties: {name: ["Triage service licence"], amount: ["£80,000 a year"]}}
   - {id: cost-team, type: Cost, properties: {name: ["Programme team"], amount: ["£250,000 over two years"]}}
   - {id: capability, type: Capability, properties: {name: ["Triage of self-referrals"]}, references: {realisedBy: [system], incurs: [cost-licence]}}
-  - {id: constraint, type: Constraint, properties: {name: ["No new capital before 2028"]}}
+  - {id: condition-online, type: Condition, properties: {name: ["Most residents already book appointments online"]}}
+  - {id: condition-staff, type: Condition, properties: {name: ["Clinic staff have had three new systems in two years"]}}
+  - {id: condition-gp, type: Condition, properties: {name: ["Clinics take referrals only from a GP"]}}
+  - {id: constraint, type: Constraint, properties: {name: ["No new capital before 2028"], description: ["Typed with the deprecated class, which the example keeps until the class is removed."]}}
   - {id: milestone, type: Milestone, properties: {name: ["Self-referral open countywide"], date: ["2027-09"]}}
   - {id: project, type: Project, properties: {name: ["Triage service rollout"]}, references: {produces: [output], delivers: [system], hasMilestone: [milestone], hasOption: [option-buy], incurs: [cost-team], ownedBy: [owner]}}
   - {id: output, type: Output, properties: {name: ["Triage service configured for every clinic"]}, references: {compliesWith: [standard]}}

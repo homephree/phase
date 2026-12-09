@@ -18,7 +18,7 @@ the claim that it fails is then out of date.
 
 ## Schema tests
 
-Queries over a schema's own classes (a schema is its own `default:`). `tests/schema/core.test.yaml` holds the core to its three rules: the catalogue of 29 classes in seven concerns, that the
+Queries over a schema's own classes (a schema is its own `default:`). `tests/schema/core.test.yaml` holds the core to its three rules: the catalogue of 30 classes in seven concerns, that the
 core is flat, that it has no relationship types, that it is text only, the eight text properties, the reference names, and that no class is an island. `tests/schema/profiles.test.yaml` runs against
 every profile: each class is described and in a concern, the mixins are abstract, a design is not an actual, every class with a figure says record or forecast, and a relationship type has properties.
 The numbered claims below are the original sketch.

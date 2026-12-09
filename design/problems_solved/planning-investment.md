@@ -9,7 +9,7 @@ The world as it stands:
 - One `programme`, `Community diagnostic centre`. It `has the project` `Fit out the leased unit`, `delivers` the `intervention` `Scans closer to home`, and `depends on` the `programme` `Diagnostic workforce programme`.
 - It `has the outcome` `Scans within six weeks`, which `leads to` the `outcome` `Earlier diagnosis` and `yields` the `benefit` `Avoided outsourcing` (amount `£400,000 a year`).
 - Two `milestones`: `Business case approved` (date `2027-03`) and `First patient scanned` (date `2028-01`).
-- Two `options`. `Lease a unit` has status `preferred`, `incurs` the `cost` `Fit-out of leased unit` (amount `£2 million`), `yields` `Avoided outsourcing` and `uses` the `capability` `Imaging capacity`. `Build new` has status `rejected`, `incurs` `Construction` (amount `£9 million`), `yields` `Avoided outsourcing` and is `limited by` the `constraint` `Capital limit`.
+- Two `options`. `Lease a unit` has status `preferred`, `incurs` the `cost` `Fit-out of leased unit` (amount `£2 million`), `yields` `Avoided outsourcing` and `uses` the `capability` `Imaging capacity`; it is `favoured by` the `condition` `An empty unit on the high street` and `changes` the `condition` `Scans are done only at the hospital`. `Build new` has status `rejected`, `incurs` `Construction` (amount `£9 million`), `yields` `Avoided outsourcing` and is `limited by` the `condition` `Capital limit`.
 - The `programme` is also `limited by` `Capital limit`.
 - `Imaging capacity` is `realised by` the `system` `Scanner suite`.
 
@@ -27,9 +27,9 @@ The world as it stands:
 
 > Example: `Scans within six weeks` `leads to` `Earlier diagnosis`.
 
-**Limits** (`n-constraint`). A `programme` or an `option` is `limited by` a `constraint`.
+**Conditions** (`n-constraint`). A `condition` is a fact about the setting. A `programme` or an `option` is `limited by` one; an `option` may also be `favoured by` one, or `change` it. The same `condition` can limit one `option` and favour another.
 
-> Example: `Build new` is `limited by` `Capital limit`.
+> Example: `Build new` is `limited by` `Capital limit`; `Lease a unit` is `favoured by` `An empty unit on the high street`.
 
 **Values are text** (`n-text-values`). An amount, a date and a status are text in the core: enough to read, not to add up. Figures belong to a profile.
 
@@ -68,3 +68,7 @@ The world as it stands:
 7. **What provides the imaging capacity?** (`q-planning-investment-7`) Which `system` `realises` `Imaging capacity`?
    - Expected: `Scanner suite`, and no other.
    - Leans on: `n-capability`
+
+8. **What favours the chosen option, and what does it change?** (`q-planning-investment-8`) Which `conditions` is `Lease a unit` `favoured by`, and which does it `change`?
+   - Expected: Favoured by `An empty unit on the high street`. Changes `Scans are done only at the hospital`.
+   - Leans on: `n-constraint`

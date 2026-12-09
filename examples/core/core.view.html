@@ -26,6 +26,9 @@ flowchart TD
     https___humphries_tech_phase_model_example_core_cost_licence["«Cost»\nTriage service licence"]
     https___humphries_tech_phase_model_example_core_cost_team["«Cost»\nProgramme team"]
     https___humphries_tech_phase_model_example_core_capability["«Capability»\nTriage of self-referrals"]
+    https___humphries_tech_phase_model_example_core_condition_online["«Condition»\nMost residents already book appointments online"]
+    https___humphries_tech_phase_model_example_core_condition_staff["«Condition»\nClinic staff have had three new systems in two years"]
+    https___humphries_tech_phase_model_example_core_condition_gp["«Condition»\nClinics take referrals only from a GP"]
     https___humphries_tech_phase_model_example_core_constraint["«Constraint»\nNo new capital before 2028"]
     https___humphries_tech_phase_model_example_core_milestone["«Milestone»\nSelf-referral open countywide"]
     https___humphries_tech_phase_model_example_core_project["«Project»\nTriage service rollout"]
@@ -48,6 +51,7 @@ flowchart TD
     https___humphries_tech_phase_model_example_core_objective --&gt;|"addresses"| https___humphries_tech_phase_model_example_core_need
     https___humphries_tech_phase_model_example_core_programme --&gt;|"addresses"| https___humphries_tech_phase_model_example_core_need
     https___humphries_tech_phase_model_example_core_service --&gt;|"addresses"| https___humphries_tech_phase_model_example_core_need
+    https___humphries_tech_phase_model_example_core_option_buy --&gt;|"changes"| https___humphries_tech_phase_model_example_core_condition_gp
     https___humphries_tech_phase_model_example_core_output --&gt;|"compliesWith"| https___humphries_tech_phase_model_example_core_standard
     https___humphries_tech_phase_model_example_core_service --&gt;|"compliesWith"| https___humphries_tech_phase_model_example_core_standard
     https___humphries_tech_phase_model_example_core_process --&gt;|"compliesWith"| https___humphries_tech_phase_model_example_core_standard
@@ -59,6 +63,7 @@ flowchart TD
     https___humphries_tech_phase_model_example_core_project --&gt;|"delivers"| https___humphries_tech_phase_model_example_core_system
     https___humphries_tech_phase_model_example_core_programme --&gt;|"dependsOn"| https___humphries_tech_phase_model_example_core_programme_workforce
     https___humphries_tech_phase_model_example_core_benefit --&gt;|"evidencedBy"| https___humphries_tech_phase_model_example_core_claim
+    https___humphries_tech_phase_model_example_core_option_buy --&gt;|"favouredBy"| https___humphries_tech_phase_model_example_core_condition_online
     https___humphries_tech_phase_model_example_core_programme --&gt;|"hasMilestone"| https___humphries_tech_phase_model_example_core_milestone
     https___humphries_tech_phase_model_example_core_project --&gt;|"hasMilestone"| https___humphries_tech_phase_model_example_core_milestone
     https___humphries_tech_phase_model_example_core_programme --&gt;|"hasOption"| https___humphries_tech_phase_model_example_core_option_buy
@@ -80,6 +85,7 @@ flowchart TD
     https___humphries_tech_phase_model_example_core_outcome --&gt;|"leadsTo"| https___humphries_tech_phase_model_example_core_outcome_work
     https___humphries_tech_phase_model_example_core_programme --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_core_constraint
     https___humphries_tech_phase_model_example_core_option_buy --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_core_constraint
+    https___humphries_tech_phase_model_example_core_option_buy --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_core_condition_staff
     https___humphries_tech_phase_model_example_core_risk --&gt;|"mitigatedBy"| https___humphries_tech_phase_model_example_core_control
     https___humphries_tech_phase_model_example_core_pop --&gt;|"needs"| https___humphries_tech_phase_model_example_core_need
     https___humphries_tech_phase_model_example_core_system --&gt;|"operatedBy"| https___humphries_tech_phase_model_example_core_staff

@@ -17,7 +17,7 @@ classes:
       - {name: hasOption, range: Option, multivalued: true, description: "A candidate course of action for it."}
       - {name: dependsOn, range: Programme, multivalued: true, description: "A programme whose delivery or outcome this one relies on."}
       - {name: addresses, range: Need, multivalued: true, description: "A need it is there to meet."}
-      - {name: limitedBy, range: Constraint, multivalued: true, description: "A limit it must stay within."}
+      - {name: limitedBy, range: Condition, multivalued: true, description: "A condition that limits or hinders it."}
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
       - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
   - name: Option
@@ -28,7 +28,9 @@ classes:
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
       - {name: yields, range: Benefit, multivalued: true, description: "A benefit it brings."}
       - {name: uses, range: Capability, multivalued: true, description: "A capability it builds or relies on."}
-      - {name: limitedBy, range: Constraint, multivalued: true, description: "A limit it must stay within."}
+      - {name: favouredBy, range: Condition, multivalued: true, description: "A condition that helps it."}
+      - {name: changes, range: Condition, multivalued: true, description: "A condition it sets out to alter."}
+      - {name: limitedBy, range: Condition, multivalued: true, description: "A condition that limits or hinders it."}
   - name: Outcome
     extends: Element
     description: "A change that results from an intervention or from delivery."
@@ -51,9 +53,12 @@ classes:
     properties:
       - {name: realisedBy, range: System, multivalued: true, description: "A system that provides it in practice."}
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
-  - name: Constraint
+  - name: Condition
     extends: Element
-    description: "A limit on what can be done."
+    description: "A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which."
+  - name: Constraint
+    extends: Condition
+    description: "Deprecated: use Condition, with limitedBy. A condition recorded only as a limit. Kept so that earlier models still check."
   - name: Milestone
     extends: Element
     description: "A point at which progress is assessed."

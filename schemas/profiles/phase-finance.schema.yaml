@@ -29,7 +29,7 @@ classes:
       - {name: cashReleasing, range: boolean, required: true, description: "Whether it releases cash from a budget."}
       - {name: financialYear, range: string, description: "The year it falls in, as 2027/28."}
   - name: Budget
-    extends: ["phase:Constraint", "time:Time"]
+    extends: ["phase:Condition", "time:Time"]
     description: "A limit on what may be spent."
     properties:
       - {name: purpose, range: BudgetPurpose, required: true, description: "Transform: changing the system. Run: operating services. Maintain: keeping systems in working order."}

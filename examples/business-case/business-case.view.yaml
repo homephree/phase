@@ -33,7 +33,7 @@ nodes:
   type_iri: "https://humphries.tech/phase#Benefit"
   label: Clinic slots no longer wasted
 - id: "https://humphries.tech/phase/model/example-business-case#constraint"
-  type_iri: "https://humphries.tech/phase#Constraint"
+  type_iri: "https://humphries.tech/phase#Condition"
   label: Capital is capped at £1 million
 - id: "https://humphries.tech/phase/model/example-business-case#milestone"
   type_iri: "https://humphries.tech/phase#Milestone"

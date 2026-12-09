@@ -17,7 +17,7 @@ elements:
   - {id: cost, type: Cost, properties: {name: ["Booking product, five years"], amount: ["£900,000"]}}
   - {id: cost-phones, type: Cost, properties: {name: ["Telephone booking staff, five years"], amount: ["£1.2 million"]}}
   - {id: benefit, type: Benefit, properties: {name: ["Clinic slots no longer wasted"], amount: ["£400,000 a year"]}}
-  - {id: constraint, type: Constraint, properties: {name: ["Capital is capped at £1 million"]}}
+  - {id: constraint, type: Condition, properties: {name: ["Capital is capped at £1 million"]}}
   - {id: milestone, type: Milestone, properties: {name: ["Online booking live in every clinic"], date: ["2028-06"]}}
   - {id: project, type: Project, properties: {name: ["Booking product rollout"]}, references: {delivers: [system], hasMilestone: [milestone], ownedBy: [sro]}}
   - {id: service, type: Service, properties: {name: ["Outpatient booking"]}, references: {serves: [pop], realisedBy: [system]}}

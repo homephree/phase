@@ -19,6 +19,7 @@ flowchart TD
     https___humphries_tech_phase_ClinicalGuideline["«Clinical»\nClinicalGuideline"]
     https___humphries_tech_phase_ClinicalHazard["«Clinical»\nClinicalHazard"]
     https___humphries_tech_phase_ClinicalService["«Clinical»\nClinicalService"]
+    https___humphries_tech_phase_Condition["«Planning and Investment»\nCondition"]
     https___humphries_tech_phase_Constraint["«Planning and Investment»\nConstraint"]
     https___humphries_tech_phase_Control["«Control»\nControl"]
     https___humphries_tech_phase_Cost["«Planning and Investment»\nCost"]
@@ -60,7 +61,8 @@ flowchart TD
     https___humphries_tech_phase_ClinicalGuideline --&gt;|"extends"| https___humphries_tech_phase_Standard
     https___humphries_tech_phase_ClinicalHazard --&gt;|"extends"| https___humphries_tech_phase_Risk
     https___humphries_tech_phase_ClinicalService --&gt;|"extends"| https___humphries_tech_phase_Service
-    https___humphries_tech_phase_Constraint --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Condition --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Constraint --&gt;|"extends"| https___humphries_tech_phase_Condition
     https___humphries_tech_phase_Control --&gt;|"extends"| https___humphries_tech_phase_Element
     https___humphries_tech_phase_Cost --&gt;|"extends"| https___humphries_tech_phase_Element
     https___humphries_tech_phase_Decision --&gt;|"extends"| https___humphries_tech_phase_Element
