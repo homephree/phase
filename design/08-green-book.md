@@ -28,7 +28,7 @@ elements it is about. Nothing points back up: which case a thing is in is a quer
 |---|---|
 | `BusinessCase` | `document`, `stage`, `programme` or `project`, `approvals` (Decision), and its five cases |
 | `StrategicCase` | `needs` (Need), `objectives` (Objective, e.g. `BusinessCaseObjective`), `outcomes` (Outcome) |
-| `EconomicCase` | `options`, `preferredOption` (Option), `constraints` (Condition), `benefits` (Benefit), `appraisal` (words) |
+| `EconomicCase` | `options`, `preferredOption` (Option), `conditions` (Condition), `benefits` (Benefit), `appraisal` (words) |
 | `CommercialCase` | `strategies` (Strategy, e.g. `SourcingStrategy`), `sources` (System), `risks` (Risk) |
 | `FinancialCase` | `costs` (Cost), `budgets` (Condition, e.g. the finance profile's `Budget`) |
 | `ManagementCase` | `owners` (Owner), `controls` (Control), `milestones` (Milestone), `risks` (Risk) |

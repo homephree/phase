@@ -34,7 +34,7 @@ classes:
     properties:
       - {name: options, range: "phase:Option", multivalued: true, description: "The options considered."}
       - {name: preferredOption, range: "phase:Option", description: "The option chosen."}
-      - {name: constraints, range: "phase:Condition", multivalued: true, description: "The conditions that limit the options."}
+      - {name: conditions, range: "phase:Condition", multivalued: true, description: "The conditions that limit the options."}
       - {name: benefits, range: "phase:Benefit", multivalued: true, description: "The benefits the preferred option is to bring."}
       - {name: appraisal, range: string, description: "What the appraisal found, in the case's own words."}
   - name: CommercialCase

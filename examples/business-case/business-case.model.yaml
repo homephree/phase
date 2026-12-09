@@ -28,7 +28,7 @@ elements:
   - {id: risk, type: Risk, properties: {name: ["Supplier delivery slips"], likelihood: ["medium"], impact: ["medium"]}, references: {threatens: [project], mitigatedBy: [control]}}
   - {id: approval, type: Decision, properties: {name: ["Approve the full business case"], date: ["2027-01"]}, references: {decidesOn: [case], ownedBy: [board]}}
   - {id: strategic, type: "bcase:StrategicCase", properties: {name: ["Strategic case"]}, references: {needs: [need], objectives: [objective], outcomes: [outcome]}}
-  - {id: economic, type: "bcase:EconomicCase", properties: {name: ["Economic case"], appraisal: ["Buying has the better net present value of the two options."]}, references: {options: [option-buy, option-keep], preferredOption: [option-buy], constraints: [condition-capital], benefits: [benefit]}}
+  - {id: economic, type: "bcase:EconomicCase", properties: {name: ["Economic case"], appraisal: ["Buying has the better net present value of the two options."]}, references: {options: [option-buy, option-keep], preferredOption: [option-buy], conditions: [condition-capital], benefits: [benefit]}}
   - {id: commercial, type: "bcase:CommercialCase", properties: {name: ["Commercial case"]}, references: {strategies: [strategy], sources: [system], risks: [risk]}}
   - {id: financial, type: "bcase:FinancialCase", properties: {name: ["Financial case"]}, references: {costs: [cost], budgets: [condition-capital]}}
   - {id: management, type: "bcase:ManagementCase", properties: {name: ["Management case"]}, references: {owners: [sro, board], controls: [control], milestones: [milestone], risks: [risk]}}

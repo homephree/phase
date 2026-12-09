@@ -5,7 +5,7 @@ a set of small, composable [Gulliver](https://github.com/homephree/gulliver) sch
 thing there are, and optional modules that say what state a thing is in and how it is specialised for a sector, a
 function or a layer of the system.
 
-**Status:** version 0.9.0, a design draft. The core is built as a small executive model, with three mixins and eleven profiles, each with a de minimis example. Sector profiles, composites and the Simulation mixin do not exist yet. The design will change as examples test it (see [05-plan.md](05-plan.md)).
+**Status:** version 0.10.0, a design draft. The core is built as a small executive model, with three mixins and eleven profiles, each with a de minimis example. Sector profiles, composites and the Simulation mixin do not exist yet. The design will change as examples test it (see [05-plan.md](05-plan.md)).
 
 ## The idea
 
