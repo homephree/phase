@@ -42,7 +42,7 @@ A profile adds what a specialist needs to judge a strategic prospect: crisp and 
 | `phase-policy-lab` | executive | `PolicyLever`, `Pilot` (Intervention); `UnintendedConsequence` (Outcome) |
 | `phase-business-case` | executive | `BusinessCase` and its five cases (Element); `BusinessCaseObjective` (Objective). A tight summary, not a drafting tool ([08](08-green-book.md)) |
 | `phase-digital` | digital, data, technology, information governance, cyber | `DigitalService` (Service); `Application`, `ApplicationActual`, `Platform` (System); `Dataset` (Element); `CyberRisk` (Risk); `SecurityControl` (Control); the relationship `dataFlow` |
-| `phase-finance` | finance | `CostLine`, `Contingency` (Cost); `FinancialBenefit` (Benefit); `Budget` (Constraint); `Asset` (Element) |
+| `phase-finance` | finance | `CostLine`, `Contingency` (Cost); `FinancialBenefit` (Benefit); `Budget` (Condition); `Asset` (Element) |
 | `phase-commercial` | commercial | `SourcingStrategy` (Strategy); `Procurement` (Project); `Supplier`, `Contract` (Element) |
 | `phase-clinical` | clinical | `CarePathway`, `CarePathwayActual` (Process); `ClinicalService`, `DiagnosticService` (Service); `PatientCohort` (Population); `ClinicalGuideline` (Standard); `ClinicalHazard` (Risk) |
 | `phase-research` | research | `Study` (Project); `Hypothesis` (Claim); `Finding` (Evidence) |

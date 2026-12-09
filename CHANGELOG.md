@@ -4,6 +4,20 @@ All notable changes to PHASe are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (see [design/06-versioning.md](design/06-versioning.md)).
 
+## [Unreleased]
+
+### Added
+
+- Core: `Condition`, a fact about the setting that bears on what can be done (A63). `Option` gains `favouredBy` and `changes`, both to a `Condition`.
+
+### Changed
+
+- `limitedBy` (on `Programme` and `Option`) now points at a `Condition`. The business case profile's `constraints` and `budgets` do too, and the finance profile's `Budget` is a `Condition`.
+
+### Deprecated
+
+- Core: `Constraint`. Use `Condition` with `limitedBy`. It stays as a kind of `Condition`, so a model that uses it still checks, and will be removed in a later version.
+
 ## [0.8.1] - 2026-12-09
 
 First public version. The repository starts from this version; earlier history is not published.

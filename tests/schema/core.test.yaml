@@ -2,7 +2,7 @@
 #   gulliver test @phase --tests tests/schema/core.test.yaml
 # They are the design's claims about the core (design/02-core.md): a small executive model, text only, with every link an owned reference.
 id: core
-about: "design/02-core.md; register entries A13, A18, A53, A56, A57, A58"
+about: "design/02-core.md; register entries A13, A18, A53, A56, A57, A58, A63"
 tests:
   - id: everything-extends-element
     covers: [A13]
@@ -21,7 +21,7 @@ tests:
   - id: catalogue
     covers: [A13, A56]
     tags: [catalogue]
-    description: "The core's 29 classes, each in one concern. A class is added here only if an executive would name it on a one-page picture."
+    description: "The core's 30 classes, each in one concern (29 and the deprecated Constraint). A class is added here only if an executive would name it on a one-page picture."
     query: |
       SELECT ?concern ?aspect WHERE { ?c gul:package ?concern BIND(REPLACE(STR(?c), "^.*#", "") AS ?aspect) }
     expect:
@@ -39,6 +39,7 @@ tests:
         - [Planning and Investment, Benefit]
         - [Planning and Investment, Cost]
         - [Planning and Investment, Capability]
+        - [Planning and Investment, Condition]
         - [Planning and Investment, Constraint]
         - [Planning and Investment, Milestone]
         - [Delivery, Project]
@@ -56,14 +57,15 @@ tests:
         - [Evidence and Research, Claim]
         - [Evidence and Research, Evidence]
   - id: only-a-strategy-extends-another-class
-    covers: [A56]
+    covers: [A56, A63]
     tags: [structure]
-    description: "The core is flat: the one class that is a kind of another is Strategy, a kind of Intervention."
+    description: "The core is flat: the one class that is a kind of another is Strategy, a kind of Intervention. The deprecated Constraint is a Condition until it is removed (A63)."
     query: |
       SELECT ?kind ?parent WHERE { ?c rdfs:subClassOf ?p . FILTER (?p != default:Element) BIND(REPLACE(STR(?c), "^.*#", "") AS ?kind) BIND(REPLACE(STR(?p), "^.*#", "") AS ?parent) }
     expect:
       rows:
         - [Strategy, Intervention]
+        - [Constraint, Condition]
   - id: every-class-has-a-description
     covers: [A18]
     tags: [readability]
@@ -110,16 +112,16 @@ tests:
   - id: the-references
     covers: [A57]
     tags: [catalogue]
-    description: "The names of the core's references: 33. A name means one thing wherever it is used (ownedBy is always to an Owner)."
+    description: "The names of the core's references: 35. A name means one thing wherever it is used (ownedBy is always to an Owner)."
     query: |
       SELECT DISTINCT ?reference WHERE { ?s sh:property ?p . ?p sh:path ?path ; sh:class ?t . BIND(REPLACE(STR(?path), "^.*#", "") AS ?reference) }
     expect:
       rows: [evidencedBy, sets, addresses, achieves, remediates, leadsTo, incurs, needs, supports, contradicts, decidesOn, informedBy, ownedBy, threatens, mitigatedBy, tracks,
-             hasProject, delivers, hasOutcome, hasMilestone, hasOption, dependsOn, limitedBy, yields, uses, realisedBy, produces, compliesWith, serves, implements, performedBy, replaces, operatedBy]
+             hasProject, delivers, hasOutcome, hasMilestone, hasOption, dependsOn, limitedBy, favouredBy, changes, yields, uses, realisedBy, produces, compliesWith, serves, implements, performedBy, replaces, operatedBy]
   - id: no-class-is-an-island
     covers: [A56]
     tags: [structure]
-    description: "Every class owns a reference (its own or one it inherits from a class other than Element) or is the target of one."
+    description: "Every class owns a reference or is the target of one, its own or through a class it is a kind of (other than Element)."
     query: |
-      SELECT ?c WHERE { ?c gul:package ?k . FILTER NOT EXISTS { ?c rdfs:subClassOf* ?a . ?s sh:targetClass ?a ; sh:property ?p . ?p sh:class ?t . FILTER (?a != default:Element) } FILTER NOT EXISTS { ?p2 sh:class ?c } }
+      SELECT ?c WHERE { ?c gul:package ?k . FILTER NOT EXISTS { ?c rdfs:subClassOf* ?a . ?s sh:targetClass ?a ; sh:property ?p . ?p sh:class ?t . FILTER (?a != default:Element) } FILTER NOT EXISTS { ?c rdfs:subClassOf* ?b . ?p2 sh:class ?b . FILTER (?b != default:Element) } }
     expect: {empty: true}

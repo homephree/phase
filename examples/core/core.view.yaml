@@ -50,6 +50,15 @@ nodes:
 - id: "https://humphries.tech/phase/model/example-core#capability"
   type_iri: "https://humphries.tech/phase#Capability"
   label: Triage of self-referrals
+- id: "https://humphries.tech/phase/model/example-core#condition-online"
+  type_iri: "https://humphries.tech/phase#Condition"
+  label: Most residents already book appointments online
+- id: "https://humphries.tech/phase/model/example-core#condition-staff"
+  type_iri: "https://humphries.tech/phase#Condition"
+  label: Clinic staff have had three new systems in two years
+- id: "https://humphries.tech/phase/model/example-core#condition-gp"
+  type_iri: "https://humphries.tech/phase#Condition"
+  label: Clinics take referrals only from a GP
 - id: "https://humphries.tech/phase/model/example-core#constraint"
   type_iri: "https://humphries.tech/phase#Constraint"
   label: No new capital before 2028
@@ -121,6 +130,10 @@ edges:
   type_iri: "https://humphries.tech/phase#addresses"
   source: "https://humphries.tech/phase/model/example-core#service"
   target: "https://humphries.tech/phase/model/example-core#need"
+- id: "https://humphries.tech/phase/model/example-core#option-buy|https://humphries.tech/phase#changes|https://humphries.tech/phase/model/example-core#condition-gp"
+  type_iri: "https://humphries.tech/phase#changes"
+  source: "https://humphries.tech/phase/model/example-core#option-buy"
+  target: "https://humphries.tech/phase/model/example-core#condition-gp"
 - id: "https://humphries.tech/phase/model/example-core#output|https://humphries.tech/phase#compliesWith|https://humphries.tech/phase/model/example-core#standard"
   type_iri: "https://humphries.tech/phase#compliesWith"
   source: "https://humphries.tech/phase/model/example-core#output"
@@ -165,6 +178,10 @@ edges:
   type_iri: "https://humphries.tech/phase#evidencedBy"
   source: "https://humphries.tech/phase/model/example-core#benefit"
   target: "https://humphries.tech/phase/model/example-core#claim"
+- id: "https://humphries.tech/phase/model/example-core#option-buy|https://humphries.tech/phase#favouredBy|https://humphries.tech/phase/model/example-core#condition-online"
+  type_iri: "https://humphries.tech/phase#favouredBy"
+  source: "https://humphries.tech/phase/model/example-core#option-buy"
+  target: "https://humphries.tech/phase/model/example-core#condition-online"
 - id: "https://humphries.tech/phase/model/example-core#programme|https://humphries.tech/phase#hasMilestone|https://humphries.tech/phase/model/example-core#milestone"
   type_iri: "https://humphries.tech/phase#hasMilestone"
   source: "https://humphries.tech/phase/model/example-core#programme"
@@ -249,6 +266,10 @@ edges:
   type_iri: "https://humphries.tech/phase#limitedBy"
   source: "https://humphries.tech/phase/model/example-core#option-buy"
   target: "https://humphries.tech/phase/model/example-core#constraint"
+- id: "https://humphries.tech/phase/model/example-core#option-buy|https://humphries.tech/phase#limitedBy|https://humphries.tech/phase/model/example-core#condition-staff"
+  type_iri: "https://humphries.tech/phase#limitedBy"
+  source: "https://humphries.tech/phase/model/example-core#option-buy"
+  target: "https://humphries.tech/phase/model/example-core#condition-staff"
 - id: "https://humphries.tech/phase/model/example-core#risk|https://humphries.tech/phase#mitigatedBy|https://humphries.tech/phase/model/example-core#control"
   type_iri: "https://humphries.tech/phase#mitigatedBy"
   source: "https://humphries.tech/phase/model/example-core#risk"

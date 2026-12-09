@@ -48,7 +48,7 @@ A policy that applies to it needs none of this.
 | document | what it explains |
 |---|---|
 | [01-modularity.md](01-modularity.md) | the modules, how a model chooses them, namespaces, naming and ids, and what Gulliver does with them |
-| [02-core.md](02-core.md) | the core: the executive model, its 29 classes, references and text properties |
+| [02-core.md](02-core.md) | the core: the executive model, its 30 classes, references and text properties |
 | [03-mixins-and-profiles.md](03-mixins-and-profiles.md) | the mixins and their discipline, and the eleven profiles |
 | [04-testing.md](04-testing.md) | how the design is tested with `gulliver test` |
 | [05-plan.md](05-plan.md) | the stages by which the design is built, scenario by scenario |

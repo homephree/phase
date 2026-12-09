@@ -13,7 +13,7 @@ and tracked through delivery. A thing earns a place only if it is a core archite
 | Option, preferred option, approving decision | What alternatives were there, what was chosen, by whom? | yes |
 | Needs, objectives, outcomes, benefits | Which part of the architecture is accountable for which result? | yes |
 | Costs, budgets | Which system, service or delivery carries which cost, and pays from which budget? | yes |
-| Constraints (funding, contract expiry, dependencies) | What limits the architecture? | yes |
+| Conditions that limit (funding, contract expiry, dependencies) | What limits the architecture? | yes |
 | Risks, contingencies, mitigations | What threatens delivery, and what covers it? | yes |
 | Owners, controls, milestones | Who is accountable, through what gates? | yes |
 | What is sourced, bought or built | Which components come from where? | yes |
@@ -28,9 +28,9 @@ elements it is about. Nothing points back up: which case a thing is in is a quer
 |---|---|
 | `BusinessCase` | `document`, `stage`, `programme` or `project`, `approvals` (Decision), and its five cases |
 | `StrategicCase` | `needs` (Need), `objectives` (Objective, e.g. `BusinessCaseObjective`), `outcomes` (Outcome) |
-| `EconomicCase` | `options`, `preferredOption` (Option), `constraints` (Constraint), `benefits` (Benefit), `appraisal` (words) |
+| `EconomicCase` | `options`, `preferredOption` (Option), `constraints` (Condition), `benefits` (Benefit), `appraisal` (words) |
 | `CommercialCase` | `strategies` (Strategy, e.g. `SourcingStrategy`), `sources` (System), `risks` (Risk) |
-| `FinancialCase` | `costs` (Cost), `budgets` (Constraint, e.g. the finance profile's `Budget`) |
+| `FinancialCase` | `costs` (Cost), `budgets` (Condition, e.g. the finance profile's `Budget`) |
 | `ManagementCase` | `owners` (Owner), `controls` (Control), `milestones` (Milestone), `risks` (Risk) |
 
 A Strategic Outline Case has the strategic and economic cases; the Outline and Full Business Cases have all five. The references that join the things listed are the core's (`hasOption`, `incurs`, `yields`,

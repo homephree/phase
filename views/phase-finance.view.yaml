@@ -14,6 +14,9 @@ nodes:
 - id: "https://humphries.tech/phase#Claim"
   type_iri: Evidence and Research
   label: Claim
+- id: "https://humphries.tech/phase#Condition"
+  type_iri: Planning and Investment
+  label: Condition
 - id: "https://humphries.tech/phase#Constraint"
   type_iri: Planning and Investment
   label: Constraint
@@ -120,10 +123,10 @@ edges:
   type_iri: extends
   source: "https://humphries.tech/phase#Benefit"
   target: "https://humphries.tech/phase#Element"
-- id: "https://humphries.tech/phase#Budget>https://humphries.tech/phase#Constraint"
+- id: "https://humphries.tech/phase#Budget>https://humphries.tech/phase#Condition"
   type_iri: extends
   source: "https://humphries.tech/phase#Budget"
-  target: "https://humphries.tech/phase#Constraint"
+  target: "https://humphries.tech/phase#Condition"
 - id: "https://humphries.tech/phase#Budget>https://humphries.tech/phase#Time"
   type_iri: extends
   source: "https://humphries.tech/phase#Budget"
@@ -136,10 +139,14 @@ edges:
   type_iri: extends
   source: "https://humphries.tech/phase#Claim"
   target: "https://humphries.tech/phase#Element"
-- id: "https://humphries.tech/phase#Constraint>https://humphries.tech/phase#Element"
+- id: "https://humphries.tech/phase#Condition>https://humphries.tech/phase#Element"
+  type_iri: extends
+  source: "https://humphries.tech/phase#Condition"
+  target: "https://humphries.tech/phase#Element"
+- id: "https://humphries.tech/phase#Constraint>https://humphries.tech/phase#Condition"
   type_iri: extends
   source: "https://humphries.tech/phase#Constraint"
-  target: "https://humphries.tech/phase#Element"
+  target: "https://humphries.tech/phase#Condition"
 - id: "https://humphries.tech/phase#Contingency>https://humphries.tech/phase#Cost"
   type_iri: extends
   source: "https://humphries.tech/phase#Contingency"

@@ -6,8 +6,9 @@ small on purpose. A class is in the core only if an executive would name it [A56
 
 Three rules keep it tight.
 
-1. **Few classes** [A56]. 29 classes under seven concerns, each extending `Element`. The core is flat: the one class that is a kind
-   of another is `Strategy`, a kind of `Intervention`. A concern is a package, not a class [A13].
+1. **Few classes** [A56]. 30 classes under seven concerns, each extending `Element`. The core is flat: the one class that is a kind
+   of another is `Strategy`, a kind of `Intervention`. `Constraint` is deprecated in favour of `Condition`, and is a kind of it
+   until it is removed [A63]. A concern is a package, not a class [A13].
 2. **Links are owned references** [A57]. A link is a property of the class it is a fact about (`Programme.hasOption`,
    `Risk.mitigatedBy`), filled from a model's `references:`. The core has no relationship types. A relationship type is kept for a
    link that has properties of its own, and so far only a profile has one (`dataFlow`, in digital). A reference name means one
@@ -27,13 +28,14 @@ Three rules keep it tight.
 | | `Problem` | What stands in the way of an objective. | | |
 | | `Intervention` | A change made to achieve an objective. | | `achieves` → Objective, `remediates` → Problem, `leadsTo` → Outcome, `incurs` → Cost |
 | | `Strategy` | A structured approach to achieving objectives. An Intervention. | | (inherited) |
-| Planning and Investment | `Programme` | A coordinated set of projects that together deliver change. | | `hasProject`, `delivers` → Intervention, `hasOutcome`, `hasMilestone`, `hasOption`, `dependsOn` → Programme, `addresses`, `limitedBy`, `incurs`, `ownedBy` |
-| | `Option` | A candidate course of action. | `status` | `incurs`, `yields` → Benefit, `uses` → Capability, `limitedBy` |
+| Planning and Investment | `Programme` | A coordinated set of projects that together deliver change. | | `hasProject`, `delivers` → Intervention, `hasOutcome`, `hasMilestone`, `hasOption`, `dependsOn` → Programme, `addresses`, `limitedBy` → Condition, `incurs`, `ownedBy` |
+| | `Option` | A candidate course of action. | `status` | `incurs`, `yields` → Benefit, `uses` → Capability, `limitedBy`, `favouredBy`, `changes` → Condition |
 | | `Outcome` | A change that results from an intervention or from delivery. | | `leadsTo` → Outcome, `yields` → Benefit |
 | | `Benefit` | A gain that results from a change. | `amount` | |
 | | `Cost` | What is spent or foregone. | `amount` | |
 | | `Capability` | The ability to do something, which an investment builds or relies on. | | `realisedBy` → System, `incurs` |
-| | `Constraint` | A limit on what can be done. | | |
+| | `Condition` | A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which. | | |
+| | `Constraint` | Deprecated: use `Condition`, with `limitedBy`. | | (a Condition) |
 | | `Milestone` | A point at which progress is assessed. | `date` | |
 | Delivery | `Project` | A bounded piece of work that produces an output. | | `produces` → Output, `delivers` → System, `hasMilestone`, `hasOption`, `incurs`, `ownedBy` |
 | | `Output` | What a project produces. | | `compliesWith` → Standard |

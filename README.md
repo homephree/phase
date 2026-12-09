@@ -7,7 +7,7 @@ schemas, with the examples and tests that hold them in shape.
 
 ## What it is
 
-- **The core** is the executive model of a plan: 29 classes under seven concerns (Interest, Policy, Planning & Investment, Delivery,
+- **The core** is the executive model of a plan: 30 classes under seven concerns (Interest, Policy, Planning & Investment, Delivery,
   Operations, Control, Evidence & Research). Every property is text, and every link is a reference owned by the class it is a fact about.
 - **Mixins** say whether a thing is a design or an actual, and whether a value is a record or a forecast.
 - **Profiles** extend core classes with what a specialist needs to judge a strategic prospect: policy lab and business case for executives;

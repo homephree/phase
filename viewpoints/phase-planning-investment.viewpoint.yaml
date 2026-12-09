@@ -3,7 +3,7 @@ title: "Planning and Investment"
 description: |-
   The Planning and Investment concern: how change is planned and funded. Elements typed by the concern's own classes (a package is exact, so a profile's subclasses are not included), and the relationships among them.
   Stakeholders: programme boards, finance, investment panels.
-  Concerns: programmes, options, outcomes, benefits, costs, capabilities, constraints and milestones.
+  Concerns: programmes, options, outcomes, benefits, costs, capabilities, conditions and milestones.
 schemas: [default:@phase]
 packages: ["Planning and Investment"]
 label_property: name
