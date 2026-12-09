@@ -27,7 +27,7 @@ The world as it stands:
 
 > Example: `Scans within six weeks` `leads to` `Earlier diagnosis`.
 
-**Conditions** (`n-constraint`). A `condition` is a fact about the setting. A `programme` or an `option` is `limited by` one; an `option` may also be `favoured by` one, or `change` it. The same `condition` can limit one `option` and favour another.
+**Conditions** (`n-condition`). A `condition` is a fact about the setting. A `programme` or an `option` is `limited by` one; an `option` may also be `favoured by` one, or `change` it. The same `condition` can limit one `option` and favour another.
 
 > Example: `Build new` is `limited by` `Capital limit`; `Lease a unit` is `favoured by` `An empty unit on the high street`.
 
@@ -51,7 +51,7 @@ The world as it stands:
 
 3. **What is limited by the capital limit?** (`q-planning-investment-3`) What is `limited by` `Capital limit`?
    - Expected: `Community diagnostic centre` and `Build new`.
-   - Leans on: `n-constraint`
+   - Leans on: `n-condition`
 
 4. **What does the programme depend on?** (`q-planning-investment-4`) Which `programmes` does `Community diagnostic centre` `depend on`?
    - Expected: `Diagnostic workforce programme`, and no other.
@@ -71,4 +71,4 @@ The world as it stands:
 
 8. **What favours the chosen option, and what does it change?** (`q-planning-investment-8`) Which `conditions` is `Lease a unit` `favoured by`, and which does it `change`?
    - Expected: Favoured by `An empty unit on the high street`. Changes `Scans are done only at the hospital`.
-   - Leans on: `n-constraint`
+   - Leans on: `n-condition`

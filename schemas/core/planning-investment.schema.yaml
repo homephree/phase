@@ -56,9 +56,6 @@ classes:
   - name: Condition
     extends: Element
     description: "A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which."
-  - name: Constraint
-    extends: Condition
-    description: "Deprecated: use Condition, with limitedBy. A condition recorded only as a limit. Kept so that earlier models still check."
   - name: Milestone
     extends: Element
     description: "A point at which progress is assessed."

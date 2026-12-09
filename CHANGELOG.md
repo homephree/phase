@@ -4,7 +4,9 @@ All notable changes to PHASe are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (see [design/06-versioning.md](design/06-versioning.md)).
 
-## [Unreleased]
+## [0.9.0] - 2026-12-09
+
+`Condition` replaces `Constraint` in the core (A63).
 
 ### Added
 
@@ -14,9 +16,9 @@ All notable changes to PHASe are recorded here. The format follows
 
 - `limitedBy` (on `Programme` and `Option`) now points at a `Condition`. The business case profile's `constraints` and `budgets` do too, and the finance profile's `Budget` is a `Condition`.
 
-### Deprecated
+### Removed
 
-- Core: `Constraint`. Use `Condition` with `limitedBy`. It stays as a kind of `Condition`, so a model that uses it still checks, and will be removed in a later version.
+- Core: `Constraint`. A model that uses it retypes the element as `Condition`; `limitedBy` is unchanged. This breaks such a model, hence the new minor version.
 
 ## [0.8.1] - 2026-12-09
 
@@ -282,4 +284,5 @@ First version: a design draft, with the tooling around it. Nothing in the design
 
 Requires Gulliver 0.11.0 or later, for `gulliver test`.
 
+[0.9.0]: https://github.com/homephree/phase/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/homephree/phase/releases/tag/v0.8.1

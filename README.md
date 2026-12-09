@@ -3,11 +3,11 @@
 A modelling scheme for strategic planning in public health: a set of small, composable [Gulliver](https://github.com/homephree/gulliver)
 schemas, with the examples and tests that hold them in shape.
 
-**Version 0.8.1**, a design draft. See [CHANGELOG.md](CHANGELOG.md). Please read the [disclaimer](DISCLAIMER.md) before relying on anything here.
+**Version 0.9.0**, a design draft. See [CHANGELOG.md](CHANGELOG.md). Please read the [disclaimer](DISCLAIMER.md) before relying on anything here.
 
 ## What it is
 
-- **The core** is the executive model of a plan: 30 classes under seven concerns (Interest, Policy, Planning & Investment, Delivery,
+- **The core** is the executive model of a plan: 29 classes under seven concerns (Interest, Policy, Planning & Investment, Delivery,
   Operations, Control, Evidence & Research). Every property is text, and every link is a reference owned by the class it is a fact about.
 - **Mixins** say whether a thing is a design or an actual, and whether a value is a record or a forecast.
 - **Profiles** extend core classes with what a specialist needs to judge a strategic prospect: policy lab and business case for executives;

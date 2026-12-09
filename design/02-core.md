@@ -6,9 +6,8 @@ small on purpose. A class is in the core only if an executive would name it [A56
 
 Three rules keep it tight.
 
-1. **Few classes** [A56]. 30 classes under seven concerns, each extending `Element`. The core is flat: the one class that is a kind
-   of another is `Strategy`, a kind of `Intervention`. `Constraint` is deprecated in favour of `Condition`, and is a kind of it
-   until it is removed [A63]. A concern is a package, not a class [A13].
+1. **Few classes** [A56]. 29 classes under seven concerns, each extending `Element`. The core is flat: the one class that is a kind
+   of another is `Strategy`, a kind of `Intervention`. `Condition` replaced `Constraint` at 0.9.0 [A63]. A concern is a package, not a class [A13].
 2. **Links are owned references** [A57]. A link is a property of the class it is a fact about (`Programme.hasOption`,
    `Risk.mitigatedBy`), filled from a model's `references:`. The core has no relationship types. A relationship type is kept for a
    link that has properties of its own, and so far only a profile has one (`dataFlow`, in digital). A reference name means one
@@ -35,7 +34,6 @@ Three rules keep it tight.
 | | `Cost` | What is spent or foregone. | `amount` | |
 | | `Capability` | The ability to do something, which an investment builds or relies on. | | `realisedBy` → System, `incurs` |
 | | `Condition` | A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which. | | |
-| | `Constraint` | Deprecated: use `Condition`, with `limitedBy`. | | (a Condition) |
 | | `Milestone` | A point at which progress is assessed. | `date` | |
 | Delivery | `Project` | A bounded piece of work that produces an output. | | `produces` → Output, `delivers` → System, `hasMilestone`, `hasOption`, `incurs`, `ownedBy` |
 | | `Output` | What a project produces. | | `compliesWith` → Standard |

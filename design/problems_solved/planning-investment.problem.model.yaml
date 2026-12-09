@@ -38,7 +38,7 @@ elements:
       name: ["Outcomes lead on"]
       description: ["An `outcome` `leads to` further `outcomes` and `yields` `benefits`."]
       example: ["`Scans within six weeks` `leads to` `Earlier diagnosis`."]
-  - id: n-constraint
+  - id: n-condition
     type: Need
     properties:
       name: ["Conditions"]
@@ -82,7 +82,7 @@ elements:
       expected: ["`Community diagnostic centre` and `Build new`."]
     references:
       scenario: [s-diagnostic-centre]
-      needs: [n-constraint]
+      needs: [n-condition]
   - id: q-planning-investment-4
     type: Question
     properties:
@@ -127,4 +127,4 @@ elements:
       expected: ["Favoured by `An empty unit on the high street`. Changes `Scans are done only at the hospital`."]
     references:
       scenario: [s-diagnostic-centre]
-      needs: [n-constraint]
+      needs: [n-condition]

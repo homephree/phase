@@ -5,7 +5,7 @@ a set of small, composable [Gulliver](https://github.com/homephree/gulliver) sch
 thing there are, and optional modules that say what state a thing is in and how it is specialised for a sector, a
 function or a layer of the system.
 
-**Status:** version 0.8.1, a design draft. The core is built as a small executive model, with three mixins and eleven profiles, each with a de minimis example. Sector profiles, composites and the Simulation mixin do not exist yet. The design will change as examples test it (see [05-plan.md](05-plan.md)).
+**Status:** version 0.9.0, a design draft. The core is built as a small executive model, with three mixins and eleven profiles, each with a de minimis example. Sector profiles, composites and the Simulation mixin do not exist yet. The design will change as examples test it (see [05-plan.md](05-plan.md)).
 
 ## The idea
 
@@ -48,7 +48,7 @@ A policy that applies to it needs none of this.
 | document | what it explains |
 |---|---|
 | [01-modularity.md](01-modularity.md) | the modules, how a model chooses them, namespaces, naming and ids, and what Gulliver does with them |
-| [02-core.md](02-core.md) | the core: the executive model, its 30 classes, references and text properties |
+| [02-core.md](02-core.md) | the core: the executive model, its 29 classes, references and text properties |
 | [03-mixins-and-profiles.md](03-mixins-and-profiles.md) | the mixins and their discipline, and the eleven profiles |
 | [04-testing.md](04-testing.md) | how the design is tested with `gulliver test` |
 | [05-plan.md](05-plan.md) | the stages by which the design is built, scenario by scenario |

@@ -29,7 +29,7 @@ flowchart TD
     https___humphries_tech_phase_model_example_core_condition_online["«Condition»\nMost residents already book appointments online"]
     https___humphries_tech_phase_model_example_core_condition_staff["«Condition»\nClinic staff have had three new systems in two years"]
     https___humphries_tech_phase_model_example_core_condition_gp["«Condition»\nClinics take referrals only from a GP"]
-    https___humphries_tech_phase_model_example_core_constraint["«Constraint»\nNo new capital before 2028"]
+    https___humphries_tech_phase_model_example_core_condition_capital["«Condition»\nNo new capital before 2028"]
     https___humphries_tech_phase_model_example_core_milestone["«Milestone»\nSelf-referral open countywide"]
     https___humphries_tech_phase_model_example_core_project["«Project»\nTriage service rollout"]
     https___humphries_tech_phase_model_example_core_output["«Output»\nTriage service configured for every clinic"]
@@ -83,8 +83,8 @@ flowchart TD
     https___humphries_tech_phase_model_example_core_decision --&gt;|"informedBy"| https___humphries_tech_phase_model_example_core_evidence_for
     https___humphries_tech_phase_model_example_core_strategy --&gt;|"leadsTo"| https___humphries_tech_phase_model_example_core_outcome
     https___humphries_tech_phase_model_example_core_outcome --&gt;|"leadsTo"| https___humphries_tech_phase_model_example_core_outcome_work
-    https___humphries_tech_phase_model_example_core_programme --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_core_constraint
-    https___humphries_tech_phase_model_example_core_option_buy --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_core_constraint
+    https___humphries_tech_phase_model_example_core_programme --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_core_condition_capital
+    https___humphries_tech_phase_model_example_core_option_buy --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_core_condition_capital
     https___humphries_tech_phase_model_example_core_option_buy --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_core_condition_staff
     https___humphries_tech_phase_model_example_core_risk --&gt;|"mitigatedBy"| https___humphries_tech_phase_model_example_core_control
     https___humphries_tech_phase_model_example_core_pop --&gt;|"needs"| https___humphries_tech_phase_model_example_core_need

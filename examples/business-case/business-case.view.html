@@ -20,7 +20,7 @@ flowchart TD
     https___humphries_tech_phase_model_example_business_case_cost["«Cost»\nBooking product, five years"]
     https___humphries_tech_phase_model_example_business_case_cost_phones["«Cost»\nTelephone booking staff, five years"]
     https___humphries_tech_phase_model_example_business_case_benefit["«Benefit»\nClinic slots no longer wasted"]
-    https___humphries_tech_phase_model_example_business_case_constraint["«Condition»\nCapital is capped at £1 million"]
+    https___humphries_tech_phase_model_example_business_case_condition_capital["«Condition»\nCapital is capped at £1 million"]
     https___humphries_tech_phase_model_example_business_case_milestone["«Milestone»\nOnline booking live in every clinic"]
     https___humphries_tech_phase_model_example_business_case_project["«Project»\nBooking product rollout"]
     https___humphries_tech_phase_model_example_business_case_service["«Service»\nOutpatient booking"]
@@ -41,9 +41,9 @@ flowchart TD
     https___humphries_tech_phase_model_example_business_case_programme --&gt;|"addresses"| https___humphries_tech_phase_model_example_business_case_need
     https___humphries_tech_phase_model_example_business_case_case --&gt;|"approvals"| https___humphries_tech_phase_model_example_business_case_approval
     https___humphries_tech_phase_model_example_business_case_economic --&gt;|"benefits"| https___humphries_tech_phase_model_example_business_case_benefit
-    https___humphries_tech_phase_model_example_business_case_financial --&gt;|"budgets"| https___humphries_tech_phase_model_example_business_case_constraint
+    https___humphries_tech_phase_model_example_business_case_financial --&gt;|"budgets"| https___humphries_tech_phase_model_example_business_case_condition_capital
     https___humphries_tech_phase_model_example_business_case_case --&gt;|"commercialCase"| https___humphries_tech_phase_model_example_business_case_commercial
-    https___humphries_tech_phase_model_example_business_case_economic --&gt;|"constraints"| https___humphries_tech_phase_model_example_business_case_constraint
+    https___humphries_tech_phase_model_example_business_case_economic --&gt;|"constraints"| https___humphries_tech_phase_model_example_business_case_condition_capital
     https___humphries_tech_phase_model_example_business_case_management --&gt;|"controls"| https___humphries_tech_phase_model_example_business_case_control
     https___humphries_tech_phase_model_example_business_case_financial --&gt;|"costs"| https___humphries_tech_phase_model_example_business_case_cost
     https___humphries_tech_phase_model_example_business_case_approval --&gt;|"decidesOn"| https___humphries_tech_phase_model_example_business_case_case
@@ -58,8 +58,8 @@ flowchart TD
     https___humphries_tech_phase_model_example_business_case_programme --&gt;|"hasProject"| https___humphries_tech_phase_model_example_business_case_project
     https___humphries_tech_phase_model_example_business_case_option_buy --&gt;|"incurs"| https___humphries_tech_phase_model_example_business_case_cost
     https___humphries_tech_phase_model_example_business_case_option_keep --&gt;|"incurs"| https___humphries_tech_phase_model_example_business_case_cost_phones
-    https___humphries_tech_phase_model_example_business_case_programme --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_business_case_constraint
-    https___humphries_tech_phase_model_example_business_case_option_buy --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_business_case_constraint
+    https___humphries_tech_phase_model_example_business_case_programme --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_business_case_condition_capital
+    https___humphries_tech_phase_model_example_business_case_option_buy --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_business_case_condition_capital
     https___humphries_tech_phase_model_example_business_case_case --&gt;|"managementCase"| https___humphries_tech_phase_model_example_business_case_management
     https___humphries_tech_phase_model_example_business_case_management --&gt;|"milestones"| https___humphries_tech_phase_model_example_business_case_milestone
     https___humphries_tech_phase_model_example_business_case_risk --&gt;|"mitigatedBy"| https___humphries_tech_phase_model_example_business_case_control
