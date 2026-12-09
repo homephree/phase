@@ -1,0 +1,33 @@
+nodes:
+- id: "https://humphries.tech/phase/model/example-policy-lab#objective"
+  type_iri: "https://humphries.tech/phase#Objective"
+  label: Fewer falls among people over 75 in Brackenshire
+- id: "https://humphries.tech/phase/model/example-policy-lab#lever"
+  type_iri: "https://humphries.tech/phase#PolicyLever"
+  label: Fund strength and balance classes
+- id: "https://humphries.tech/phase/model/example-policy-lab#claim"
+  type_iri: "https://humphries.tech/phase#Claim"
+  label: Group classes reduce falls
+- id: "https://humphries.tech/phase/model/example-policy-lab#pilot"
+  type_iri: "https://humphries.tech/phase#Pilot"
+  label: Classes in two Brackenshire towns
+- id: "https://humphries.tech/phase/model/example-policy-lab#side-effect"
+  type_iri: "https://humphries.tech/phase#UnintendedConsequence"
+  label: Longer waits for community halls
+edges:
+- id: "https://humphries.tech/phase/model/example-policy-lab#lever|https://humphries.tech/phase#achieves|https://humphries.tech/phase/model/example-policy-lab#objective"
+  type_iri: "https://humphries.tech/phase#achieves"
+  source: "https://humphries.tech/phase/model/example-policy-lab#lever"
+  target: "https://humphries.tech/phase/model/example-policy-lab#objective"
+- id: "https://humphries.tech/phase/model/example-policy-lab#lever|https://humphries.tech/phase#leadsTo|https://humphries.tech/phase/model/example-policy-lab#side-effect"
+  type_iri: "https://humphries.tech/phase#leadsTo"
+  source: "https://humphries.tech/phase/model/example-policy-lab#lever"
+  target: "https://humphries.tech/phase/model/example-policy-lab#side-effect"
+- id: "https://humphries.tech/phase/model/example-policy-lab#pilot|https://humphries.tech/phase#tests|https://humphries.tech/phase/model/example-policy-lab#claim"
+  type_iri: "https://humphries.tech/phase#tests"
+  source: "https://humphries.tech/phase/model/example-policy-lab#pilot"
+  target: "https://humphries.tech/phase/model/example-policy-lab#claim"
+- id: "https://humphries.tech/phase/model/example-policy-lab#pilot|https://humphries.tech/phase#trials|https://humphries.tech/phase/model/example-policy-lab#lever"
+  type_iri: "https://humphries.tech/phase#trials"
+  source: "https://humphries.tech/phase/model/example-policy-lab#pilot"
+  target: "https://humphries.tech/phase/model/example-policy-lab#lever"

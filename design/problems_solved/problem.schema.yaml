@@ -1,0 +1,47 @@
+# problem — the scenario-testing language: our version of Cucumber, for architecture.
+#
+# A problem is a Gulliver model that says, in prose, what a model is supposed to be able to say and answer.
+# It is deliberately thin. Almost everything is `description` text. The only structure is what a person (or an
+# agent) needs to find their way around: which scenario a question belongs to, and which needs a question leans on.
+#
+# Writing convention (not checked by Gulliver): put the entities and verbs in backticks, so a reader, and an agent
+# compiling the problem into tests, can see which terms the problem is about. A Need's example uses the same terms
+# as the Need. Everything else is ordinary prose, and means what it says.
+#
+# A problem is compiled, by an agent or a person, into test files (`gulliver doc test`) and into the models they
+# run against. That mapping needs judgement and is not mechanical; see COMPILING.md.
+id: problem
+namespace: "https://example.org/problem#"
+
+classes:
+  - name: Scenario
+    description: |
+      A situation, told as a story: the world as it stands (the "Given") in enough detail that every question below
+      can be answered from it. Name the things with backticks, one fact per sentence or bullet.
+    properties:
+      - {name: name, range: string, required: true}
+      - {name: description, range: string, required: true}
+
+  - name: Need
+    description: |
+      Something a model has to be able to say for the scenario to be expressible at all. Written as a sentence about
+      the `entities` and `verbs` involved, saying what must be distinguished and what absence means. It is
+      independent of any modelling language: how a language says it is for the compiler to work out.
+    properties:
+      - {name: name, range: string, required: true}
+      - {name: description, range: string, required: true}
+      - name: example
+        range: string
+        description: "The smallest world that shows the need met, and what asking about it returns. Uses the same backticked terms as the description."
+
+  - name: Question
+    description: |
+      Something we want to be able to ask of a model of the scenario, and the answer we expect. Phrased as a person
+      would ask it. The expected answer is stated in the scenario's own terms, so any language's model can be held
+      to it.
+    properties:
+      - {name: name, range: string, required: true}
+      - {name: description, range: string, required: true}
+      - {name: expected, range: string, required: true, description: "The answer, in the scenario's terms: what must come back, and, where it matters, what must not."}
+      - {name: scenario, range: Scenario, required: true}
+      - {name: needs, range: Need, multivalued: true, description: "The needs this question leans on. A guide for the compiler, not a proof."}

@@ -1,0 +1,9 @@
+id: phase-evidence-research
+title: "Evidence and Research"
+description: |-
+  The Evidence and Research concern: what is known. Elements typed by the concern's own classes (a package is exact, so a profile's subclasses are not included), and the relationships among them.
+  Stakeholders: analysts, researchers, evaluators.
+  Concerns: claims and the evidence for and against them.
+schemas: [default:@phase]
+packages: ["Evidence and Research"]
+label_property: name

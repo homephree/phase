@@ -1,0 +1,114 @@
+# Scenario: Policy. A problem in the `problem` language: what a model must be able to say, and the questions it must answer. Everything here is invented.
+id: policy-problem
+schemas: [default:@problem]
+
+elements:
+  - id: s-missed-appointments
+    type: Scenario
+    properties:
+      name: ["Cut missed appointments"]
+      description:
+        - |-
+          `Brackenshire Health Partnership` is setting its policy on missed outpatient appointments, and wants to see what it is trying to achieve, what stands in the way, what it will do about it, and what follows.
+
+          The world as it stands:
+
+          - One `policy`, `Outpatient access policy`, `sets` two `objectives`: `Missed appointments below 5% by 2028` and `Keep patient contact data lawful`. The first `addresses` the `need` `To be reminded of an appointment`.
+          - One `problem`: `Patients cannot easily rebook`.
+          - Three `interventions`. Two are `strategies`: `Text reminders and flexible booking` `achieves` the first `objective` and `incurs` the `cost` `Text message service`; `Consent-based contact` `achieves` the second. The third, `Evening clinics`, is an `intervention` that is not a `strategy` and `achieves` nothing yet.
+          - `Text reminders and flexible booking` and `Evening clinics` each `remediate` the `problem`.
+          - Three `outcomes`. `Text reminders and flexible booking` `leads to` `Less need to overbook clinics`; `Consent-based contact` `leads to` `Slower first contact with new patients`; `Evening clinics` `leads to` `Staff rota changes`.
+
+  - id: n-policy-sets
+    type: Need
+    properties:
+      name: ["A policy sets objectives"]
+      description: ["A `policy` `sets` the `objectives` it is to achieve, and an `objective` can `address` a `need`."]
+      example: ["`Outpatient access policy` `sets` `Keep patient contact data lawful`."]
+  - id: n-intervention-kinds
+    type: Need
+    properties:
+      name: ["The kinds of intervention"]
+      description: ["A `strategy` is a kind of `intervention`: a structured approach. The model can ask for the `strategies` alone, or for every `intervention`."]
+      example: ["Asking for the `strategies` returns `Consent-based contact` and not `Evening clinics`; asking for every `intervention` returns both."]
+  - id: n-achieves
+    type: Need
+    properties:
+      name: ["An intervention achieves an objective"]
+      description: ["An `intervention` `achieves` an `objective`. An `objective` with none is unsupported, which is different from one that is achieved."]
+      example: ["`Consent-based contact` `achieves` `Keep patient contact data lawful`."]
+  - id: n-problem
+    type: Need
+    properties:
+      name: ["An intervention remediates a problem"]
+      description: ["A `problem` stands in the way of an `objective`, and an `intervention` `remediates` it."]
+      example: ["`Evening clinics` `remediates` `Patients cannot easily rebook`."]
+  - id: n-outcome
+    type: Need
+    properties:
+      name: ["An intervention leads to outcomes"]
+      description: ["An `intervention` `leads to` an `outcome`, whether or not it was intended. What it costs is a `cost` it `incurs`."]
+      example: ["`Consent-based contact` `leads to` `Slower first contact with new patients`."]
+  - id: q-policy-1
+    type: Question
+    properties:
+      name: ["What does the policy set out to achieve?"]
+      description: ["Which `objectives` does `Outpatient access policy` `set`?"]
+      expected: ["`Missed appointments below 5% by 2028` and `Keep patient contact data lawful`."]
+    references:
+      scenario: [s-missed-appointments]
+      needs: [n-policy-sets]
+  - id: q-policy-2
+    type: Question
+    properties:
+      name: ["What achieves the missed-appointments objective?"]
+      description: ["Which `interventions` `achieve` `Missed appointments below 5% by 2028`?"]
+      expected: ["`Text reminders and flexible booking`, and no other."]
+    references:
+      scenario: [s-missed-appointments]
+      needs: [n-achieves]
+  - id: q-policy-3
+    type: Question
+    properties:
+      name: ["Which interventions are not strategies?"]
+      description: ["Which `interventions` are not `strategies`?"]
+      expected: ["`Evening clinics`, and no other."]
+    references:
+      scenario: [s-missed-appointments]
+      needs: [n-intervention-kinds]
+  - id: q-policy-4
+    type: Question
+    properties:
+      name: ["Is any objective unsupported?"]
+      description: ["Is there an `objective` that no `intervention` `achieves`?"]
+      expected: ["None."]
+    references:
+      scenario: [s-missed-appointments]
+      needs: [n-achieves]
+  - id: q-policy-5
+    type: Question
+    properties:
+      name: ["What deals with the problem?"]
+      description: ["Which `interventions` `remediate` `Patients cannot easily rebook`?"]
+      expected: ["`Text reminders and flexible booking` and `Evening clinics`, and no other."]
+    references:
+      scenario: [s-missed-appointments]
+      needs: [n-problem]
+  - id: q-policy-6
+    type: Question
+    properties:
+      name: ["What follows from the consent rule?"]
+      description: ["What `outcomes` does `Consent-based contact` `lead to`?"]
+      expected: ["`Slower first contact with new patients`, and no other."]
+    references:
+      scenario: [s-missed-appointments]
+      needs: [n-outcome]
+  - id: q-policy-7
+    type: Question
+    properties:
+      name: ["Which interventions have a cost recorded?"]
+      description: ["Which `interventions` `incur` a `cost`?"]
+      expected: ["`Text reminders and flexible booking`, and no other."]
+    references:
+      scenario: [s-missed-appointments]
+      needs: [n-outcome]

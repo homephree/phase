@@ -1,0 +1,9 @@
+id: phase-interest
+title: "Interest"
+description: |-
+  The Interest concern: whose interests a plan serves. Elements typed by the concern's own classes (a package is exact, so a profile's subclasses are not included), and the relationships among them.
+  Stakeholders: sponsors, clinicians, patients, the public.
+  Concerns: who needs what.
+schemas: [default:@phase]
+packages: ["Interest"]
+label_property: name

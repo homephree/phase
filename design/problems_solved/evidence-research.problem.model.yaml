@@ -1,0 +1,74 @@
+# Scenario: Evidence and Research. A problem in the `problem` language: what a model must be able to say, and the questions it must answer. Everything here is invented.
+id: evidence-research-problem
+schemas: [default:@problem]
+
+elements:
+  - id: s-do-reminders-work
+    type: Scenario
+    properties:
+      name: ["Do text reminders reduce missed appointments?"]
+      description:
+        - |-
+          `Brackenshire Health Partnership` wants to see what it is claiming about text reminders and how well each claim is supported.
+
+          The world as it stands:
+
+          - Two `claims`: `Text reminders reduce missed appointments` and `Reminders cost more than they save`.
+          - Three pieces of `evidence`. `Pilot attendance figures` and `Published review of reminder trials` each `support` the first `claim`. `Single-site audit showing no change` `contradicts` it.
+          - Nothing supports or contradicts the second `claim`.
+          - The `benefit` `Fewer missed appointments` is `evidenced by` the first `claim`.
+
+  - id: n-claim
+    type: Need
+    properties:
+      name: ["A claim"]
+      description: ["A `claim` is a statement asserted to be true. It stands whether or not anything bears on it, so an untested `claim` can be asked for."]
+      example: ["`Reminders cost more than they save` is a `claim` with no `evidence`."]
+  - id: n-for-and-against
+    type: Need
+    properties:
+      name: ["Evidence for and against"]
+      description: ["`Evidence` `supports` or `contradicts` a `claim`, and the two are kept apart, so a contested `claim` can be seen."]
+      example: ["`Single-site audit showing no change` `contradicts` `Text reminders reduce missed appointments`."]
+  - id: n-rests-on
+    type: Need
+    properties:
+      name: ["What rests on a claim"]
+      description: ["Any element can be `evidenced by` a `claim`: the claim it rests on."]
+      example: ["`Fewer missed appointments` is `evidenced by` `Text reminders reduce missed appointments`."]
+  - id: q-evidence-research-1
+    type: Question
+    properties:
+      name: ["What supports the reminders claim?"]
+      description: ["Which `evidence` `supports` `Text reminders reduce missed appointments`?"]
+      expected: ["`Pilot attendance figures` and `Published review of reminder trials`."]
+    references:
+      scenario: [s-do-reminders-work]
+      needs: [n-for-and-against]
+  - id: q-evidence-research-2
+    type: Question
+    properties:
+      name: ["Which claims are contested?"]
+      description: ["Which `claims` have `evidence` both for and against?"]
+      expected: ["`Text reminders reduce missed appointments`, and no other."]
+    references:
+      scenario: [s-do-reminders-work]
+      needs: [n-for-and-against]
+  - id: q-evidence-research-3
+    type: Question
+    properties:
+      name: ["Which claims are untested?"]
+      description: ["Which `claims` have no `evidence` either way?"]
+      expected: ["`Reminders cost more than they save`, and no other."]
+    references:
+      scenario: [s-do-reminders-work]
+      needs: [n-claim]
+  - id: q-evidence-research-4
+    type: Question
+    properties:
+      name: ["What rests on the reminders claim?"]
+      description: ["What is `evidenced by` `Text reminders reduce missed appointments`?"]
+      expected: ["`Fewer missed appointments`."]
+    references:
+      scenario: [s-do-reminders-work]
+      needs: [n-rests-on]

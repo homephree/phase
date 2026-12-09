@@ -1,0 +1,14 @@
+# The commercial profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-commercial
+schemas:
+  - default:@phase
+  - commercial:@phase-commercial
+  - time:@phase-time
+
+elements:
+  - {id: system, type: System, properties: {name: ["Brackenshire scheduling system"]}}
+  - {id: strategy, type: "commercial:SourcingStrategy", properties: {name: ["Buy scheduling software"], category: ["Software"], approach: ["Buy"]}}
+  - {id: supplier, type: "commercial:Supplier", properties: {name: ["Made-Up Software Ltd"]}}
+  - {id: contract, type: "commercial:Contract", properties: {name: ["Scheduling software contract"], startDate: ["2027-04"], endDate: ["2032-03"], value: ["750000"], basis: ["Forecast"], timeframe: ["Near"]}, references: {supplier: [supplier], supplies: [system]}}
+  - {id: procurement, type: "commercial:Procurement", properties: {name: ["Scheduling software procurement"], route: ["Framework call-off"]}, references: {awards: [contract]}}

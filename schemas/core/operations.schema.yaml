@@ -1,0 +1,37 @@
+# PHASe core, part: Operations. The core is one schema id, `phase`, one part-file per concern (design/01-modularity.md, A2).
+# Concern: what runs day to day.
+# The core is the executive model: few classes, text-only properties, and every link an owned reference on the class it is a fact about (A56-A58).
+id: phase
+namespace: "https://humphries.tech/phase#"
+package: Operations   # the concern: every class in this file is in it (A13)
+
+classes:
+  - name: Service
+    extends: Element
+    description: "Something provided to a population on agreed terms."
+    properties:
+      - {name: serves, range: Population, multivalued: true, description: "A population the service is for."}
+      - {name: realisedBy, range: System, multivalued: true, description: "A system that provides it."}
+      - {name: addresses, range: Need, multivalued: true, description: "A need it is there to meet."}
+      - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
+      - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
+      - {name: compliesWith, range: Standard, multivalued: true, description: "A standard it is held to."}
+  - name: Process
+    extends: Element
+    description: "A repeatable sequence of operational activity."
+    properties:
+      - {name: implements, range: Service, multivalued: true, description: "A service the process carries out."}
+      - {name: performedBy, range: Staff, multivalued: true, description: "Who carries it out."}
+      - {name: compliesWith, range: Standard, multivalued: true, description: "A standard it is held to."}
+  - name: System
+    extends: Element
+    description: "An operated assembly that provides a service."
+    properties:
+      - {name: replaces, range: System, multivalued: true, description: "A system this one takes the place of."}
+      - {name: operatedBy, range: Staff, multivalued: true, description: "Who runs it."}
+      - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
+      - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
+      - {name: compliesWith, range: Standard, multivalued: true, description: "A standard it is held to."}
+  - name: Staff
+    extends: Element
+    description: "The people who deliver and operate."

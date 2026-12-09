@@ -1,0 +1,54 @@
+# Tests that hold for every profile (design/03-mixins-and-profiles.md). Run against each profile's schema:
+#   gulliver test @phase-digital --tests tests/schema/profiles.test.yaml     (and the others; see tools/check.py)
+id: profiles
+about: "design/03-mixins-and-profiles.md; register entries A19, A21, A25, A57, A59"
+tests:
+  - id: every-class-has-a-description
+    covers: [A18]
+    tags: [schema]
+    query: |
+      SELECT ?c WHERE { ?c a rdfs:Class . FILTER NOT EXISTS { ?c rdfs:comment ?d } }
+    expect: {empty: true}
+  - id: every-class-is-in-a-concern
+    covers: [A13]
+    tags: [schema]
+    description: "Each class is in a concern: the profile's own, and the core concern of the class it extends."
+    query: |
+      SELECT ?c WHERE { ?c a rdfs:Class . FILTER (?c NOT IN (default:Element, default:Abstraction, default:Actual, default:Time)) FILTER NOT EXISTS { ?c a gul:RelationshipType } FILTER NOT EXISTS { ?c rdfs:subClassOf* ?p . ?p gul:package ?k } }
+    expect: {empty: true}
+  - id: every-mixin-is-abstract
+    covers: [A19]
+    tags: [schema, mixin]
+    description: "Nothing is typed as a mixin."
+    query: |
+      SELECT ?m WHERE { VALUES ?m { default:Abstraction default:Actual default:Time } ?m a rdfs:Class . FILTER NOT EXISTS { ?m gul:abstract true } }
+    expect: {empty: true}
+  - id: a-design-is-not-an-actual
+    covers: [A21]
+    tags: [schema, mixin]
+    description: "A class is a design (Abstraction) or an inventory of actual things (Actual), never both; and an actual is not a subclass of its design."
+    query: |
+      SELECT ?c WHERE { ?c rdfs:subClassOf+ default:Abstraction . ?c rdfs:subClassOf+ default:Actual }
+    expect: {empty: true}
+  - id: a-forecast-is-only-made-of-an-actual-or-a-value
+    covers: [A59]
+    tags: [schema, mixin]
+    description: "A design is not a record or a forecast: no class applies both Abstraction and Time."
+    query: |
+      SELECT ?c WHERE { ?c rdfs:subClassOf+ default:Abstraction . ?c rdfs:subClassOf+ default:Time }
+    expect: {empty: true}
+  - id: every-class-with-a-figure-says-record-or-forecast
+    covers: [A59]
+    tags: [schema, mixin]
+    description: "A class that carries a number applies Time, so every figure says whether it was observed or is expected."
+    query: |
+      SELECT DISTINCT ?c WHERE { ?s sh:targetClass ?c ; sh:property ?p . ?p sh:path ?path ; sh:pattern ?x . FILTER (?path IN (default:value, default:wholeTimeEquivalent, default:vacant))
+        FILTER NOT EXISTS { ?c rdfs:subClassOf+ default:Time } FILTER NOT EXISTS { ?c a gul:RelationshipType } }
+    expect: {empty: true}
+  - id: a-relationship-type-has-properties
+    covers: [A57]
+    tags: [schema]
+    description: "A relationship type is declared only for a link with properties of its own; every other link is an owned reference."
+    query: |
+      SELECT ?r WHERE { ?r a gul:RelationshipType . FILTER NOT EXISTS { ?s sh:targetClass ?r ; sh:property ?p . ?p sh:path ?path . FILTER (?path NOT IN (gul:source, gul:target)) } }
+    expect: {empty: true}

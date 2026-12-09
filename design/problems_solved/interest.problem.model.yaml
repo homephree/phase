@@ -1,0 +1,58 @@
+# Scenario: Interest. A problem in the `problem` language: what a model must be able to say, and the questions it must answer. Everything here is invented.
+id: interest-problem
+schemas: [default:@problem]
+
+elements:
+  - id: s-who-is-affected
+    type: Scenario
+    properties:
+      name: ["Who is affected by missed outpatient appointments"]
+      description:
+        - |-
+          `Brackenshire Health Partnership` wants to see who is affected by missed outpatient appointments and what each group needs.
+
+          The world as it stands:
+
+          - Three `populations`: `Long-term condition patients`, `Working-age patients` and `Carers`.
+          - Three `needs`. `Long-term condition patients` `need` `To be reminded of an appointment` and `Morning appointments`. `Carers` `need` `To know about clinic delays`.
+          - Nothing is recorded for `Working-age patients`.
+
+  - id: n-population
+    type: Need
+    properties:
+      name: ["A population is named"]
+      description: ["A `population` is a group of people a plan serves. It stands by itself: a `population` with no `need` recorded is still there, and that absence can be asked for."]
+      example: ["`Working-age patients` is a `population` with no `need`. Asking for every `population` returns it."]
+  - id: n-needs
+    type: Need
+    properties:
+      name: ["A population needs"]
+      description: ["A `population` `needs` something it requires or wants. The link is owned by the `population`, so one `need` can be shared by several."]
+      example: ["`Carers` `need` `To know about clinic delays`. Asking who needs it returns `Carers`."]
+  - id: q-interest-1
+    type: Question
+    properties:
+      name: ["What do long-term condition patients need?"]
+      description: ["What does `Long-term condition patients` `need`?"]
+      expected: ["`To be reminded of an appointment` and `Morning appointments`, and no other."]
+    references:
+      scenario: [s-who-is-affected]
+      needs: [n-needs]
+  - id: q-interest-2
+    type: Question
+    properties:
+      name: ["Who needs to know about delays?"]
+      description: ["Which `populations` `need` `To know about clinic delays`?"]
+      expected: ["`Carers`, and no other."]
+    references:
+      scenario: [s-who-is-affected]
+      needs: [n-needs]
+  - id: q-interest-3
+    type: Question
+    properties:
+      name: ["Whose needs are not recorded?"]
+      description: ["Which `populations` have no `need`?"]
+      expected: ["`Working-age patients`, and no other."]
+    references:
+      scenario: [s-who-is-affected]
+      needs: [n-population, n-needs]

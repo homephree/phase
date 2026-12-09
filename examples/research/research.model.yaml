@@ -1,0 +1,11 @@
+# The research profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-research
+schemas:
+  - default:@phase
+  - research:@phase-research
+
+elements:
+  - {id: hypothesis, type: "research:Hypothesis", properties: {name: ["Text reminders reduce missed appointments"]}}
+  - {id: finding, type: "research:Finding", properties: {name: ["Missed appointments fell in the pilot clinics"], strength: ["Moderate"]}, references: {supports: [hypothesis]}}
+  - {id: study, type: "research:Study", properties: {name: ["Reminder pilot evaluation"], design: ["Evaluation"]}, references: {tests: [hypothesis], reports: [finding]}}

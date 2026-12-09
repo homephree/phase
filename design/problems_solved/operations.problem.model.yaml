@@ -1,0 +1,89 @@
+# Scenario: Operations. A problem in the `problem` language: what a model must be able to say, and the questions it must answer. Everything here is invented.
+id: operations-problem
+schemas: [default:@problem]
+
+elements:
+  - id: s-bed-management
+    type: Scenario
+    properties:
+      name: ["Run the ward bed-management service"]
+      description:
+        - |-
+          `Brackenshire Health Partnership` runs a bed-management service and wants to see who it is for, what provides it and who runs it.
+
+          The world as it stands:
+
+          - One `service`, `Bed management`. It `serves` the `population` `Inpatients`, `addresses` the `need` `A bed when admitted`, and is `realised by` the `system` `Bed board`.
+          - `Bed board` `replaces` the `system` `Whiteboard and spreadsheet` and is `operated by` the `staff` `Site operations team`. It `complies with` the `standard` `Clinical safety standard`.
+          - One `process`, `Daily bed meeting`, `implements` `Bed management` and is `performed by` `Site operations team`.
+          - A second `service`, `Discharge lounge`, has nothing recorded.
+
+  - id: n-service
+    type: Need
+    properties:
+      name: ["A service and who it is for"]
+      description: ["A `service` `serves` a `population` and `addresses` a `need`."]
+      example: ["`Bed management` `serves` `Inpatients`."]
+  - id: n-realised
+    type: Need
+    properties:
+      name: ["A system provides a service"]
+      description: ["A `service` is `realised by` a `system`. A `service` with none has nothing recorded behind it."]
+      example: ["`Bed management` is `realised by` `Bed board`."]
+  - id: n-replaces
+    type: Need
+    properties:
+      name: ["A system replaces another"]
+      description: ["A `system` `replaces` the one it takes the place of."]
+      example: ["`Bed board` `replaces` `Whiteboard and spreadsheet`."]
+  - id: n-staff
+    type: Need
+    properties:
+      name: ["Who does the work"]
+      description: ["`Staff` `operate` a `system` and `perform` a `process`, and a `process` `implements` a `service`."]
+      example: ["`Daily bed meeting` is `performed by` `Site operations team`."]
+  - id: q-operations-1
+    type: Question
+    properties:
+      name: ["What provides bed management?"]
+      description: ["Which `system` `realises` `Bed management`?"]
+      expected: ["`Bed board`, and no other."]
+    references:
+      scenario: [s-bed-management]
+      needs: [n-realised]
+  - id: q-operations-2
+    type: Question
+    properties:
+      name: ["What did the bed board replace?"]
+      description: ["What does `Bed board` `replace`?"]
+      expected: ["`Whiteboard and spreadsheet`."]
+    references:
+      scenario: [s-bed-management]
+      needs: [n-replaces]
+  - id: q-operations-3
+    type: Question
+    properties:
+      name: ["Which services have no system behind them?"]
+      description: ["Which `services` are `realised by` no `system`?"]
+      expected: ["`Discharge lounge`, and no other."]
+    references:
+      scenario: [s-bed-management]
+      needs: [n-realised]
+  - id: q-operations-4
+    type: Question
+    properties:
+      name: ["What does the site operations team do?"]
+      description: ["What does `Site operations team` `operate` or `perform`?"]
+      expected: ["`Bed board` and `Daily bed meeting`."]
+    references:
+      scenario: [s-bed-management]
+      needs: [n-staff]
+  - id: q-operations-5
+    type: Question
+    properties:
+      name: ["Who is bed management for?"]
+      description: ["Which `populations` does `Bed management` `serve`?"]
+      expected: ["`Inpatients`."]
+    references:
+      scenario: [s-bed-management]
+      needs: [n-service]

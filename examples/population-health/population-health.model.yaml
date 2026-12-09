@@ -1,0 +1,15 @@
+# The population health profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-population-health
+schemas:
+  - default:@phase
+  - pophealth:@phase-population-health
+  - time:@phase-time
+
+elements:
+  - {id: pop, type: Population, properties: {name: ["Residents of Brackenshire"]}}
+  - {id: most, type: "pophealth:Segment", properties: {name: ["Residents of the most deprived fifth of Brackenshire"], criteria: ["Most deprived fifth of neighbourhoods"]}, references: {within: [pop]}}
+  - {id: least, type: "pophealth:Segment", properties: {name: ["Residents of the least deprived fifth of Brackenshire"], criteria: ["Least deprived fifth of neighbourhoods"]}, references: {within: [pop]}}
+  - {id: gap, type: "pophealth:Inequality", properties: {name: ["Gap in healthy life expectancy"], dimension: ["Deprivation"]}, references: {between: [most, least]}}
+  - {id: prevention, type: "pophealth:Prevention", properties: {name: ["Blood pressure checks in community pharmacies"], level: ["Secondary"]}, references: {remediates: [gap]}}
+  - {id: measure, type: "pophealth:PopulationMeasure", properties: {name: ["Healthy life expectancy, most deprived fifth"], value: ["54"], unit: ["years"], basis: ["Record"], timeframe: ["Current"]}, references: {of: [most]}}

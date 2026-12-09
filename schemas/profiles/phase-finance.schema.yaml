@@ -1,0 +1,48 @@
+# PHASe profile: finance, specialist. The money: costs and benefits as figures by year, the budgets they fall in, and the provision held against what may go wrong.
+# A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
+# extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
+id: phase-finance
+namespace: "https://humphries.tech/phase#"
+package: Finance   # the profile's own concern, beside the core concern each derived class inherits (A13)
+imports: [phase:@phase, time:@phase-time]
+
+classes:
+  - name: CostLine
+    extends: ["phase:Cost", "time:Time"]
+    description: "A cost as a figure for a year."
+    properties:
+      - {name: value, range: decimal, required: true, description: "The figure, in pounds."}
+      - {name: kind, range: SpendKind, required: true, description: "Capital or revenue."}
+      - {name: financialYear, range: string, description: "The year it falls in, as 2027/28."}
+      - {name: recurring, range: boolean, description: "Whether it recurs each year."}
+  - name: Contingency
+    extends: ["phase:Cost", "time:Time"]
+    description: "Money held against what may go wrong."
+    properties:
+      - {name: value, range: decimal, description: "The figure, in pounds."}
+      - {name: covers, range: "phase:Cost", multivalued: true, description: "The costs it is held against."}
+  - name: FinancialBenefit
+    extends: ["phase:Benefit", "time:Time"]
+    description: "A benefit as a figure for a year."
+    properties:
+      - {name: value, range: decimal, required: true, description: "The figure, in pounds."}
+      - {name: cashReleasing, range: boolean, required: true, description: "Whether it releases cash from a budget."}
+      - {name: financialYear, range: string, description: "The year it falls in, as 2027/28."}
+  - name: Budget
+    extends: ["phase:Constraint", "time:Time"]
+    description: "A limit on what may be spent."
+    properties:
+      - {name: purpose, range: BudgetPurpose, required: true, description: "Transform: changing the system. Run: operating services. Maintain: keeping systems in working order."}
+      - {name: value, range: decimal, description: "The figure, in pounds."}
+      - {name: financialYear, range: string, description: "The year it is for, as 2027/28."}
+      - {name: funds, range: "phase:Element", multivalued: true, description: "The projects, services or systems paid from it."}
+  - name: Asset
+    extends: ["phase:Element", "time:Time"]
+    description: "Something of value that is owned and accounted for."
+    properties:
+      - {name: value, range: decimal, description: "Its book value, in pounds."}
+      - {name: provides, range: "phase:Capability", multivalued: true, description: "A capability the asset provides."}
+
+enums:
+  - {name: SpendKind, values: [Capital, Revenue]}
+  - {name: BudgetPurpose, values: [Transform, Run, Maintain]}

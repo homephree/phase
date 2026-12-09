@@ -1,0 +1,8 @@
+nodes:
+- id: "https://humphries.tech/phase#Claim"
+  type_iri: Evidence and Research
+  label: Claim
+- id: "https://humphries.tech/phase#Evidence"
+  type_iri: Evidence and Research
+  label: Evidence
+edges: []

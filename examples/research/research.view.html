@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gulliver view</title>
+<style>body { font-family: system-ui, sans-serif; margin: 1.5rem; }</style>
+</head>
+<body>
+<p id="status">Drawing diagram…</p>
+<pre class="mermaid" id="diagram" style="visibility:hidden">
+flowchart TD
+    https___humphries_tech_phase_model_example_research_hypothesis["«Hypothesis»\nText reminders reduce missed appointments"]
+    https___humphries_tech_phase_model_example_research_finding["«Finding»\nMissed appointments fell in the pilot clinics"]
+    https___humphries_tech_phase_model_example_research_study["«Study»\nReminder pilot evaluation"]
+    https___humphries_tech_phase_model_example_research_study --&gt;|"reports"| https___humphries_tech_phase_model_example_research_finding
+    https___humphries_tech_phase_model_example_research_finding --&gt;|"supports"| https___humphries_tech_phase_model_example_research_hypothesis
+    https___humphries_tech_phase_model_example_research_study --&gt;|"tests"| https___humphries_tech_phase_model_example_research_hypothesis
+</pre>
+<script type="module">
+const status = document.getElementById("status");
+const diagram = document.getElementById("diagram");
+try {
+  const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+  mermaid.initialize({ startOnLoad: false, maxTextSize: 5000000, maxEdges: 20000 });
+  await mermaid.run({ nodes: [diagram] });
+  diagram.style.visibility = "visible";
+  status.remove();
+} catch (error) {
+  status.textContent = "Could not draw the diagram (is mermaid.js reachable?): " + error;
+  diagram.style.visibility = "visible";
+}
+</script>
+</body>
+</html>

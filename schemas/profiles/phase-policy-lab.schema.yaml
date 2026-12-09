@@ -1,0 +1,27 @@
+# PHASe profile: policy lab, executive. Exploring what a policy could do before committing to it: the levers, the pilots that test them and what else they cause.
+# A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
+# extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
+id: phase-policy-lab
+namespace: "https://humphries.tech/phase#"
+package: Policy Lab   # the profile's own concern, beside the core concern each derived class inherits (A13)
+imports: [phase:@phase]
+
+classes:
+  - name: PolicyLever
+    extends: "phase:Intervention"
+    description: "An intervention by the means government has to hand."
+    properties:
+      - {name: lever, range: LeverKind, required: true, description: "The means used."}
+  - name: Pilot
+    extends: "phase:Intervention"
+    description: "A small-scale trial of an intervention, run to learn whether it works."
+    properties:
+      - {name: trials, range: "phase:Intervention", description: "The intervention it is a trial of."}
+      - {name: tests, range: "phase:Claim", multivalued: true, description: "A claim the pilot is run to test."}
+      - {name: scale, range: string, description: "How large it is: the places and the people."}
+  - name: UnintendedConsequence
+    extends: "phase:Outcome"
+    description: "An outcome of an intervention that was not its purpose."
+
+enums:
+  - {name: LeverKind, values: [Legislate, Regulate, Fund, Tax, Provide, Inform, Convene]}

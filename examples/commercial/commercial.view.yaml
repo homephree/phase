@@ -1,0 +1,29 @@
+nodes:
+- id: "https://humphries.tech/phase/model/example-commercial#system"
+  type_iri: "https://humphries.tech/phase#System"
+  label: Brackenshire scheduling system
+- id: "https://humphries.tech/phase/model/example-commercial#strategy"
+  type_iri: "https://humphries.tech/phase#SourcingStrategy"
+  label: Buy scheduling software
+- id: "https://humphries.tech/phase/model/example-commercial#supplier"
+  type_iri: "https://humphries.tech/phase#Supplier"
+  label: Made-Up Software Ltd
+- id: "https://humphries.tech/phase/model/example-commercial#contract"
+  type_iri: "https://humphries.tech/phase#Contract"
+  label: Scheduling software contract
+- id: "https://humphries.tech/phase/model/example-commercial#procurement"
+  type_iri: "https://humphries.tech/phase#Procurement"
+  label: Scheduling software procurement
+edges:
+- id: "https://humphries.tech/phase/model/example-commercial#procurement|https://humphries.tech/phase#awards|https://humphries.tech/phase/model/example-commercial#contract"
+  type_iri: "https://humphries.tech/phase#awards"
+  source: "https://humphries.tech/phase/model/example-commercial#procurement"
+  target: "https://humphries.tech/phase/model/example-commercial#contract"
+- id: "https://humphries.tech/phase/model/example-commercial#contract|https://humphries.tech/phase#supplier|https://humphries.tech/phase/model/example-commercial#supplier"
+  type_iri: "https://humphries.tech/phase#supplier"
+  source: "https://humphries.tech/phase/model/example-commercial#contract"
+  target: "https://humphries.tech/phase/model/example-commercial#supplier"
+- id: "https://humphries.tech/phase/model/example-commercial#contract|https://humphries.tech/phase#supplies|https://humphries.tech/phase/model/example-commercial#system"
+  type_iri: "https://humphries.tech/phase#supplies"
+  source: "https://humphries.tech/phase/model/example-commercial#contract"
+  target: "https://humphries.tech/phase/model/example-commercial#system"

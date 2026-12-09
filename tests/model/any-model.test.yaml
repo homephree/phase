@@ -1,0 +1,53 @@
+# Tests that hold for any model written in PHASe, whatever its scenario or its profiles. Run against each example (see tools/check.py):
+#   gulliver test @example-core --tests tests/model/any-model.test.yaml
+id: any-model
+about: "design/04-testing.md, M-tests that hold for every model"
+tests:
+  - id: model-is-sound
+    covers: [A13, A18]
+    tags: [model]
+    check: true
+    expect: {accepted: true}
+  - id: every-element-belongs-to-a-concern
+    covers: [A13]
+    tags: [model]
+    description: "Every element's class, or an ancestor of it, is in a concern's package."
+    query: |
+      SELECT ?name WHERE { ?e a ?t ; default:name ?name . FILTER NOT EXISTS { ?t rdfs:subClassOf* ?c . ?c gul:package ?p } }
+    expect: {empty: true}
+  - id: no-two-elements-of-a-class-share-a-name
+    covers: [A18]
+    tags: [model]
+    description: "Within one class, a name picks out one element."
+    query: |
+      SELECT ?t ?name WHERE { ?a a ?t ; default:name ?name . ?b a ?t ; default:name ?name . FILTER (?a != ?b) }
+    expect: {empty: true}
+  - id: a-risk-threatens-something-that-can-be-harmed
+    covers: [A57]
+    tags: [model]
+    description: "`threatens` may point at any element, so the kinds are held here: an objective, outcome, service, project or output."
+    query: |
+      SELECT ?name WHERE { ?r default:threatens ?t . ?r default:name ?name . FILTER NOT EXISTS { ?t a/rdfs:subClassOf* ?k . FILTER (?k IN (default:Objective, default:Outcome, default:Service, default:Project, default:Output)) } }
+    expect: {empty: true}
+  - id: a-measure-tracks-something-that-can-be-measured
+    covers: [A57]
+    tags: [model]
+    description: "`tracks` points at an objective, outcome, programme, project, service or process."
+    query: |
+      SELECT ?name WHERE { ?m default:tracks ?t . ?m default:name ?name . FILTER NOT EXISTS { ?t a/rdfs:subClassOf* ?k . FILTER (?k IN (default:Objective, default:Outcome, default:Programme, default:Project, default:Service, default:Process)) } }
+    expect: {empty: true}
+  - id: a-decision-is-informed-by-a-measure-or-evidence
+    covers: [A57]
+    tags: [model]
+    description: "`informedBy` points at a measure or at evidence."
+    query: |
+      SELECT ?name WHERE { ?d default:informedBy ?t . ?d default:name ?name . FILTER NOT EXISTS { ?t a/rdfs:subClassOf* ?k . FILTER (?k IN (default:Measure, default:Evidence)) } }
+    expect: {empty: true}
+  - id: an-actual-conforms-to-a-design-of-its-kind
+    covers: [A21]
+    tags: [model, mixin]
+    description: "Where an actual names its design, the design applies Abstraction and the two share a core class: a post conforms to a role, not to a pathway."
+    query: |
+      SELECT ?name WHERE { ?a default:conformsTo ?d ; default:name ?name . FILTER ( NOT EXISTS { ?d a/rdfs:subClassOf* default:Abstraction } ||
+        NOT EXISTS { ?a a/rdfs:subClassOf* ?k . ?d a/rdfs:subClassOf* ?k . ?k gul:package ?p . FILTER (?k != default:Element) } ) }
+    expect: {empty: true}

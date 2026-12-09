@@ -1,0 +1,62 @@
+# PHASe profile: digital, specialist. Digital, data and technology, with information governance and cyber security: the applications and platforms behind a system, the data they hold, and what protects them.
+# A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
+# extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
+id: phase-digital
+namespace: "https://humphries.tech/phase#"
+package: Digital   # the profile's own concern, beside the core concern each derived class inherits (A13)
+imports: [phase:@phase, abstraction:@phase-abstraction, actual:@phase-actual, time:@phase-time]
+
+classes:
+  - name: DigitalService
+    extends: "phase:Service"
+    description: "A service delivered through software."
+    properties:
+      - {name: channel, range: string, description: "How people reach it: web, app, telephone, in person."}
+  - name: Application
+    extends: ["phase:System", "abstraction:Abstraction"]
+    description: "The design of a piece of software: the kind of application, at a level of abstraction."
+  - name: ApplicationActual
+    extends: ["phase:System", "actual:Actual", "time:Time"]
+    description: "A piece of software as deployed: this trust's patient record. It points at its design with conformsTo."
+    properties:
+      - {name: supplier, range: string, description: "Who supplies it."}
+      - {name: lifecycle, range: Lifecycle, description: "Where it is in its life."}
+      - {name: partOf, range: "phase:System", description: "The larger system it is a part of."}
+      - {name: hostedOn, range: Platform, multivalued: true, description: "The platform it runs on."}
+      - {name: holds, range: Dataset, multivalued: true, description: "The data it holds."}
+  - name: Platform
+    extends: ["phase:System", "actual:Actual", "time:Time"]
+    description: "Technology that applications run on: hosting, networks, devices."
+    properties:
+      - {name: hosting, range: Hosting, description: "Where it runs."}
+  - name: Dataset
+    extends: "phase:Element"
+    description: "A body of data that is governed as one thing: a record, a register, a feed."
+    properties:
+      - {name: classification, range: DataClassification, description: "How sensitive it is."}
+      - {name: lawfulBasis, range: string, description: "The legal basis for holding and using it."}
+      - {name: controller, range: "phase:Owner", description: "The body that answers for it in law."}
+  - name: CyberRisk
+    extends: "phase:Risk"
+    description: "A risk to the confidentiality, integrity or availability of a system or its data."
+    properties:
+      - {name: threat, range: string, description: "Who or what would cause it."}
+  - name: SecurityControl
+    extends: "phase:Control"
+    description: "A control that protects a system or its data."
+    properties:
+      - {name: protects, range: "phase:System", multivalued: true, description: "The systems it protects."}
+
+relationships:
+  - name: dataFlow
+    source: ["phase:System"]
+    target: ["phase:System"]
+    description: "Data passing from one system to another. A relationship type because it has properties of its own."
+    properties:
+      - {name: carries, range: Dataset, multivalued: true, description: "The data that passes."}
+      - {name: agreement, range: string, description: "The sharing agreement it passes under."}
+
+enums:
+  - {name: Lifecycle, values: [Planned, Live, Legacy, Retired]}
+  - {name: Hosting, values: [OnPremises, PrivateCloud, PublicCloud, Supplier]}
+  - {name: DataClassification, values: [Open, Internal, Personal, SpecialCategory]}

@@ -1,0 +1,44 @@
+nodes:
+- id: "https://humphries.tech/phase/model/example-estates#owner"
+  type_iri: "https://humphries.tech/phase#Owner"
+  label: Brackenshire Health Partnership
+- id: "https://humphries.tech/phase/model/example-estates#service"
+  type_iri: "https://humphries.tech/phase#Service"
+  label: Community outpatient clinics
+- id: "https://humphries.tech/phase/model/example-estates#site"
+  type_iri: "https://humphries.tech/phase#Site"
+  label: Calder Vale Hospital site
+- id: "https://humphries.tech/phase/model/example-estates#facility"
+  type_iri: "https://humphries.tech/phase#Facility"
+  label: Outpatient block
+- id: "https://humphries.tech/phase/model/example-estates#backlog"
+  type_iri: "https://humphries.tech/phase#BacklogMaintenance"
+  label: Outpatient block backlog
+- id: "https://humphries.tech/phase/model/example-estates#scheme"
+  type_iri: "https://humphries.tech/phase#CapitalScheme"
+  label: Outpatient block refurbishment
+edges:
+- id: "https://humphries.tech/phase/model/example-estates#scheme|https://humphries.tech/phase#changes|https://humphries.tech/phase/model/example-estates#facility"
+  type_iri: "https://humphries.tech/phase#changes"
+  source: "https://humphries.tech/phase/model/example-estates#scheme"
+  target: "https://humphries.tech/phase/model/example-estates#facility"
+- id: "https://humphries.tech/phase/model/example-estates#backlog|https://humphries.tech/phase#facility|https://humphries.tech/phase/model/example-estates#facility"
+  type_iri: "https://humphries.tech/phase#facility"
+  source: "https://humphries.tech/phase/model/example-estates#backlog"
+  target: "https://humphries.tech/phase/model/example-estates#facility"
+- id: "https://humphries.tech/phase/model/example-estates#facility|https://humphries.tech/phase#hosts|https://humphries.tech/phase/model/example-estates#service"
+  type_iri: "https://humphries.tech/phase#hosts"
+  source: "https://humphries.tech/phase/model/example-estates#facility"
+  target: "https://humphries.tech/phase/model/example-estates#service"
+- id: "https://humphries.tech/phase/model/example-estates#scheme|https://humphries.tech/phase#incurs|https://humphries.tech/phase/model/example-estates#backlog"
+  type_iri: "https://humphries.tech/phase#incurs"
+  source: "https://humphries.tech/phase/model/example-estates#scheme"
+  target: "https://humphries.tech/phase/model/example-estates#backlog"
+- id: "https://humphries.tech/phase/model/example-estates#site|https://humphries.tech/phase#occupier|https://humphries.tech/phase/model/example-estates#owner"
+  type_iri: "https://humphries.tech/phase#occupier"
+  source: "https://humphries.tech/phase/model/example-estates#site"
+  target: "https://humphries.tech/phase/model/example-estates#owner"
+- id: "https://humphries.tech/phase/model/example-estates#facility|https://humphries.tech/phase#site|https://humphries.tech/phase/model/example-estates#site"
+  type_iri: "https://humphries.tech/phase#site"
+  source: "https://humphries.tech/phase/model/example-estates#facility"
+  target: "https://humphries.tech/phase/model/example-estates#site"

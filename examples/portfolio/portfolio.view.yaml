@@ -1,0 +1,61 @@
+nodes:
+- id: "https://humphries.tech/phase/model/example-portfolio#need"
+  type_iri: "https://humphries.tech/phase#Need"
+  label: To see test results without a phone call
+- id: "https://humphries.tech/phase/model/example-portfolio#programme"
+  type_iri: "https://humphries.tech/phase#Programme"
+  label: Brackenshire digital front door
+- id: "https://humphries.tech/phase/model/example-portfolio#project"
+  type_iri: "https://humphries.tech/phase#Project"
+  label: Test results in the app
+- id: "https://humphries.tech/phase/model/example-portfolio#output"
+  type_iri: "https://humphries.tech/phase#Output"
+  label: Test results shown in the app
+- id: "https://humphries.tech/phase/model/example-portfolio#portfolio"
+  type_iri: "https://humphries.tech/phase#Portfolio"
+  label: Brackenshire change portfolio
+- id: "https://humphries.tech/phase/model/example-portfolio#method"
+  type_iri: "https://humphries.tech/phase#Method"
+  label: Agile delivery in two-week sprints
+- id: "https://humphries.tech/phase/model/example-portfolio#gateway"
+  type_iri: "https://humphries.tech/phase#Gateway"
+  label: Beta readiness review
+- id: "https://humphries.tech/phase/model/example-portfolio#stage"
+  type_iri: "https://humphries.tech/phase#Stage"
+  label: Private beta
+- id: "https://humphries.tech/phase/model/example-portfolio#requirement"
+  type_iri: "https://humphries.tech/phase#Requirement"
+  label: Results appear within a day of the test
+edges:
+- id: "https://humphries.tech/phase/model/example-portfolio#requirement|https://humphries.tech/phase#arisesFrom|https://humphries.tech/phase/model/example-portfolio#need"
+  type_iri: "https://humphries.tech/phase#arisesFrom"
+  source: "https://humphries.tech/phase/model/example-portfolio#requirement"
+  target: "https://humphries.tech/phase/model/example-portfolio#need"
+- id: "https://humphries.tech/phase/model/example-portfolio#stage|https://humphries.tech/phase#endsAt|https://humphries.tech/phase/model/example-portfolio#gateway"
+  type_iri: "https://humphries.tech/phase#endsAt"
+  source: "https://humphries.tech/phase/model/example-portfolio#stage"
+  target: "https://humphries.tech/phase/model/example-portfolio#gateway"
+- id: "https://humphries.tech/phase/model/example-portfolio#requirement|https://humphries.tech/phase#metBy|https://humphries.tech/phase/model/example-portfolio#output"
+  type_iri: "https://humphries.tech/phase#metBy"
+  source: "https://humphries.tech/phase/model/example-portfolio#requirement"
+  target: "https://humphries.tech/phase/model/example-portfolio#output"
+- id: "https://humphries.tech/phase/model/example-portfolio#stage|https://humphries.tech/phase#method|https://humphries.tech/phase/model/example-portfolio#method"
+  type_iri: "https://humphries.tech/phase#method"
+  source: "https://humphries.tech/phase/model/example-portfolio#stage"
+  target: "https://humphries.tech/phase/model/example-portfolio#method"
+- id: "https://humphries.tech/phase/model/example-portfolio#project|https://humphries.tech/phase#produces|https://humphries.tech/phase/model/example-portfolio#output"
+  type_iri: "https://humphries.tech/phase#produces"
+  source: "https://humphries.tech/phase/model/example-portfolio#project"
+  target: "https://humphries.tech/phase/model/example-portfolio#output"
+- id: "https://humphries.tech/phase/model/example-portfolio#portfolio|https://humphries.tech/phase#programmes|https://humphries.tech/phase/model/example-portfolio#programme"
+  type_iri: "https://humphries.tech/phase#programmes"
+  source: "https://humphries.tech/phase/model/example-portfolio#portfolio"
+  target: "https://humphries.tech/phase/model/example-portfolio#programme"
+- id: "https://humphries.tech/phase/model/example-portfolio#portfolio|https://humphries.tech/phase#projects|https://humphries.tech/phase/model/example-portfolio#project"
+  type_iri: "https://humphries.tech/phase#projects"
+  source: "https://humphries.tech/phase/model/example-portfolio#portfolio"
+  target: "https://humphries.tech/phase/model/example-portfolio#project"
+- id: "https://humphries.tech/phase/model/example-portfolio#stage|https://humphries.tech/phase#stageOf|https://humphries.tech/phase/model/example-portfolio#project"
+  type_iri: "https://humphries.tech/phase#stageOf"
+  source: "https://humphries.tech/phase/model/example-portfolio#stage"
+  target: "https://humphries.tech/phase/model/example-portfolio#project"

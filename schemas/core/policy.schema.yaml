@@ -1,0 +1,32 @@
+# PHASe core, part: Policy. The core is one schema id, `phase`, one part-file per concern (design/01-modularity.md, A2).
+# Concern: what is intended and mandated.
+# The core is the executive model: few classes, text-only properties, and every link an owned reference on the class it is a fact about (A56-A58).
+id: phase
+namespace: "https://humphries.tech/phase#"
+package: Policy   # the concern: every class in this file is in it (A13)
+
+classes:
+  - name: Policy
+    extends: Element
+    description: "A stated intent or mandate of government or of a body."
+    properties:
+      - {name: sets, range: Objective, multivalued: true, description: "An objective the policy sets."}
+  - name: Objective
+    extends: Element
+    description: "A specific result a policy sets out to achieve."
+    properties:
+      - {name: addresses, range: Need, multivalued: true, description: "A need it is there to meet."}
+  - name: Problem
+    extends: Element
+    description: "What stands in the way of an objective."
+  - name: Intervention
+    extends: Element
+    description: "A change made to achieve an objective."
+    properties:
+      - {name: achieves, range: Objective, multivalued: true, description: "An objective it is to achieve."}
+      - {name: remediates, range: Problem, multivalued: true, description: "A problem it overcomes."}
+      - {name: leadsTo, range: Outcome, multivalued: true, description: "A change that results from it, intended or not."}
+      - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
+  - name: Strategy
+    extends: Intervention
+    description: "A structured approach to achieving objectives."

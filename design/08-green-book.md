@@ -1,0 +1,45 @@
+# The Green Book business case in PHASe
+
+HM Treasury's Green Book (2026 edition) is the UK government's guidance on appraisal, and its business case guidance sets out the Five Case Model (Table 2). This file is the design of
+the business case profile (`schemas/profiles/phase-business-case.schema.yaml`).
+
+## The filter (A50)
+
+The intent is not to re-create a business case, or to approve one. It is to extract what bears on the architecture of the whole system, so the options that were applied to it can be understood
+and tracked through delivery. A thing earns a place only if it is a core architectural concept and either changes or constrains the architecture or is tracked through delivery.
+
+| In the case | Architecture question it answers | Kept |
+|---|---|---|
+| Option, preferred option, approving decision | What alternatives were there, what was chosen, by whom? | yes |
+| Needs, objectives, outcomes, benefits | Which part of the architecture is accountable for which result? | yes |
+| Costs, budgets | Which system, service or delivery carries which cost, and pays from which budget? | yes |
+| Constraints (funding, contract expiry, dependencies) | What limits the architecture? | yes |
+| Risks, contingencies, mitigations | What threatens delivery, and what covers it? | yes |
+| Owners, controls, milestones | Who is accountable, through what gates? | yes |
+| What is sourced, bought or built | Which components come from where? | yes |
+| Case for change, discount rate, NPV, optimism bias, procurement scoring, charging mechanism | none | no (they stay in the document) |
+
+## The shape (A52)
+
+The business case points down. `BusinessCase` names its document, its stage, what it is for (a programme or a project), its approving decisions, and its five cases; a case names the core
+elements it is about. Nothing points back up: which case a thing is in is a query.
+
+| Element | Points at |
+|---|---|
+| `BusinessCase` | `document`, `stage`, `programme` or `project`, `approvals` (Decision), and its five cases |
+| `StrategicCase` | `needs` (Need), `objectives` (Objective, e.g. `BusinessCaseObjective`), `outcomes` (Outcome) |
+| `EconomicCase` | `options`, `preferredOption` (Option), `constraints` (Constraint), `benefits` (Benefit), `appraisal` (words) |
+| `CommercialCase` | `strategies` (Strategy, e.g. `SourcingStrategy`), `sources` (System), `risks` (Risk) |
+| `FinancialCase` | `costs` (Cost), `budgets` (Constraint, e.g. the finance profile's `Budget`) |
+| `ManagementCase` | `owners` (Owner), `controls` (Control), `milestones` (Milestone), `risks` (Risk) |
+
+A Strategic Outline Case has the strategic and economic cases; the Outline and Full Business Cases have all five. The references that join the things listed are the core's (`hasOption`, `incurs`, `yields`,
+`hasOutcome`, `mitigatedBy`, ...); the tests check that the lists and the references agree.
+
+## Simple on purpose
+
+A tight summary, not a drafting tool: the theory of change, the inputs and the plans left at 0.7.0, and the cases point only at core classes, so the profile depends on no other. The appraisal is words. Figures are the finance profile's (A53).
+
+## Example
+
+`examples/business-case/` is a made-up full business case with two options, and `tests/model/business-case.test.yaml` holds what must agree across its five cases.

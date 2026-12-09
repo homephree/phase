@@ -1,0 +1,36 @@
+# PHASe profile: population health, specialist. Who the system is for and how they fare: segments of the population, the gaps between them, and prevention.
+# A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
+# extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
+id: phase-population-health
+namespace: "https://humphries.tech/phase#"
+package: Population Health   # the profile's own concern, beside the core concern each derived class inherits (A13)
+imports: [phase:@phase, time:@phase-time]
+
+classes:
+  - name: Segment
+    extends: "phase:Population"
+    description: "A part of a population with something in common that changes what it needs."
+    properties:
+      - {name: within, range: "phase:Population", description: "The population it is a part of."}
+      - {name: criteria, range: string, description: "What its members have in common."}
+  - name: Inequality
+    extends: "phase:Problem"
+    description: "An avoidable gap in health or in care between populations."
+    properties:
+      - {name: between, range: "phase:Population", multivalued: true, description: "The populations the gap is between."}
+      - {name: dimension, range: string, description: "What differs: deprivation, ethnicity, age, place."}
+  - name: Prevention
+    extends: "phase:Intervention"
+    description: "An intervention that stops ill health starting or getting worse."
+    properties:
+      - {name: level, range: PreventionLevel, required: true, description: "Primary: before it starts. Secondary: caught early. Tertiary: limiting its effects."}
+  - name: PopulationMeasure
+    extends: ["phase:Measure", "time:Time"]
+    description: "A measure of a population's health, with its value."
+    properties:
+      - {name: of, range: "phase:Population", required: true, description: "The population measured."}
+      - {name: value, range: decimal, description: "The value."}
+      - {name: unit, range: string, description: "What the value counts: per 100,000, per cent, years."}
+
+enums:
+  - {name: PreventionLevel, values: [Primary, Secondary, Tertiary]}

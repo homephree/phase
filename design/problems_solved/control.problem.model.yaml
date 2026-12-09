@@ -1,0 +1,89 @@
+# Scenario: Control. A problem in the `problem` language: what a model must be able to say, and the questions it must answer. Everything here is invented.
+id: control-problem
+schemas: [default:@problem]
+
+elements:
+  - id: s-safety-sign-off
+    type: Scenario
+    properties:
+      name: ["Clinical-safety sign-off for a new system"]
+      description:
+        - |-
+          `Brackenshire Health Partnership` is signing off new rota software as clinically safe and wants to see what was decided, on what, and what could go wrong.
+
+          The world as it stands:
+
+          - One `decision`, `Approve go-live` (date `2027-06-14`). It `decides on` the `project` `Ward rota rollout`, is `owned by` the `owner` `Clinical safety officer`, and was `informed by` the `measure` `Open high-severity hazards` and the `evidence` `Clinical safety case report`.
+          - `Open high-severity hazards` has the target `0` and `tracks` `Ward rota rollout`.
+          - One `standard`, `Clinical safety standard`, `owned by` the `owner` `Trust board`.
+          - Two `risks`, both of which `threaten` `Ward rota rollout`. `Hazard log goes stale` (likelihood `medium`, impact `high`) is `mitigated by` the `control` `Monthly safety review`. `Night staff cannot use the rota` (likelihood `low`, impact `medium`) has no `control`.
+
+  - id: n-decision
+    type: Need
+    properties:
+      name: ["A decision, what it is about and what it rested on"]
+      description: ["A `decision` `decides on` any element, is `informed by` `measures` and `evidence`, and is `owned by` an `owner`. Its date is text."]
+      example: ["`Approve go-live` `decides on` `Ward rota rollout`."]
+  - id: n-risk
+    type: Need
+    properties:
+      name: ["A risk and what reduces it"]
+      description: ["A `risk` `threatens` something, with a likelihood and an impact in words, and is `mitigated by` a `control`. A `risk` with no `control` is unmitigated, which can be asked for."]
+      example: ["`Hazard log goes stale` is `mitigated by` `Monthly safety review`."]
+  - id: n-measure
+    type: Need
+    properties:
+      name: ["A measure tracks something"]
+      description: ["A `measure` `tracks` what it watches and has a target in words."]
+      example: ["`Open high-severity hazards` `tracks` `Ward rota rollout`."]
+  - id: n-owner
+    type: Need
+    properties:
+      name: ["Who answers"]
+      description: ["A `decision`, a `standard` and a `risk` are `owned by` an `owner`."]
+      example: ["`Clinical safety standard` is `owned by` `Trust board`."]
+  - id: q-control-1
+    type: Question
+    properties:
+      name: ["What was the go-live decision based on?"]
+      description: ["What `informed` `Approve go-live`?"]
+      expected: ["`Open high-severity hazards` and `Clinical safety case report`."]
+    references:
+      scenario: [s-safety-sign-off]
+      needs: [n-decision]
+  - id: q-control-2
+    type: Question
+    properties:
+      name: ["Which risks are unmitigated?"]
+      description: ["Which `risks` are `mitigated by` no `control`?"]
+      expected: ["`Night staff cannot use the rota`, and no other."]
+    references:
+      scenario: [s-safety-sign-off]
+      needs: [n-risk]
+  - id: q-control-3
+    type: Question
+    properties:
+      name: ["What threatens the rollout, and how badly?"]
+      description: ["Which `risks` `threaten` `Ward rota rollout`, with what likelihood and impact?"]
+      expected: ["`Hazard log goes stale`: `medium`, `high`. `Night staff cannot use the rota`: `low`, `medium`."]
+    references:
+      scenario: [s-safety-sign-off]
+      needs: [n-risk]
+  - id: q-control-4
+    type: Question
+    properties:
+      name: ["Who owns what?"]
+      description: ["What is `owned by` whom?"]
+      expected: ["`Approve go-live` by `Clinical safety officer`; `Clinical safety standard` by `Trust board`."]
+    references:
+      scenario: [s-safety-sign-off]
+      needs: [n-owner]
+  - id: q-control-5
+    type: Question
+    properties:
+      name: ["What is being measured, against what target?"]
+      description: ["What does each `measure` `track`, and what is its target?"]
+      expected: ["`Open high-severity hazards` `tracks` `Ward rota rollout`, target `0`."]
+    references:
+      scenario: [s-safety-sign-off]
+      needs: [n-measure]

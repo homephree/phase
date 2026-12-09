@@ -1,0 +1,24 @@
+# The digital profile. De minimis: one element for each class of the profile, and the few core elements they need. The one relationship node is a data flow, because it has properties of its own.
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-digital
+schemas:
+  - default:@phase
+  - digital:@phase-digital
+  - abstraction:@phase-abstraction
+  - actual:@phase-actual
+  - time:@phase-time
+
+elements:
+  - {id: owner, type: Owner, properties: {name: ["Brackenshire Health Partnership"]}}
+  - {id: service, type: "digital:DigitalService", properties: {name: ["Online repeat prescriptions"], channel: ["App and web"]}, references: {realisedBy: [app-actual]}}
+  - {id: system, type: System, properties: {name: ["Brackenshire shared care record"]}}
+  - {id: app, type: "digital:Application", properties: {name: ["Patient portal"], abstraction: ["Logical"]}}
+  - {id: platform, type: "digital:Platform", properties: {name: ["Brackenshire private cloud"], hosting: ["PrivateCloud"], basis: ["Record"], timeframe: ["Current"]}}
+  - {id: dataset, type: "digital:Dataset", properties: {name: ["Repeat prescription records"], classification: ["SpecialCategory"], lawfulBasis: ["Provision of health care"]}, references: {controller: [owner]}}
+  - {id: app-actual, type: "digital:ApplicationActual", properties: {name: ["Brackenshire patient portal"], supplier: ["Made-Up Software Ltd"], lifecycle: ["Live"], basis: ["Record"], timeframe: ["Current"]}, references: {conformsTo: [app], partOf: [system], hostedOn: [platform], holds: [dataset]}}
+  - {id: pharmacy, type: System, properties: {name: ["Community pharmacy systems"]}}
+  - {id: control, type: "digital:SecurityControl", properties: {name: ["Two-factor sign-in for patients"]}, references: {protects: [app-actual]}}
+  - {id: risk, type: "digital:CyberRisk", properties: {name: ["Patient accounts taken over"], likelihood: ["medium"], impact: ["high"], threat: ["Credential stuffing"]}, references: {threatens: [service], mitigatedBy: [control]}}
+
+relationships:
+  - {id: flow, type: "digital:dataFlow", source: app-actual, target: pharmacy, properties: {agreement: ["Brackenshire prescription sharing agreement (made up)"]}, references: {carries: [dataset]}}

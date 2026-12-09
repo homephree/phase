@@ -1,0 +1,86 @@
+# Tests that hold for any business case written with the business case profile (schemas/profiles/phase-business-case.schema.yaml). Run against each example:
+#   gulliver test @example-business-case --tests tests/model/business-case.test.yaml
+# They hold the summary together: what one case says must agree with what the core says about the same things.
+id: business-case
+about: "design/08-green-book.md; register entries A50, A52"
+tests:
+  - id: model-is-sound
+    check: true
+    expect: {accepted: true}
+  - id: a-full-business-case-has-all-five-cases
+    covers: [A52]
+    tags: [model]
+    description: "A business case at the full stage points down to a case of each of the five kinds."
+    query: |
+      SELECT ?name WHERE { ?b a default:BusinessCase ; default:name ?name ; default:stage "FBC" . FILTER ( NOT EXISTS { ?b default:strategicCase ?x } || NOT EXISTS { ?b default:economicCase ?x } || NOT EXISTS { ?b default:commercialCase ?x } || NOT EXISTS { ?b default:financialCase ?x } || NOT EXISTS { ?b default:managementCase ?x } ) }
+    expect: {empty: true}
+  - id: the-business-case-is-approved-by-a-decision-of-an-owner
+    covers: [A52]
+    tags: [model]
+    description: "Each decision that approves a business case decides on it, and an owner answers for the decision."
+    query: |
+      SELECT ?decision WHERE { ?b a default:BusinessCase ; default:approvals ?d . ?d default:name ?decision . FILTER ( NOT EXISTS { ?d default:decidesOn ?b } || NOT EXISTS { ?d default:ownedBy ?o } ) }
+    expect: {empty: true}
+  - id: the-preferred-option-is-one-of-the-options
+    covers: [A52]
+    tags: [model]
+    description: "The preferred option is among the options, belongs to the programme or project of the case, and has the status preferred."
+    query: |
+      SELECT ?e WHERE { ?e a default:EconomicCase ; default:preferredOption ?o . FILTER ( NOT EXISTS { ?e default:options ?o } || NOT EXISTS { ?p default:hasOption ?o } || NOT EXISTS { ?o default:status "preferred" } ) }
+    expect: {empty: true}
+  - id: the-financial-case-costs-are-the-preferred-options
+    covers: [A52]
+    tags: [model]
+    description: "The costs to be funded are exactly the costs the preferred option incurs: none missing, none extra."
+    query: |
+      SELECT ?c WHERE { ?e a default:EconomicCase ; default:preferredOption ?o . ?f a default:FinancialCase . { ?o default:incurs ?c . FILTER NOT EXISTS { ?f default:costs ?c } } UNION { ?f default:costs ?c . FILTER NOT EXISTS { ?o default:incurs ?c } } }
+    expect: {empty: true}
+  - id: the-economic-case-benefits-are-the-preferred-options
+    covers: [A52]
+    tags: [model]
+    description: "The benefits in the economic case are exactly the benefits the preferred option yields."
+    query: |
+      SELECT ?b WHERE { ?e a default:EconomicCase ; default:preferredOption ?o . { ?o default:yields ?b . FILTER NOT EXISTS { ?e default:benefits ?b } } UNION { ?e default:benefits ?b . FILTER NOT EXISTS { ?o default:yields ?b } } }
+    expect: {empty: true}
+  - id: every-risk-the-commercial-case-allocates-is-managed
+    covers: [A52]
+    tags: [model]
+    description: "A risk named by the commercial case is also one the management case manages."
+    query: |
+      SELECT ?risk WHERE { ?c a default:CommercialCase ; default:risks ?r . ?r default:name ?risk . ?m a default:ManagementCase . FILTER NOT EXISTS { ?m default:risks ?r } }
+    expect: {empty: true}
+  - id: every-managed-risk-is-mitigated-by-a-control-of-the-case
+    covers: [A52]
+    tags: [model]
+    description: "Each risk the management case manages is mitigated by a control the management case lists."
+    query: |
+      SELECT ?risk WHERE { ?m a default:ManagementCase ; default:risks ?r . ?r default:name ?risk . FILTER NOT EXISTS { ?r default:mitigatedBy ?c . ?m default:controls ?c } }
+    expect: {empty: true}
+  - id: the-project-owner-is-in-the-management-case
+    covers: [A52]
+    tags: [model]
+    description: "The owner of the project is one of the management case's owners."
+    query: |
+      SELECT ?owner WHERE { ?b a default:BusinessCase ; default:project ?p . ?p default:ownedBy ?o . ?o default:name ?owner . ?m a default:ManagementCase . FILTER NOT EXISTS { ?m default:owners ?o } }
+    expect: {empty: true}
+  - id: the-strategic-outcomes-belong-to-a-programme
+    covers: [A52]
+    tags: [model]
+    description: "Each outcome of the strategic case is an outcome of a programme."
+    query: |
+      SELECT ?outcome WHERE { ?s a default:StrategicCase ; default:outcomes ?o . ?o default:name ?outcome . FILTER NOT EXISTS { ?prog default:hasOutcome ?o } }
+    expect: {empty: true}
+  - id: the-needs-are-addressed
+    covers: [A52]
+    tags: [model]
+    description: "Each need in the strategic case is addressed by something: an objective, the programme or a service."
+    query: |
+      SELECT ?need WHERE { ?s a default:StrategicCase ; default:needs ?n . ?n default:name ?need . FILTER NOT EXISTS { ?x default:addresses ?n } }
+    expect: {empty: true}
+  - id: what-is-sourced-is-delivered-by-the-project
+    covers: [A52]
+    tags: [model]
+    description: "Each system the commercial case sources is delivered by the project, or is part of what is."
+    query: |
+      SELECT ?system WHERE { ?c a default:CommercialCase ; default:sources ?y . ?y default:name ?system . ?b a default:BusinessCase ; default:project ?p . FILTER NOT EXISTS { ?p default:delivers ?y } FILTER NOT EXISTS { ?p default:delivers ?z . ?z default:partOf ?w . ?y default:partOf ?w } }
+    expect: {empty: true}

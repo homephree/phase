@@ -1,0 +1,37 @@
+# PHASe profile: estates and infrastructure, specialist. The buildings and land services run from: sites, the facilities on them, their condition and the schemes that change them.
+# A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
+# extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
+id: phase-estates
+namespace: "https://humphries.tech/phase#"
+package: Estates   # the profile's own concern, beside the core concern each derived class inherits (A13)
+imports: [phase:@phase, actual:@phase-actual, time:@phase-time]
+
+classes:
+  - name: Site
+    extends: ["phase:Element", "actual:Actual"]
+    description: "A place an organisation occupies."
+    properties:
+      - {name: tenure, range: Tenure, description: "How it is held."}
+      - {name: occupier, range: "phase:Owner", description: "The body that occupies it."}
+  - name: Facility
+    extends: ["phase:Element", "actual:Actual", "time:Time"]
+    description: "A building, or a part of one, that services run from."
+    properties:
+      - {name: site, range: Site, required: true, description: "The site it is on."}
+      - {name: hosts, range: "phase:Service", multivalued: true, description: "The services run from it."}
+      - {name: condition, range: Condition, description: "Its physical condition."}
+  - name: CapitalScheme
+    extends: "phase:Project"
+    description: "A project that builds, refurbishes or disposes of a facility."
+    properties:
+      - {name: changes, range: Facility, multivalued: true, description: "The facilities it changes."}
+  - name: BacklogMaintenance
+    extends: ["phase:Cost", "time:Time"]
+    description: "The cost of bringing a facility back to an acceptable condition."
+    properties:
+      - {name: value, range: decimal, description: "The figure, in pounds."}
+      - {name: facility, range: Facility, required: true, description: "The facility it is the backlog of."}
+
+enums:
+  - {name: Tenure, values: [Freehold, Leasehold, PFI]}
+  - {name: Condition, values: [Good, Acceptable, Poor, Unacceptable]}

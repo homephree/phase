@@ -1,0 +1,121 @@
+# Scenario: Planning and Investment. A problem in the `problem` language: what a model must be able to say, and the questions it must answer. Everything here is invented.
+id: planning-investment-problem
+schemas: [default:@problem]
+
+elements:
+  - id: s-diagnostic-centre
+    type: Scenario
+    properties:
+      name: ["Open a community diagnostic centre"]
+      description:
+        - |-
+          `Brackenshire Health Partnership` is planning a community diagnostic centre and wants to see the choice it made, what it costs and gains, and what it rests on.
+
+          The world as it stands:
+
+          - One `programme`, `Community diagnostic centre`. It `has the project` `Fit out the leased unit`, `delivers` the `intervention` `Scans closer to home`, and `depends on` the `programme` `Diagnostic workforce programme`.
+          - It `has the outcome` `Scans within six weeks`, which `leads to` the `outcome` `Earlier diagnosis` and `yields` the `benefit` `Avoided outsourcing` (amount `£400,000 a year`).
+          - Two `milestones`: `Business case approved` (date `2027-03`) and `First patient scanned` (date `2028-01`).
+          - Two `options`. `Lease a unit` has status `preferred`, `incurs` the `cost` `Fit-out of leased unit` (amount `£2 million`), `yields` `Avoided outsourcing` and `uses` the `capability` `Imaging capacity`. `Build new` has status `rejected`, `incurs` `Construction` (amount `£9 million`), `yields` `Avoided outsourcing` and is `limited by` the `constraint` `Capital limit`.
+          - The `programme` is also `limited by` `Capital limit`.
+          - `Imaging capacity` is `realised by` the `system` `Scanner suite`.
+
+  - id: n-programme
+    type: Need
+    properties:
+      name: ["A programme and what it holds"]
+      description: ["A `programme` owns its `projects`, `outcomes`, `milestones` and `options`, `delivers` `interventions`, and can `depend on` another `programme`."]
+      example: ["`Community diagnostic centre` `depends on` `Diagnostic workforce programme`."]
+  - id: n-option
+    type: Need
+    properties:
+      name: ["Options and the one chosen"]
+      description: ["An `option` is a candidate course of action with a status in words. Each `incurs` `costs`, `yields` `benefits` and `uses` `capabilities`, so options can be compared."]
+      example: ["`Lease a unit` is `preferred` and `incurs` `Fit-out of leased unit`."]
+  - id: n-outcome-chain
+    type: Need
+    properties:
+      name: ["Outcomes lead on"]
+      description: ["An `outcome` `leads to` further `outcomes` and `yields` `benefits`."]
+      example: ["`Scans within six weeks` `leads to` `Earlier diagnosis`."]
+  - id: n-constraint
+    type: Need
+    properties:
+      name: ["Limits"]
+      description: ["A `programme` or an `option` is `limited by` a `constraint`."]
+      example: ["`Build new` is `limited by` `Capital limit`."]
+  - id: n-text-values
+    type: Need
+    properties:
+      name: ["Values are text"]
+      description: ["An amount, a date and a status are text in the core: enough to read, not to add up. Figures belong to a profile."]
+      example: ["`Construction` has the amount `£9 million`."]
+  - id: n-capability
+    type: Need
+    properties:
+      name: ["A capability and what provides it"]
+      description: ["A `capability` is `realised by` a `system`."]
+      example: ["`Imaging capacity` is `realised by` `Scanner suite`."]
+  - id: q-planning-investment-1
+    type: Question
+    properties:
+      name: ["Which option was chosen?"]
+      description: ["Which `option` of `Community diagnostic centre` has the status `preferred`?"]
+      expected: ["`Lease a unit`, and no other."]
+    references:
+      scenario: [s-diagnostic-centre]
+      needs: [n-option, n-text-values]
+  - id: q-planning-investment-2
+    type: Question
+    properties:
+      name: ["What does each option cost?"]
+      description: ["What `cost` does each `option` `incur`, and how much?"]
+      expected: ["`Lease a unit`: `Fit-out of leased unit`, `£2 million`. `Build new`: `Construction`, `£9 million`."]
+    references:
+      scenario: [s-diagnostic-centre]
+      needs: [n-option, n-text-values]
+  - id: q-planning-investment-3
+    type: Question
+    properties:
+      name: ["What is limited by the capital limit?"]
+      description: ["What is `limited by` `Capital limit`?"]
+      expected: ["`Community diagnostic centre` and `Build new`."]
+    references:
+      scenario: [s-diagnostic-centre]
+      needs: [n-constraint]
+  - id: q-planning-investment-4
+    type: Question
+    properties:
+      name: ["What does the programme depend on?"]
+      description: ["Which `programmes` does `Community diagnostic centre` `depend on`?"]
+      expected: ["`Diagnostic workforce programme`, and no other."]
+    references:
+      scenario: [s-diagnostic-centre]
+      needs: [n-programme]
+  - id: q-planning-investment-5
+    type: Question
+    properties:
+      name: ["What follows from scans within six weeks?"]
+      description: ["What does `Scans within six weeks` `lead to` or `yield`?"]
+      expected: ["`Earlier diagnosis` and `Avoided outsourcing`."]
+    references:
+      scenario: [s-diagnostic-centre]
+      needs: [n-outcome-chain]
+  - id: q-planning-investment-6
+    type: Question
+    properties:
+      name: ["When are the milestones?"]
+      description: ["What `milestones` does the `programme` have, and when?"]
+      expected: ["`Business case approved` at `2027-03` and `First patient scanned` at `2028-01`."]
+    references:
+      scenario: [s-diagnostic-centre]
+      needs: [n-programme, n-text-values]
+  - id: q-planning-investment-7
+    type: Question
+    properties:
+      name: ["What provides the imaging capacity?"]
+      description: ["Which `system` `realises` `Imaging capacity`?"]
+      expected: ["`Scanner suite`, and no other."]
+    references:
+      scenario: [s-diagnostic-centre]
+      needs: [n-capability]

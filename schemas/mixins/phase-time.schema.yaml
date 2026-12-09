@@ -1,0 +1,17 @@
+# PHASe mixin: Time (design/03-mixins-and-profiles.md, A37, A59). Whether what an element states is a record or a forecast, and when it applies.
+# Applied by every profile class that carries a value (an amount, a count, a date): the reader must be able to tell what was observed from what is expected.
+id: phase-time
+namespace: "https://humphries.tech/phase#"
+imports: [phase:@phase]
+
+classes:
+  - name: Time
+    abstract: true
+    description: "Mixin: a record of what is or was, or a forecast of what is expected."
+    properties:
+      - {name: basis, range: Basis, required: true, description: "Record: observed. Forecast: expected."}
+      - {name: timeframe, range: Timeframe, description: "When it applies, relative to now."}
+
+enums:
+  - {name: Basis, values: [Record, Forecast]}
+  - {name: Timeframe, values: [Historical, Current, Near, Medium, Future]}

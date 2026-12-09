@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gulliver view</title>
+<style>body { font-family: system-ui, sans-serif; margin: 1.5rem; }</style>
+</head>
+<body>
+<p id="status">Drawing diagram…</p>
+<pre class="mermaid" id="diagram" style="visibility:hidden">
+flowchart TD
+    https___humphries_tech_phase_model_example_business_case_pop["«Population»\nBrackenshire outpatients"]
+    https___humphries_tech_phase_model_example_business_case_need["«Need»\nA booking that can be changed without a phone call"]
+    https___humphries_tech_phase_model_example_business_case_objective["«BusinessCaseObjective»\nEvery outpatient can rebook online by 2029"]
+    https___humphries_tech_phase_model_example_business_case_strategy["«Strategy»\nBuy a booking product"]
+    https___humphries_tech_phase_model_example_business_case_programme["«Programme»\nBrackenshire outpatient booking programme"]
+    https___humphries_tech_phase_model_example_business_case_outcome["«Outcome»\nFewer missed appointments"]
+    https___humphries_tech_phase_model_example_business_case_option_buy["«Option»\nBuy a booking product"]
+    https___humphries_tech_phase_model_example_business_case_option_keep["«Option»\nKeep telephone booking"]
+    https___humphries_tech_phase_model_example_business_case_cost["«Cost»\nBooking product, five years"]
+    https___humphries_tech_phase_model_example_business_case_cost_phones["«Cost»\nTelephone booking staff, five years"]
+    https___humphries_tech_phase_model_example_business_case_benefit["«Benefit»\nClinic slots no longer wasted"]
+    https___humphries_tech_phase_model_example_business_case_constraint["«Constraint»\nCapital is capped at £1 million"]
+    https___humphries_tech_phase_model_example_business_case_milestone["«Milestone»\nOnline booking live in every clinic"]
+    https___humphries_tech_phase_model_example_business_case_project["«Project»\nBooking product rollout"]
+    https___humphries_tech_phase_model_example_business_case_service["«Service»\nOutpatient booking"]
+    https___humphries_tech_phase_model_example_business_case_system["«System»\nOnline booking system"]
+    https___humphries_tech_phase_model_example_business_case_sro["«Owner»\nChief operating officer: senior responsible owner"]
+    https___humphries_tech_phase_model_example_business_case_board["«Owner»\nBrackenshire Health Partnership board"]
+    https___humphries_tech_phase_model_example_business_case_control["«Control»\nSupplier paid on delivered milestones"]
+    https___humphries_tech_phase_model_example_business_case_risk["«Risk»\nSupplier delivery slips"]
+    https___humphries_tech_phase_model_example_business_case_approval["«Decision»\nApprove the full business case"]
+    https___humphries_tech_phase_model_example_business_case_strategic["«StrategicCase»\nStrategic case"]
+    https___humphries_tech_phase_model_example_business_case_economic["«EconomicCase»\nEconomic case"]
+    https___humphries_tech_phase_model_example_business_case_commercial["«CommercialCase»\nCommercial case"]
+    https___humphries_tech_phase_model_example_business_case_financial["«FinancialCase»\nFinancial case"]
+    https___humphries_tech_phase_model_example_business_case_management["«ManagementCase»\nManagement case"]
+    https___humphries_tech_phase_model_example_business_case_case["«BusinessCase»\nOutpatient booking: Full Business Case"]
+    https___humphries_tech_phase_model_example_business_case_strategy --&gt;|"achieves"| https___humphries_tech_phase_model_example_business_case_objective
+    https___humphries_tech_phase_model_example_business_case_objective --&gt;|"addresses"| https___humphries_tech_phase_model_example_business_case_need
+    https___humphries_tech_phase_model_example_business_case_programme --&gt;|"addresses"| https___humphries_tech_phase_model_example_business_case_need
+    https___humphries_tech_phase_model_example_business_case_case --&gt;|"approvals"| https___humphries_tech_phase_model_example_business_case_approval
+    https___humphries_tech_phase_model_example_business_case_economic --&gt;|"benefits"| https___humphries_tech_phase_model_example_business_case_benefit
+    https___humphries_tech_phase_model_example_business_case_financial --&gt;|"budgets"| https___humphries_tech_phase_model_example_business_case_constraint
+    https___humphries_tech_phase_model_example_business_case_case --&gt;|"commercialCase"| https___humphries_tech_phase_model_example_business_case_commercial
+    https___humphries_tech_phase_model_example_business_case_economic --&gt;|"constraints"| https___humphries_tech_phase_model_example_business_case_constraint
+    https___humphries_tech_phase_model_example_business_case_management --&gt;|"controls"| https___humphries_tech_phase_model_example_business_case_control
+    https___humphries_tech_phase_model_example_business_case_financial --&gt;|"costs"| https___humphries_tech_phase_model_example_business_case_cost
+    https___humphries_tech_phase_model_example_business_case_approval --&gt;|"decidesOn"| https___humphries_tech_phase_model_example_business_case_case
+    https___humphries_tech_phase_model_example_business_case_programme --&gt;|"delivers"| https___humphries_tech_phase_model_example_business_case_strategy
+    https___humphries_tech_phase_model_example_business_case_project --&gt;|"delivers"| https___humphries_tech_phase_model_example_business_case_system
+    https___humphries_tech_phase_model_example_business_case_case --&gt;|"economicCase"| https___humphries_tech_phase_model_example_business_case_economic
+    https___humphries_tech_phase_model_example_business_case_case --&gt;|"financialCase"| https___humphries_tech_phase_model_example_business_case_financial
+    https___humphries_tech_phase_model_example_business_case_project --&gt;|"hasMilestone"| https___humphries_tech_phase_model_example_business_case_milestone
+    https___humphries_tech_phase_model_example_business_case_programme --&gt;|"hasOption"| https___humphries_tech_phase_model_example_business_case_option_buy
+    https___humphries_tech_phase_model_example_business_case_programme --&gt;|"hasOption"| https___humphries_tech_phase_model_example_business_case_option_keep
+    https___humphries_tech_phase_model_example_business_case_programme --&gt;|"hasOutcome"| https___humphries_tech_phase_model_example_business_case_outcome
+    https___humphries_tech_phase_model_example_business_case_programme --&gt;|"hasProject"| https___humphries_tech_phase_model_example_business_case_project
+    https___humphries_tech_phase_model_example_business_case_option_buy --&gt;|"incurs"| https___humphries_tech_phase_model_example_business_case_cost
+    https___humphries_tech_phase_model_example_business_case_option_keep --&gt;|"incurs"| https___humphries_tech_phase_model_example_business_case_cost_phones
+    https___humphries_tech_phase_model_example_business_case_programme --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_business_case_constraint
+    https___humphries_tech_phase_model_example_business_case_option_buy --&gt;|"limitedBy"| https___humphries_tech_phase_model_example_business_case_constraint
+    https___humphries_tech_phase_model_example_business_case_case --&gt;|"managementCase"| https___humphries_tech_phase_model_example_business_case_management
+    https___humphries_tech_phase_model_example_business_case_management --&gt;|"milestones"| https___humphries_tech_phase_model_example_business_case_milestone
+    https___humphries_tech_phase_model_example_business_case_risk --&gt;|"mitigatedBy"| https___humphries_tech_phase_model_example_business_case_control
+    https___humphries_tech_phase_model_example_business_case_pop --&gt;|"needs"| https___humphries_tech_phase_model_example_business_case_need
+    https___humphries_tech_phase_model_example_business_case_strategic --&gt;|"needs"| https___humphries_tech_phase_model_example_business_case_need
+    https___humphries_tech_phase_model_example_business_case_strategic --&gt;|"objectives"| https___humphries_tech_phase_model_example_business_case_objective
+    https___humphries_tech_phase_model_example_business_case_economic --&gt;|"options"| https___humphries_tech_phase_model_example_business_case_option_buy
+    https___humphries_tech_phase_model_example_business_case_economic --&gt;|"options"| https___humphries_tech_phase_model_example_business_case_option_keep
+    https___humphries_tech_phase_model_example_business_case_strategic --&gt;|"outcomes"| https___humphries_tech_phase_model_example_business_case_outcome
+    https___humphries_tech_phase_model_example_business_case_project --&gt;|"ownedBy"| https___humphries_tech_phase_model_example_business_case_sro
+    https___humphries_tech_phase_model_example_business_case_approval --&gt;|"ownedBy"| https___humphries_tech_phase_model_example_business_case_board
+    https___humphries_tech_phase_model_example_business_case_management --&gt;|"owners"| https___humphries_tech_phase_model_example_business_case_sro
+    https___humphries_tech_phase_model_example_business_case_management --&gt;|"owners"| https___humphries_tech_phase_model_example_business_case_board
+    https___humphries_tech_phase_model_example_business_case_economic --&gt;|"preferredOption"| https___humphries_tech_phase_model_example_business_case_option_buy
+    https___humphries_tech_phase_model_example_business_case_case --&gt;|"programme"| https___humphries_tech_phase_model_example_business_case_programme
+    https___humphries_tech_phase_model_example_business_case_case --&gt;|"project"| https___humphries_tech_phase_model_example_business_case_project
+    https___humphries_tech_phase_model_example_business_case_objective --&gt;|"realisedBy"| https___humphries_tech_phase_model_example_business_case_service
+    https___humphries_tech_phase_model_example_business_case_service --&gt;|"realisedBy"| https___humphries_tech_phase_model_example_business_case_system
+    https___humphries_tech_phase_model_example_business_case_commercial --&gt;|"risks"| https___humphries_tech_phase_model_example_business_case_risk
+    https___humphries_tech_phase_model_example_business_case_management --&gt;|"risks"| https___humphries_tech_phase_model_example_business_case_risk
+    https___humphries_tech_phase_model_example_business_case_service --&gt;|"serves"| https___humphries_tech_phase_model_example_business_case_pop
+    https___humphries_tech_phase_model_example_business_case_commercial --&gt;|"sources"| https___humphries_tech_phase_model_example_business_case_system
+    https___humphries_tech_phase_model_example_business_case_case --&gt;|"strategicCase"| https___humphries_tech_phase_model_example_business_case_strategic
+    https___humphries_tech_phase_model_example_business_case_commercial --&gt;|"strategies"| https___humphries_tech_phase_model_example_business_case_strategy
+    https___humphries_tech_phase_model_example_business_case_risk --&gt;|"threatens"| https___humphries_tech_phase_model_example_business_case_project
+    https___humphries_tech_phase_model_example_business_case_outcome --&gt;|"yields"| https___humphries_tech_phase_model_example_business_case_benefit
+    https___humphries_tech_phase_model_example_business_case_option_buy --&gt;|"yields"| https___humphries_tech_phase_model_example_business_case_benefit
+</pre>
+<script type="module">
+const status = document.getElementById("status");
+const diagram = document.getElementById("diagram");
+try {
+  const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+  mermaid.initialize({ startOnLoad: false, maxTextSize: 5000000, maxEdges: 20000 });
+  await mermaid.run({ nodes: [diagram] });
+  diagram.style.visibility = "visible";
+  status.remove();
+} catch (error) {
+  status.textContent = "Could not draw the diagram (is mermaid.js reachable?): " + error;
+  diagram.style.visibility = "visible";
+}
+</script>
+</body>
+</html>

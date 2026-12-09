@@ -1,0 +1,42 @@
+# PHASe profile: clinical, specialist. Care as it is designed and as it is run: pathways, the clinical and diagnostic services along them, who they are for, and clinical safety. Innovations are interventions and are not here.
+# A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
+# extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
+id: phase-clinical
+namespace: "https://humphries.tech/phase#"
+package: Clinical   # the profile's own concern, beside the core concern each derived class inherits (A13)
+imports: [phase:@phase, abstraction:@phase-abstraction, actual:@phase-actual, time:@phase-time]
+
+classes:
+  - name: CarePathway
+    extends: ["phase:Process", "abstraction:Abstraction"]
+    description: "The design of the route a group of patients takes through care."
+    properties:
+      - {name: cohort, range: PatientCohort, multivalued: true, description: "Who the pathway is for."}
+      - {name: includes, range: ClinicalService, multivalued: true, description: "The services along it."}
+  - name: CarePathwayActual
+    extends: ["phase:Process", "actual:Actual", "time:Time"]
+    description: "A pathway as it is run in one place. It points at its design with conformsTo."
+    properties:
+      - {name: place, range: string, description: "Where it is run."}
+  - name: ClinicalService
+    extends: "phase:Service"
+    description: "A service that gives care."
+    properties:
+      - {name: setting, range: CareSetting, description: "Where care is given."}
+  - name: DiagnosticService
+    extends: ClinicalService
+    description: "A clinical service that finds out what is wrong: imaging, pathology, endoscopy."
+  - name: PatientCohort
+    extends: "phase:Population"
+    description: "A group of patients with a condition or a need for care in common."
+  - name: ClinicalGuideline
+    extends: "phase:Standard"
+    description: "A standard for how care should be given."
+    properties:
+      - {name: issuer, range: string, description: "Who issues it."}
+  - name: ClinicalHazard
+    extends: "phase:Risk"
+    description: "A risk of harm to a patient."
+
+enums:
+  - {name: CareSetting, values: [Primary, Community, Acute, MentalHealth, Home]}

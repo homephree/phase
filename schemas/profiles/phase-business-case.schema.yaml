@@ -1,0 +1,71 @@
+# PHASe profile: business case, executive. A tight summary of a business case (the Green Book Five Case Model): what is changed, why, the options and the one chosen, the cost, the limits, the risks and who decides. The case itself stays in the document it names.
+# A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
+# extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
+id: phase-business-case
+namespace: "https://humphries.tech/phase#"
+package: Business Case   # the profile's own concern, beside the core concern each derived class inherits (A13)
+imports: [phase:@phase]
+
+classes:
+  - name: BusinessCase
+    extends: "phase:Element"
+    description: "The case for a proposal at one stage of its development, and the document that makes it. It points down to its five cases; nothing points back up."
+    properties:
+      - {name: stage, range: CaseStage, required: true, description: "SOC, OBC or FBC: the Strategic Outline, Outline or Full Business Case."}
+      - {name: document, range: string, description: "The document that is the case: its title, version and where it is published."}
+      - {name: programme, range: "phase:Programme", description: "The programme it is the case for."}
+      - {name: project, range: "phase:Project", description: "The project it is the case for."}
+      - {name: approvals, range: "phase:Decision", multivalued: true, description: "The decisions that approve or reject it."}
+      - {name: strategicCase, range: StrategicCase, description: "The rationale and objectives."}
+      - {name: economicCase, range: EconomicCase, description: "The options and the preferred option."}
+      - {name: commercialCase, range: CommercialCase, description: "How it will be sourced."}
+      - {name: financialCase, range: FinancialCase, description: "Affordability."}
+      - {name: managementCase, range: ManagementCase, description: "The arrangements for implementation."}
+  - name: StrategicCase
+    extends: "phase:Element"
+    description: "The rationale and objectives for the intervention."
+    properties:
+      - {name: needs, range: "phase:Need", multivalued: true, description: "What the case for change is to meet."}
+      - {name: objectives, range: "phase:Objective", multivalued: true, description: "The objectives the proposal is to achieve."}
+      - {name: outcomes, range: "phase:Outcome", multivalued: true, description: "The outcomes the proposal is to bring about."}
+  - name: EconomicCase
+    extends: "phase:Element"
+    description: "The options for achieving the objectives, and the preferred option."
+    properties:
+      - {name: options, range: "phase:Option", multivalued: true, description: "The options considered."}
+      - {name: preferredOption, range: "phase:Option", description: "The option chosen."}
+      - {name: constraints, range: "phase:Constraint", multivalued: true, description: "The limits an option must stay within."}
+      - {name: benefits, range: "phase:Benefit", multivalued: true, description: "The benefits the preferred option is to bring."}
+      - {name: appraisal, range: string, description: "What the appraisal found, in the case's own words."}
+  - name: CommercialCase
+    extends: "phase:Element"
+    description: "How what the preferred option needs will be sourced."
+    properties:
+      - {name: strategies, range: "phase:Strategy", multivalued: true, description: "The sourcing strategies: what is bought and what is built."}
+      - {name: sources, range: "phase:System", multivalued: true, description: "The systems the arrangements supply."}
+      - {name: risks, range: "phase:Risk", multivalued: true, description: "The risks the arrangements allocate."}
+  - name: FinancialCase
+    extends: "phase:Element"
+    description: "The affordability of the proposal."
+    properties:
+      - {name: costs, range: "phase:Cost", multivalued: true, description: "The costs to be funded."}
+      - {name: budgets, range: "phase:Constraint", multivalued: true, description: "The budgets the costs fall in."}
+  - name: ManagementCase
+    extends: "phase:Element"
+    description: "The arrangements for implementation."
+    properties:
+      - {name: owners, range: "phase:Owner", multivalued: true, description: "Who is accountable for what."}
+      - {name: controls, range: "phase:Control", multivalued: true, description: "Governance, assurance and the mitigation of risk."}
+      - {name: milestones, range: "phase:Milestone", multivalued: true, description: "The points at which progress is assessed."}
+      - {name: risks, range: "phase:Risk", multivalued: true, description: "The risks managed in delivery."}
+  - name: BusinessCaseObjective
+    extends: "phase:Objective"
+    description: "An objective of a proposal, which must be SMART: specific, measurable, achievable, realistic and time-limited."
+    properties:
+      - {name: basis, range: ObjectiveBasis, required: true, description: "Outcome-based or output-based. Outcomes are preferred."}
+      - {name: targetDate, range: date, description: "When it is to be achieved."}
+      - {name: realisedBy, range: "phase:Service", multivalued: true, description: "The service that realises this objective in particular, finer than the intervention that achieves it."}
+
+enums:
+  - {name: CaseStage, values: [SOC, OBC, FBC]}
+  - {name: ObjectiveBasis, values: [Outcome, Output]}

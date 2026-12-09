@@ -1,0 +1,9 @@
+id: phase-delivery
+title: "Delivery"
+description: |-
+  The Delivery concern: how change is carried out. Elements typed by the concern's own classes (a package is exact, so a profile's subclasses are not included), and the relationships among them.
+  Stakeholders: delivery leads, project managers.
+  Concerns: projects and what they produce.
+schemas: [default:@phase]
+packages: ["Delivery"]
+label_property: name

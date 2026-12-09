@@ -1,0 +1,20 @@
+nodes:
+- id: "https://humphries.tech/phase#Control"
+  type_iri: Control
+  label: Control
+- id: "https://humphries.tech/phase#Decision"
+  type_iri: Control
+  label: Decision
+- id: "https://humphries.tech/phase#Measure"
+  type_iri: Control
+  label: Measure
+- id: "https://humphries.tech/phase#Owner"
+  type_iri: Control
+  label: Owner
+- id: "https://humphries.tech/phase#Risk"
+  type_iri: Control
+  label: Risk
+- id: "https://humphries.tech/phase#Standard"
+  type_iri: Control
+  label: Standard
+edges: []

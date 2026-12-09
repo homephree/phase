@@ -1,0 +1,14 @@
+# PHASe core, part: Element. The core is one schema id, `phase`, one part-file per concern (design/01-modularity.md, A2).
+# Concern: none: Element is what every class extends.
+# The core is the executive model: few classes, text-only properties, and every link an owned reference on the class it is a fact about (A56-A58).
+id: phase
+namespace: "https://humphries.tech/phase#"
+
+classes:
+  - name: Element
+    abstract: true
+    description: "Anything in a PHASe model. Every element has a name."
+    properties:
+      - {name: name, range: string, required: true, description: "What the element is called."}
+      - {name: description, range: string, description: "What the element is."}
+      - {name: evidencedBy, range: Claim, multivalued: true, description: "A claim it rests on: a benefit on the claim that it will occur, an option on the claim that it is feasible."}

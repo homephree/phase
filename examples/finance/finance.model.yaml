@@ -1,0 +1,16 @@
+# The finance profile. De minimis: one element for each class of the profile, and the few core elements they need. Every figure says whether it is a record or a forecast.
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-finance
+schemas:
+  - default:@phase
+  - finance:@phase-finance
+  - time:@phase-time
+
+elements:
+  - {id: project, type: Project, properties: {name: ["Brackenshire clinic refit"]}}
+  - {id: capability, type: Capability, properties: {name: ["Same-day diagnostics in the community"]}}
+  - {id: cost, type: "finance:CostLine", properties: {name: ["Refit of two clinics"], amount: ["£1.4 million"], value: ["1400000"], kind: ["Capital"], financialYear: ["2027/28"], recurring: ["false"], basis: ["Forecast"], timeframe: ["Near"]}}
+  - {id: contingency, type: "finance:Contingency", properties: {name: ["Ten per cent on the refit"], value: ["140000"], basis: ["Forecast"]}, references: {covers: [cost]}}
+  - {id: benefit, type: "finance:FinancialBenefit", properties: {name: ["Fewer hospital referrals"], value: ["250000"], cashReleasing: ["false"], financialYear: ["2028/29"], basis: ["Forecast"], timeframe: ["Medium"]}}
+  - {id: budget, type: "finance:Budget", properties: {name: ["Brackenshire capital programme"], purpose: ["Transform"], value: ["5000000"], financialYear: ["2027/28"], basis: ["Record"], timeframe: ["Current"]}, references: {funds: [project]}}
+  - {id: asset, type: "finance:Asset", properties: {name: ["Portable ultrasound units"], value: ["90000"], basis: ["Record"], timeframe: ["Current"]}, references: {provides: [capability]}}

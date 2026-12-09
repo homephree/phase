@@ -1,0 +1,11 @@
+# PHASe mixin: Actual (design/03-mixins-and-profiles.md, A19, A21). An individual, as against the design of a kind.
+id: phase-actual
+namespace: "https://humphries.tech/phase#"
+imports: [phase:@phase]
+
+classes:
+  - name: Actual
+    abstract: true
+    description: "Mixin: an actual thing in an inventory (this hospital's ED), as against a design. An actual and its design are two elements."
+    properties:
+      - {name: conformsTo, range: "phase:Element", description: "The design-level element this is an individual of. Optional: an actual may have no recorded design."}

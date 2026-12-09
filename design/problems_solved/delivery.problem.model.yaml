@@ -1,0 +1,79 @@
+# Scenario: Delivery. A problem in the `problem` language: what a model must be able to say, and the questions it must answer. Everything here is invented.
+id: delivery-problem
+schemas: [default:@problem]
+
+elements:
+  - id: s-rota-rollout
+    type: Scenario
+    properties:
+      name: ["Roll out new rota software to three wards"]
+      description:
+        - |-
+          `Brackenshire Health Partnership` is rolling out new rota software and wants to see what the project produces, what it chose and who answers for it.
+
+          The world as it stands:
+
+          - One `project`, `Ward rota rollout`, `owned by` the `owner` `Chief nurse`. It `incurs` the `cost` `Rota licences`.
+          - It `produces` two `outputs`: `Configured rota system` and `Briefed staff`. `Configured rota system` `complies with` the `standard` `Clinical safety standard`.
+          - It `has` two `options`: `Buy a rota product` and `Extend the HR system`.
+
+  - id: n-produces
+    type: Need
+    properties:
+      name: ["A project produces outputs"]
+      description: ["A `project` is a bounded piece of work that `produces` `outputs`."]
+      example: ["`Ward rota rollout` `produces` `Briefed staff`."]
+  - id: n-project-options
+    type: Need
+    properties:
+      name: ["A project has options"]
+      description: ["A `project`, like a `programme`, `has` `options`."]
+      example: ["`Ward rota rollout` `has the option` `Buy a rota product`."]
+  - id: n-accountable
+    type: Need
+    properties:
+      name: ["Who answers and what it costs"]
+      description: ["A `project` is `owned by` an `owner` and `incurs` `costs`."]
+      example: ["`Ward rota rollout` is `owned by` `Chief nurse`."]
+  - id: n-output-standard
+    type: Need
+    properties:
+      name: ["An output is held to a standard"]
+      description: ["An `output` `complies with` a `standard`. One with none is not held to any, which can be asked for."]
+      example: ["`Configured rota system` `complies with` `Clinical safety standard`."]
+  - id: q-delivery-1
+    type: Question
+    properties:
+      name: ["What does the project produce?"]
+      description: ["What `outputs` does `Ward rota rollout` `produce`?"]
+      expected: ["`Configured rota system` and `Briefed staff`."]
+    references:
+      scenario: [s-rota-rollout]
+      needs: [n-produces]
+  - id: q-delivery-2
+    type: Question
+    properties:
+      name: ["Which outputs are held to no standard?"]
+      description: ["Which `outputs` `comply with` no `standard`?"]
+      expected: ["`Briefed staff`, and no other."]
+    references:
+      scenario: [s-rota-rollout]
+      needs: [n-output-standard]
+  - id: q-delivery-3
+    type: Question
+    properties:
+      name: ["What were the options?"]
+      description: ["What `options` does `Ward rota rollout` have?"]
+      expected: ["`Buy a rota product` and `Extend the HR system`."]
+    references:
+      scenario: [s-rota-rollout]
+      needs: [n-project-options]
+  - id: q-delivery-4
+    type: Question
+    properties:
+      name: ["Who answers for the project?"]
+      description: ["Who is `Ward rota rollout` `owned by`?"]
+      expected: ["`Chief nurse`."]
+    references:
+      scenario: [s-rota-rollout]
+      needs: [n-accountable]

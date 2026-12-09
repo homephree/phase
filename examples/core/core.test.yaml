@@ -1,0 +1,24 @@
+# Tests particular to the core example. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-core --tests examples/core/core.test.yaml
+id: example-core
+about: "design/02-core.md"
+tests:
+  - id: it-is-one-connected-piece
+    covers: [A56]
+    tags: [example]
+    description: "Every element can be reached from the programme, following references in either direction."
+    query: |
+      SELECT ?name WHERE { ?e default:name ?name . ?start default:name "Brackenshire joint care programme" . FILTER NOT EXISTS { ?start (!rdf:type|^!rdf:type)* ?e } }
+    expect: {empty: true}
+  - id: the-executive-thread
+    covers: [A56]
+    tags: [example]
+    description: "One question across six concerns: for the need, the objective that addresses it, the strategy that achieves that, the option chosen, the system delivered and who answers."
+    query: |
+      SELECT ?need ?objective ?strategy ?option ?system ?owner WHERE {
+        ?o default:addresses ?n . ?o a default:Objective . ?s default:achieves ?o . ?prog default:delivers ?s ; default:hasOption ?opt ; default:hasProject ?proj .
+        ?opt default:status "preferred" . ?proj default:delivers ?sys ; default:ownedBy ?own .
+        ?n default:name ?need . ?o default:name ?objective . ?s default:name ?strategy . ?opt default:name ?option . ?sys default:name ?system . ?own default:name ?owner }
+    expect:
+      rows:
+        - ["To be seen quickly for a joint problem", "First physiotherapy contact within two weeks by 2029", "Self-referral with a digital triage", "Buy a triage service", "Online triage service", "Director of community services"]

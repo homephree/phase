@@ -1,0 +1,16 @@
+# The estates profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-estates
+schemas:
+  - default:@phase
+  - estates:@phase-estates
+  - actual:@phase-actual
+  - time:@phase-time
+
+elements:
+  - {id: owner, type: Owner, properties: {name: ["Brackenshire Health Partnership"]}}
+  - {id: service, type: Service, properties: {name: ["Community outpatient clinics"]}}
+  - {id: site, type: "estates:Site", properties: {name: ["Calder Vale Hospital site"], tenure: ["Freehold"]}, references: {occupier: [owner]}}
+  - {id: facility, type: "estates:Facility", properties: {name: ["Outpatient block"], condition: ["Poor"], basis: ["Record"], timeframe: ["Current"]}, references: {site: [site], hosts: [service]}}
+  - {id: backlog, type: "estates:BacklogMaintenance", properties: {name: ["Outpatient block backlog"], value: ["2100000"], amount: ["£2.1 million"], basis: ["Record"], timeframe: ["Current"]}, references: {facility: [facility]}}
+  - {id: scheme, type: "estates:CapitalScheme", properties: {name: ["Outpatient block refurbishment"]}, references: {changes: [facility], incurs: [backlog]}}

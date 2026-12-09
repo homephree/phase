@@ -1,0 +1,16 @@
+# PHASe mixin: Abstraction (design/03-mixins-and-profiles.md, A19, A20). Whether a design is Conceptual, Logical or Physical.
+# A mixin is abstract: a profile's concrete class lists it as a parent, and nothing is typed as it. Shares the core's namespace (A5).
+id: phase-abstraction
+namespace: "https://humphries.tech/phase#"
+imports: [phase:@phase]
+
+classes:
+  - name: Abstraction
+    abstract: true
+    description: "Mixin: a design, as against an inventory of actual things. Each level of abstraction is its own element; a logical design realises a conceptual one."
+    properties:
+      - {name: abstraction, range: AbstractionLevel, required: true, description: "How abstract this design is (not how detailed)."}
+      - {name: realises, range: "phase:Element", description: "The element at a more abstract level that this one realises. Empty for a conceptual design."}
+
+enums:
+  - {name: AbstractionLevel, values: [Conceptual, Logical, Physical]}

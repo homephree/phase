@@ -1,0 +1,9 @@
+id: phase-policy
+title: "Policy"
+description: |-
+  The Policy concern: what is intended and mandated. Elements typed by the concern's own classes (a package is exact, so a profile's subclasses are not included), and the relationships among them.
+  Stakeholders: policy owners, legal and regulatory leads.
+  Concerns: policies, the objectives they set, the problems in the way and the interventions made.
+schemas: [default:@phase]
+packages: ["Policy"]
+label_property: name

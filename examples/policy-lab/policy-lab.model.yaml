@@ -1,0 +1,13 @@
+# The policy lab profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-policy-lab
+schemas:
+  - default:@phase
+  - lab:@phase-policy-lab
+
+elements:
+  - {id: objective, type: Objective, properties: {name: ["Fewer falls among people over 75 in Brackenshire"]}}
+  - {id: lever, type: "lab:PolicyLever", properties: {name: ["Fund strength and balance classes"], lever: ["Fund"]}, references: {achieves: [objective], leadsTo: [side-effect]}}
+  - {id: claim, type: Claim, properties: {name: ["Group classes reduce falls"]}}
+  - {id: pilot, type: "lab:Pilot", properties: {name: ["Classes in two Brackenshire towns"], scale: ["Two towns, about 400 people"]}, references: {trials: [lever], tests: [claim]}}
+  - {id: side-effect, type: "lab:UnintendedConsequence", properties: {name: ["Longer waits for community halls"]}}

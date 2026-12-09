@@ -1,0 +1,45 @@
+# Tests that hold an example to its purpose: it shows every class and property it is the example of. Run against each example:
+#   gulliver test @example-core --tests tests/model/coverage.test.yaml --tag core
+#   gulliver test @example-digital --tests tests/model/coverage.test.yaml --tag profile      (and each other profile's example)
+# A profile's classes are those in a concern that is not one of the core's seven.
+id: coverage
+about: "design/04-testing.md; register entries A56, A60"
+tests:
+  - id: every-core-class-is-used
+    covers: [A56]
+    tags: [core]
+    query: |
+      SELECT ?c WHERE { ?c gul:package ?p . FILTER NOT EXISTS { ?e a ?c } }
+    expect: {empty: true}
+  - id: every-core-property-is-used
+    covers: [A57, A58]
+    tags: [core]
+    description: "Each property and reference the core declares is used at least once."
+    query: |
+      SELECT DISTINCT ?path WHERE { ?s sh:property ?p . ?p sh:path ?path . FILTER NOT EXISTS { ?x ?path ?y } }
+    expect: {empty: true}
+  - id: every-profile-class-is-used
+    covers: [A60]
+    tags: [profile]
+    description: "Each class and relationship type of the profile has an element."
+    query: |
+      SELECT ?c WHERE { ?c gul:package ?p .
+        FILTER (?p NOT IN ("Interest", "Policy", "Planning and Investment", "Delivery", "Operations", "Control", "Evidence and Research"))
+        FILTER NOT EXISTS { ?e a ?c } }
+    expect: {empty: true}
+  - id: every-profile-property-is-used
+    covers: [A60]
+    tags: [profile]
+    description: "Each property a profile class declares is used at least once."
+    query: |
+      SELECT DISTINCT ?path WHERE { ?s sh:targetClass ?c ; sh:property ?p . ?p sh:path ?path . ?c gul:package ?k .
+        FILTER (?k NOT IN ("Interest", "Policy", "Planning and Investment", "Delivery", "Operations", "Control", "Evidence and Research"))
+        FILTER NOT EXISTS { ?x ?path ?y } }
+    expect: {empty: true}
+  - id: every-profile-relationship-type-is-used
+    covers: [A57, A60]
+    tags: [profile]
+    description: "Each relationship type a profile declares (a link with properties of its own) has an element."
+    query: |
+      SELECT ?r WHERE { ?r a gul:RelationshipType . FILTER NOT EXISTS { ?e a ?r } }
+    expect: {empty: true}

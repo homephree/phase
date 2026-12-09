@@ -1,0 +1,125 @@
+# Tests for the core schema, `phase`. Run against the schema:
+#   gulliver test @phase --tests tests/schema/core.test.yaml
+# They are the design's claims about the core (design/02-core.md): a small executive model, text only, with every link an owned reference.
+id: core
+about: "design/02-core.md; register entries A13, A18, A53, A56, A57, A58"
+tests:
+  - id: everything-extends-element
+    covers: [A13]
+    tags: [structure]
+    description: "Every class but Element extends it, directly or through another class."
+    query: |
+      SELECT ?c WHERE { ?c a rdfs:Class . FILTER (?c != default:Element) FILTER NOT EXISTS { ?c rdfs:subClassOf+ default:Element } }
+    expect: {empty: true}
+  - id: the-seven-concerns
+    covers: [A13]
+    tags: [catalogue]
+    query: |
+      SELECT DISTINCT ?concern WHERE { ?c gul:package ?concern }
+    expect:
+      rows: [Control, Delivery, Evidence and Research, Interest, Operations, Planning and Investment, Policy]
+  - id: catalogue
+    covers: [A13, A56]
+    tags: [catalogue]
+    description: "The core's 29 classes, each in one concern. A class is added here only if an executive would name it on a one-page picture."
+    query: |
+      SELECT ?concern ?aspect WHERE { ?c gul:package ?concern BIND(REPLACE(STR(?c), "^.*#", "") AS ?aspect) }
+    expect:
+      rows:
+        - [Interest, Population]
+        - [Interest, Need]
+        - [Policy, Policy]
+        - [Policy, Objective]
+        - [Policy, Problem]
+        - [Policy, Intervention]
+        - [Policy, Strategy]
+        - [Planning and Investment, Programme]
+        - [Planning and Investment, Option]
+        - [Planning and Investment, Outcome]
+        - [Planning and Investment, Benefit]
+        - [Planning and Investment, Cost]
+        - [Planning and Investment, Capability]
+        - [Planning and Investment, Constraint]
+        - [Planning and Investment, Milestone]
+        - [Delivery, Project]
+        - [Delivery, Output]
+        - [Operations, Service]
+        - [Operations, Process]
+        - [Operations, System]
+        - [Operations, Staff]
+        - [Control, Decision]
+        - [Control, Risk]
+        - [Control, Control]
+        - [Control, Owner]
+        - [Control, Standard]
+        - [Control, Measure]
+        - [Evidence and Research, Claim]
+        - [Evidence and Research, Evidence]
+  - id: only-a-strategy-extends-another-class
+    covers: [A56]
+    tags: [structure]
+    description: "The core is flat: the one class that is a kind of another is Strategy, a kind of Intervention."
+    query: |
+      SELECT ?kind ?parent WHERE { ?c rdfs:subClassOf ?p . FILTER (?p != default:Element) BIND(REPLACE(STR(?c), "^.*#", "") AS ?kind) BIND(REPLACE(STR(?p), "^.*#", "") AS ?parent) }
+    expect:
+      rows:
+        - [Strategy, Intervention]
+  - id: every-class-has-a-description
+    covers: [A18]
+    tags: [readability]
+    query: |
+      SELECT ?c WHERE { ?c a rdfs:Class . FILTER NOT EXISTS { ?c rdfs:comment ?d } }
+    expect: {empty: true}
+  - id: element-requires-a-name
+    covers: [A18]
+    tags: [structure]
+    query: |
+      ASK { ?shape sh:targetClass default:Element ; sh:property ?p . ?p sh:path default:name ; sh:minCount 1 }
+    expect: {ask: true}
+  - id: the-core-has-no-relationship-types
+    covers: [A57]
+    tags: [structure]
+    description: "Every link in the core is an owned reference. A relationship type is kept for a link with properties of its own, and the core has none."
+    query: |
+      SELECT ?r WHERE { ?r a gul:RelationshipType }
+    expect: {empty: true}
+  - id: the-core-is-text-only
+    covers: [A53]
+    tags: [structure]
+    description: "No core property is a number, a date or an enumeration: a property is text or a reference. Typed values belong to profiles."
+    query: |
+      SELECT ?path WHERE { ?s sh:property ?p . ?p sh:path ?path . { ?p sh:pattern ?x } UNION { ?p sh:in ?x } }
+    expect: {empty: true}
+  - id: the-text-properties
+    covers: [A58]
+    tags: [catalogue]
+    description: "The core's text properties beyond name and description: eight, each where an executive would ask for the value."
+    query: |
+      SELECT ?class ?property WHERE { ?s sh:targetClass ?c ; sh:property ?p . ?p sh:path ?path ; sh:datatype ?d . FILTER (?c != default:Element)
+        BIND(REPLACE(STR(?c), "^.*#", "") AS ?class) BIND(REPLACE(STR(?path), "^.*#", "") AS ?property) }
+    expect:
+      rows:
+        - [Decision, date]
+        - [Risk, likelihood]
+        - [Risk, impact]
+        - [Measure, target]
+        - [Option, status]
+        - [Benefit, amount]
+        - [Cost, amount]
+        - [Milestone, date]
+  - id: the-references
+    covers: [A57]
+    tags: [catalogue]
+    description: "The names of the core's references: 33. A name means one thing wherever it is used (ownedBy is always to an Owner)."
+    query: |
+      SELECT DISTINCT ?reference WHERE { ?s sh:property ?p . ?p sh:path ?path ; sh:class ?t . BIND(REPLACE(STR(?path), "^.*#", "") AS ?reference) }
+    expect:
+      rows: [evidencedBy, sets, addresses, achieves, remediates, leadsTo, incurs, needs, supports, contradicts, decidesOn, informedBy, ownedBy, threatens, mitigatedBy, tracks,
+             hasProject, delivers, hasOutcome, hasMilestone, hasOption, dependsOn, limitedBy, yields, uses, realisedBy, produces, compliesWith, serves, implements, performedBy, replaces, operatedBy]
+  - id: no-class-is-an-island
+    covers: [A56]
+    tags: [structure]
+    description: "Every class owns a reference (its own or one it inherits from a class other than Element) or is the target of one."
+    query: |
+      SELECT ?c WHERE { ?c gul:package ?k . FILTER NOT EXISTS { ?c rdfs:subClassOf* ?a . ?s sh:targetClass ?a ; sh:property ?p . ?p sh:class ?t . FILTER (?a != default:Element) } FILTER NOT EXISTS { ?p2 sh:class ?c } }
+    expect: {empty: true}

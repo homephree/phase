@@ -1,0 +1,16 @@
+PHASe — Public Health Architecture Scheme
+Copyright 2026 the PHASe authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material
+--------------------
+The business case profile (schemas/profiles/phase-business-case.schema.yaml and design/08-green-book.md) follows the
+structure of the Five Case Model in HM Treasury's "The Green Book: appraisal and evaluation in central government".
+No text of the Green Book is reproduced. The Green Book is Crown copyright and is published under the Open Government
+Licence v3.0: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+Disclaimer
+----------
+See DISCLAIMER.md. PHASe is an independent work. It is not official guidance and is not affiliated with or endorsed by
+HM Treasury, the Department of Health and Social Care, the NHS or any other public body. Every example is made up.

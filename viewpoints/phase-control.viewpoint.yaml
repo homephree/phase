@@ -1,0 +1,9 @@
+id: phase-control
+title: "Control"
+description: |-
+  The Control concern: how things are directed and checked. Elements typed by the concern's own classes (a package is exact, so a profile's subclasses are not included), and the relationships among them.
+  Stakeholders: owners, assurance, clinical safety.
+  Concerns: decisions, risks and the controls that reduce them, owners, standards and measures.
+schemas: [default:@phase]
+packages: ["Control"]
+label_property: name

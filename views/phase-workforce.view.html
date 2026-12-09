@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gulliver view</title>
+<style>body { font-family: system-ui, sans-serif; margin: 1.5rem; }</style>
+</head>
+<body>
+<p id="status">Drawing diagram…</p>
+<pre class="mermaid" id="diagram" style="visibility:hidden">
+flowchart TD
+    https___humphries_tech_phase_Abstraction["«Class»\nAbstraction"]
+    https___humphries_tech_phase_Actual["«Class»\nActual"]
+    https___humphries_tech_phase_Benefit["«Planning and Investment»\nBenefit"]
+    https___humphries_tech_phase_Capability["«Planning and Investment»\nCapability"]
+    https___humphries_tech_phase_Claim["«Evidence and Research»\nClaim"]
+    https___humphries_tech_phase_Constraint["«Planning and Investment»\nConstraint"]
+    https___humphries_tech_phase_Control["«Control»\nControl"]
+    https___humphries_tech_phase_Cost["«Planning and Investment»\nCost"]
+    https___humphries_tech_phase_Decision["«Control»\nDecision"]
+    https___humphries_tech_phase_Element["«Class»\nElement"]
+    https___humphries_tech_phase_Evidence["«Evidence and Research»\nEvidence"]
+    https___humphries_tech_phase_Intervention["«Policy»\nIntervention"]
+    https___humphries_tech_phase_Measure["«Control»\nMeasure"]
+    https___humphries_tech_phase_Milestone["«Planning and Investment»\nMilestone"]
+    https___humphries_tech_phase_Need["«Interest»\nNeed"]
+    https___humphries_tech_phase_Objective["«Policy»\nObjective"]
+    https___humphries_tech_phase_Option["«Planning and Investment»\nOption"]
+    https___humphries_tech_phase_Organisation["«Workforce»\nOrganisation"]
+    https___humphries_tech_phase_Outcome["«Planning and Investment»\nOutcome"]
+    https___humphries_tech_phase_Output["«Delivery»\nOutput"]
+    https___humphries_tech_phase_Owner["«Control»\nOwner"]
+    https___humphries_tech_phase_Policy["«Policy»\nPolicy"]
+    https___humphries_tech_phase_Population["«Interest»\nPopulation"]
+    https___humphries_tech_phase_Post["«Workforce»\nPost"]
+    https___humphries_tech_phase_Problem["«Policy»\nProblem"]
+    https___humphries_tech_phase_Process["«Operations»\nProcess"]
+    https___humphries_tech_phase_Programme["«Planning and Investment»\nProgramme"]
+    https___humphries_tech_phase_Project["«Delivery»\nProject"]
+    https___humphries_tech_phase_Risk["«Control»\nRisk"]
+    https___humphries_tech_phase_Role["«Workforce»\nRole"]
+    https___humphries_tech_phase_Service["«Operations»\nService"]
+    https___humphries_tech_phase_Staff["«Operations»\nStaff"]
+    https___humphries_tech_phase_StaffGroup["«Workforce»\nStaffGroup"]
+    https___humphries_tech_phase_Standard["«Control»\nStandard"]
+    https___humphries_tech_phase_Strategy["«Policy»\nStrategy"]
+    https___humphries_tech_phase_System["«Operations»\nSystem"]
+    https___humphries_tech_phase_Time["«Class»\nTime"]
+    https___humphries_tech_phase_Benefit --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Capability --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Claim --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Constraint --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Control --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Cost --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Decision --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Evidence --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Intervention --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Measure --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Milestone --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Need --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Objective --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Option --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Organisation --&gt;|"extends"| https___humphries_tech_phase_Owner
+    https___humphries_tech_phase_Outcome --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Output --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Owner --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Policy --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Population --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Post --&gt;|"extends"| https___humphries_tech_phase_Actual
+    https___humphries_tech_phase_Post --&gt;|"extends"| https___humphries_tech_phase_Staff
+    https___humphries_tech_phase_Post --&gt;|"extends"| https___humphries_tech_phase_Time
+    https___humphries_tech_phase_Problem --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Process --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Programme --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Project --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Risk --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Role --&gt;|"extends"| https___humphries_tech_phase_Abstraction
+    https___humphries_tech_phase_Role --&gt;|"extends"| https___humphries_tech_phase_Staff
+    https___humphries_tech_phase_Service --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Staff --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_StaffGroup --&gt;|"extends"| https___humphries_tech_phase_Staff
+    https___humphries_tech_phase_Standard --&gt;|"extends"| https___humphries_tech_phase_Element
+    https___humphries_tech_phase_Strategy --&gt;|"extends"| https___humphries_tech_phase_Intervention
+    https___humphries_tech_phase_System --&gt;|"extends"| https___humphries_tech_phase_Element
+</pre>
+<script type="module">
+const status = document.getElementById("status");
+const diagram = document.getElementById("diagram");
+try {
+  const { default: mermaid } = await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs");
+  mermaid.initialize({ startOnLoad: false, maxTextSize: 5000000, maxEdges: 20000 });
+  await mermaid.run({ nodes: [diagram] });
+  diagram.style.visibility = "visible";
+  status.remove();
+} catch (error) {
+  status.textContent = "Could not draw the diagram (is mermaid.js reachable?): " + error;
+  diagram.style.visibility = "visible";
+}
+</script>
+</body>
+</html>

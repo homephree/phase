@@ -1,0 +1,42 @@
+# PHASe core, part: Control. The core is one schema id, `phase`, one part-file per concern (design/01-modularity.md, A2).
+# Concern: who decides, who answers, and how it is held to account.
+# The core is the executive model: few classes, text-only properties, and every link an owned reference on the class it is a fact about (A56-A58).
+id: phase
+namespace: "https://humphries.tech/phase#"
+package: Control   # the concern: every class in this file is in it (A13)
+
+classes:
+  - name: Decision
+    extends: Element
+    description: "A choice that was made."
+    properties:
+      - {name: date, range: string, description: "When it was made, as text."}
+      - {name: decidesOn, range: Element, multivalued: true, description: "What the decision is about: any element."}
+      - {name: informedBy, range: Element, multivalued: true, description: "The measure or evidence it was based on."}
+      - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
+  - name: Risk
+    extends: Element
+    description: "Something uncertain that may harm what is intended."
+    properties:
+      - {name: likelihood, range: string, description: "How likely it is, as text."}
+      - {name: impact, range: string, description: "What it would do, as text."}
+      - {name: threatens, range: Element, multivalued: true, description: "What it puts in danger: an objective, outcome, service, project or output."}
+      - {name: mitigatedBy, range: Control, multivalued: true, description: "A control that reduces it."}
+      - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
+  - name: Control
+    extends: Element
+    description: "A means of making sure a decision is enacted."
+  - name: Owner
+    extends: Element
+    description: "The person or body accountable."
+  - name: Standard
+    extends: Element
+    description: "A rule or specification that must be met."
+    properties:
+      - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
+  - name: Measure
+    extends: Element
+    description: "A defined way of quantifying how well something is met."
+    properties:
+      - {name: target, range: string, description: "The value aimed for, as text."}
+      - {name: tracks, range: Element, multivalued: true, description: "What it is used to watch: an objective, outcome, programme, project, service or process."}

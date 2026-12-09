@@ -1,0 +1,16 @@
+# PHASe core, part: Interest. The core is one schema id, `phase`, one part-file per concern (design/01-modularity.md, A2).
+# Concern: whose needs a plan serves.
+# The core is the executive model: few classes, text-only properties, and every link an owned reference on the class it is a fact about (A56-A58).
+id: phase
+namespace: "https://humphries.tech/phase#"
+package: Interest   # the concern: every class in this file is in it (A13)
+
+classes:
+  - name: Population
+    extends: Element
+    description: "A group of people whose needs a plan serves."
+    properties:
+      - {name: needs, range: Need, multivalued: true, description: "Something the population requires or wants."}
+  - name: Need
+    extends: Element
+    description: "Something a population requires or wants."

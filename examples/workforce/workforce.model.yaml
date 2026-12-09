@@ -1,0 +1,17 @@
+# The workforce profile. De minimis: one element for each class of the profile, and the few core elements they need. The role is a design; the posts are an actual that conforms to it, as recorded today and as forecast.
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-workforce
+schemas:
+  - default:@phase
+  - workforce:@phase-workforce
+  - abstraction:@phase-abstraction
+  - actual:@phase-actual
+  - time:@phase-time
+
+elements:
+  - {id: org, type: "workforce:Organisation", properties: {name: ["Brackenshire Health Partnership"]}}
+  - {id: directorate, type: "workforce:Organisation", properties: {name: ["Community services directorate"]}, references: {partOf: [org]}}
+  - {id: group, type: "workforce:StaffGroup", properties: {name: ["Allied health professionals"]}}
+  - {id: role, type: "workforce:Role", properties: {name: ["Community physiotherapist"], abstraction: ["Logical"], grade: ["Band 6"]}, references: {group: [group]}}
+  - {id: posts, type: "workforce:Post", properties: {name: ["Community physiotherapist posts"], wholeTimeEquivalent: ["42"], vacant: ["6"], basis: ["Record"], timeframe: ["Current"]}, references: {within: [directorate], conformsTo: [role]}}
+  - {id: posts-2029, type: "workforce:Post", properties: {name: ["Community physiotherapist posts planned for 2029"], wholeTimeEquivalent: ["50"], basis: ["Forecast"], timeframe: ["Near"]}, references: {within: [directorate], conformsTo: [role]}}

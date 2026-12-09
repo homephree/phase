@@ -1,0 +1,23 @@
+nodes:
+- id: "https://humphries.tech/phase/model/example-research#hypothesis"
+  type_iri: "https://humphries.tech/phase#Hypothesis"
+  label: Text reminders reduce missed appointments
+- id: "https://humphries.tech/phase/model/example-research#finding"
+  type_iri: "https://humphries.tech/phase#Finding"
+  label: Missed appointments fell in the pilot clinics
+- id: "https://humphries.tech/phase/model/example-research#study"
+  type_iri: "https://humphries.tech/phase#Study"
+  label: Reminder pilot evaluation
+edges:
+- id: "https://humphries.tech/phase/model/example-research#study|https://humphries.tech/phase#reports|https://humphries.tech/phase/model/example-research#finding"
+  type_iri: "https://humphries.tech/phase#reports"
+  source: "https://humphries.tech/phase/model/example-research#study"
+  target: "https://humphries.tech/phase/model/example-research#finding"
+- id: "https://humphries.tech/phase/model/example-research#finding|https://humphries.tech/phase#supports|https://humphries.tech/phase/model/example-research#hypothesis"
+  type_iri: "https://humphries.tech/phase#supports"
+  source: "https://humphries.tech/phase/model/example-research#finding"
+  target: "https://humphries.tech/phase/model/example-research#hypothesis"
+- id: "https://humphries.tech/phase/model/example-research#study|https://humphries.tech/phase#tests|https://humphries.tech/phase/model/example-research#hypothesis"
+  type_iri: "https://humphries.tech/phase#tests"
+  source: "https://humphries.tech/phase/model/example-research#study"
+  target: "https://humphries.tech/phase/model/example-research#hypothesis"

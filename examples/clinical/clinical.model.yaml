@@ -1,0 +1,18 @@
+# The clinical profile. De minimis: one element for each class of the profile, and the few core elements they need. The pathway is a design; the pathway at one hospital is an actual that conforms to it.
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-clinical
+schemas:
+  - default:@phase
+  - clinical:@phase-clinical
+  - abstraction:@phase-abstraction
+  - actual:@phase-actual
+  - time:@phase-time
+
+elements:
+  - {id: cohort, type: "clinical:PatientCohort", properties: {name: ["People with suspected hip fracture"]}}
+  - {id: imaging, type: "clinical:DiagnosticService", properties: {name: ["X-ray"], setting: ["Acute"]}, references: {serves: [cohort]}}
+  - {id: ward, type: "clinical:ClinicalService", properties: {name: ["Orthogeriatric ward"], setting: ["Acute"]}, references: {serves: [cohort]}}
+  - {id: guideline, type: "clinical:ClinicalGuideline", properties: {name: ["Hip fracture care guideline"], issuer: ["Brackenshire Clinical Senate (made up)"]}}
+  - {id: pathway, type: "clinical:CarePathway", properties: {name: ["Hip fracture pathway"], abstraction: ["Logical"]}, references: {cohort: [cohort], includes: [imaging, ward], compliesWith: [guideline]}}
+  - {id: pathway-actual, type: "clinical:CarePathwayActual", properties: {name: ["Hip fracture pathway at Calder Vale Hospital"], place: ["Calder Vale Hospital"], basis: ["Record"], timeframe: ["Current"]}, references: {conformsTo: [pathway]}}
+  - {id: hazard, type: "clinical:ClinicalHazard", properties: {name: ["Surgery delayed beyond 36 hours"], likelihood: ["medium"], impact: ["high"]}, references: {threatens: [ward]}}

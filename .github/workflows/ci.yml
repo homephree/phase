@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Read-only: no step here writes to the repository or needs a secret (see SECURITY.md).
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, archive: tar.gz, python: python3 }
+          - { os: macos-latest, target: aarch64-apple-darwin, archive: tar.gz, python: python3 }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, archive: zip, python: python }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Gulliver
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(tr -d '[:space:]' < tools/gulliver-version)
+          name="gulliver-v$version-${{ matrix.target }}"
+          mkdir -p "$RUNNER_TEMP/gulliver" && cd "$RUNNER_TEMP/gulliver"
+          gh release download "v$version" --repo homephree/gulliver --pattern "$name.${{ matrix.archive }}" --pattern SHA256SUMS
+          grep " ./$name.${{ matrix.archive }}\$" SHA256SUMS | sed 's# \./# #' > expected.sha256
+          if command -v sha256sum >/dev/null; then sha256sum -c expected.sha256; else shasum -a 256 -c expected.sha256; fi
+          if [ "${{ matrix.archive }}" = zip ]; then 7z x "$name.zip" >/dev/null; else tar xzf "$name.tar.gz"; fi
+          echo "$RUNNER_TEMP/gulliver/$name" >> "$GITHUB_PATH"
+      - run: gulliver --version
+      - name: Check
+        run: ${{ matrix.python }} tools/check.py
+
+  sign-off:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Every commit is signed off (Developer Certificate of Origin)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git rev-list "$BASE..$HEAD"); do
+            author=$(git log -1 --format='%an <%ae>' "$c")
+            if ! git log -1 --format=%B "$c" | grep -qiF "Signed-off-by: $author"; then
+              echo "::error::commit $c is not signed off by its author ($author): use git commit -s"; missing=1
+            fi
+          done
+          exit $missing

@@ -1,0 +1,13 @@
+# The library path for this repository (see `gulliver doc library`): every schema and model here is found
+# by id from anywhere underneath. Directory entries aren't recursive, so these are globs.
+library:
+  - "schemas/**/*.schema.*"
+  - "viewpoints/**/*.viewpoint.*"
+  - "examples/**/*.schema.*"
+  - "examples/**/*.model.*"
+  - "design/problems_solved/**/*.schema.*"
+  - "design/problems_solved/**/*.model.*"
+
+# Ids that don't state a `namespace:` get <base>/<kind>/<id>#, so a model gets https://humphries.tech/phase/model/<id>#
+# (design/01-modularity.md, A6). The PHASe schemas state their namespace explicitly.
+namespace_base: "https://humphries.tech/phase"

@@ -1,0 +1,11 @@
+.DS_Store
+.gulliver/
+.obsidian/
+.claude/
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+NOTES-*.md
+.expert/
+exports/

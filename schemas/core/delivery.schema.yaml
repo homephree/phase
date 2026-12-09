@@ -1,0 +1,23 @@
+# PHASe core, part: Delivery. The core is one schema id, `phase`, one part-file per concern (design/01-modularity.md, A2).
+# Concern: the work that carries out change.
+# The core is the executive model: few classes, text-only properties, and every link an owned reference on the class it is a fact about (A56-A58).
+id: phase
+namespace: "https://humphries.tech/phase#"
+package: Delivery   # the concern: every class in this file is in it (A13)
+
+classes:
+  - name: Project
+    extends: Element
+    description: "A bounded piece of work that produces an output."
+    properties:
+      - {name: produces, range: Output, multivalued: true, description: "What the project produces."}
+      - {name: delivers, range: System, multivalued: true, description: "A system the project puts into operation."}
+      - {name: hasMilestone, range: Milestone, multivalued: true, description: "A point at which its progress is assessed."}
+      - {name: hasOption, range: Option, multivalued: true, description: "A candidate course of action for it."}
+      - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
+      - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
+  - name: Output
+    extends: Element
+    description: "What a project produces."
+    properties:
+      - {name: compliesWith, range: Standard, multivalued: true, description: "A standard it is held to."}

@@ -1,0 +1,61 @@
+# PHASe core, part: Planning and Investment. The core is one schema id, `phase`, one part-file per concern (design/01-modularity.md, A2).
+# Concern: what is planned, chosen, spent and gained.
+# The core is the executive model: few classes, text-only properties, and every link an owned reference on the class it is a fact about (A56-A58).
+id: phase
+namespace: "https://humphries.tech/phase#"
+package: Planning and Investment   # the concern: every class in this file is in it (A13)
+
+classes:
+  - name: Programme
+    extends: Element
+    description: "A coordinated set of projects that together deliver change."
+    properties:
+      - {name: hasProject, range: Project, multivalued: true, description: "A project of the programme."}
+      - {name: delivers, range: Intervention, multivalued: true, description: "An intervention the programme carries out."}
+      - {name: hasOutcome, range: Outcome, multivalued: true, description: "A change the programme is to bring about."}
+      - {name: hasMilestone, range: Milestone, multivalued: true, description: "A point at which its progress is assessed."}
+      - {name: hasOption, range: Option, multivalued: true, description: "A candidate course of action for it."}
+      - {name: dependsOn, range: Programme, multivalued: true, description: "A programme whose delivery or outcome this one relies on."}
+      - {name: addresses, range: Need, multivalued: true, description: "A need it is there to meet."}
+      - {name: limitedBy, range: Constraint, multivalued: true, description: "A limit it must stay within."}
+      - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
+      - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
+  - name: Option
+    extends: Element
+    description: "A candidate course of action."
+    properties:
+      - {name: status, range: string, description: "Where it stands, as text: longlisted, shortlisted, preferred or rejected."}
+      - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
+      - {name: yields, range: Benefit, multivalued: true, description: "A benefit it brings."}
+      - {name: uses, range: Capability, multivalued: true, description: "A capability it builds or relies on."}
+      - {name: limitedBy, range: Constraint, multivalued: true, description: "A limit it must stay within."}
+  - name: Outcome
+    extends: Element
+    description: "A change that results from an intervention or from delivery."
+    properties:
+      - {name: leadsTo, range: Outcome, multivalued: true, description: "A further outcome that results from this one."}
+      - {name: yields, range: Benefit, multivalued: true, description: "A benefit that results from it."}
+  - name: Benefit
+    extends: Element
+    description: "A gain that results from a change."
+    properties:
+      - {name: amount, range: string, description: "How much, as text."}
+  - name: Cost
+    extends: Element
+    description: "What is spent or foregone."
+    properties:
+      - {name: amount, range: string, description: "How much, as text."}
+  - name: Capability
+    extends: Element
+    description: "The ability to do something, which an investment builds or relies on."
+    properties:
+      - {name: realisedBy, range: System, multivalued: true, description: "A system that provides it in practice."}
+      - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
+  - name: Constraint
+    extends: Element
+    description: "A limit on what can be done."
+  - name: Milestone
+    extends: Element
+    description: "A point at which progress is assessed."
+    properties:
+      - {name: date, range: string, description: "When it falls, as text."}
