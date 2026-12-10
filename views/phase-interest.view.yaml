@@ -1,8 +1,0 @@
-nodes:
-- id: "https://humphries.tech/phase#Need"
-  type_iri: Interest
-  label: Need
-- id: "https://humphries.tech/phase#Population"
-  type_iri: Interest
-  label: Population
-edges: []

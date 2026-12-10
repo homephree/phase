@@ -4,6 +4,16 @@ All notable changes to PHASe are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (see [design/06-versioning.md](design/06-versioning.md)).
 
+## [0.10.1] - 2026-12-10
+
+### Changed
+
+- The views of the schema are now Markdown pages with diagrams that GitHub draws in place: an overview (`views/README.md`: the concerns and how they connect, one thread through them, an index), a page per concern (`views/concerns/`) and a page per profile (`views/profiles/`). Each draws every reference, which the earlier views could not, and lists the classes with their values and references. `tools/gen_views.py` draws them from the schemas.
+
+### Removed
+
+- The earlier schema views in `views/` (`*.view.yaml` and `*.view.html`): they showed classes with no links between them. The example views are unchanged.
+
 ## [0.10.0] - 2026-12-09
 
 ### Changed
@@ -290,6 +300,7 @@ First version: a design draft, with the tooling around it. Nothing in the design
 
 Requires Gulliver 0.11.0 or later, for `gulliver test`.
 
+[0.10.1]: https://github.com/homephree/phase/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/homephree/phase/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/homephree/phase/compare/v0.8.1...v0.9.0
 [0.8.1]: https://github.com/homephree/phase/releases/tag/v0.8.1
