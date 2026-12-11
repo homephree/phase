@@ -3,7 +3,7 @@
 A modelling scheme for strategic planning in public health: a set of small, composable [Gulliver](https://github.com/homephree/gulliver)
 schemas, with the examples and tests that hold them in shape.
 
-**Version 0.10.1**, a design draft. See [CHANGELOG.md](CHANGELOG.md). Please read the [disclaimer](DISCLAIMER.md) before relying on anything here.
+**Version 0.11.0**, a design draft. See [CHANGELOG.md](CHANGELOG.md). Please read the [disclaimer](DISCLAIMER.md) before relying on anything here.
 
 ## What it is
 

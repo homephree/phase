@@ -21,6 +21,7 @@ flowchart LR
         Need["Need"]
     end
     subgraph f2["«Concern» Policy"]
+        Problem["Problem"]
         Intervention["Intervention"]
     end
     subgraph f3["«Concern» Delivery"]
@@ -56,10 +57,12 @@ flowchart LR
     Project -->|"hasMilestone"| Milestone
     Project -->|"hasOption"| Option
     Project -->|"incurs"| Cost
+    Service -->|"requires"| Capability
     Service -->|"incurs"| Cost
     System -->|"incurs"| Cost
+    Problem -.->|"is a kind of"| Condition
     classDef outside stroke-dasharray: 4 3
-    class Need,Intervention,Project,Service,System,Owner outside
+    class Need,Problem,Intervention,Project,Service,System,Owner outside
 ```
 
 **How to read it.** A frame groups classes and is titled with its kind in guillemets. A solid arrow is a reference: it is owned by the class at its tail, and its label is the name used in a model. A dashed arrow reads "is a kind of". A class drawn with a dashed border belongs to another page.
@@ -69,11 +72,11 @@ flowchart LR
 | Class | What it is | Text | References |
 |---|---|---|---|
 | `Programme` | A coordinated set of projects that together deliver change. |  | `hasProject` → [`Project`](delivery.md)<br/>`delivers` → [`Intervention`](policy.md)<br/>`hasOutcome` → `Outcome`<br/>`hasMilestone` → `Milestone`<br/>`hasOption` → `Option`<br/>`dependsOn` → `Programme`<br/>`addresses` → [`Need`](interest.md)<br/>`limitedBy` → `Condition`<br/>`incurs` → `Cost`<br/>`ownedBy` → [`Owner`](control.md) |
-| `Option` | A candidate course of action. | `status` (text) | `incurs` → `Cost`<br/>`yields` → `Benefit`<br/>`uses` → `Capability`<br/>`favouredBy` → `Condition`<br/>`changes` → `Condition`<br/>`limitedBy` → `Condition` |
+| `Option` | A candidate way of carrying out a programme or project, appraised against the others: one is preferred and the rest rejected. Not the approach itself, which is a strategy. | `status` (text) | `incurs` → `Cost`<br/>`yields` → `Benefit`<br/>`uses` → `Capability`<br/>`favouredBy` → `Condition`<br/>`changes` → `Condition`<br/>`limitedBy` → `Condition` |
 | `Outcome` | A change that results from an intervention or from delivery. |  | `leadsTo` → `Outcome`<br/>`yields` → `Benefit` |
 | `Benefit` | A gain that results from a change. | `amount` (text) |  |
 | `Cost` | What is spent or foregone. | `amount` (text) |  |
-| `Capability` | The ability to do something, which an investment builds or relies on. |  | `realisedBy` → [`System`](operations.md)<br/>`incurs` → `Cost` |
+| `Capability` | The ability to do something. It links an investment to the services that go on needing it: an option builds or relies on it, a service requires it, a system realises it. |  | `realisedBy` → [`System`](operations.md)<br/>`incurs` → `Cost` |
 | `Condition` | A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which. |  |  |
 | `Milestone` | A point at which progress is assessed. | `date` (text) |  |
 
@@ -88,6 +91,7 @@ Every class is also an `Element`, so it has a `name`, may have a `description`, 
 | [`Project`](delivery.md) | `hasMilestone` | `Milestone` |
 | [`Project`](delivery.md) | `hasOption` | `Option` |
 | [`Project`](delivery.md) | `incurs` | `Cost` |
+| [`Service`](operations.md) | `requires` | `Capability` |
 | [`Service`](operations.md) | `incurs` | `Cost` |
 | [`System`](operations.md) | `incurs` | `Cost` |
 

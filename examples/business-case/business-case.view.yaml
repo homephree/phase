@@ -10,7 +10,10 @@ nodes:
   label: Every outpatient can rebook online by 2029
 - id: "https://humphries.tech/phase/model/example-business-case#strategy"
   type_iri: "https://humphries.tech/phase#Strategy"
-  label: Buy a booking product
+  label: Let outpatients manage their own bookings online
+- id: "https://humphries.tech/phase/model/example-business-case#sourcing"
+  type_iri: "https://humphries.tech/phase#Strategy"
+  label: Buy the software from a framework; configure it in-house
 - id: "https://humphries.tech/phase/model/example-business-case#programme"
   type_iri: "https://humphries.tech/phase#Programme"
   label: Brackenshire outpatient booking programme
@@ -269,10 +272,10 @@ edges:
   type_iri: "https://humphries.tech/phase#strategicCase"
   source: "https://humphries.tech/phase/model/example-business-case#case"
   target: "https://humphries.tech/phase/model/example-business-case#strategic"
-- id: "https://humphries.tech/phase/model/example-business-case#commercial|https://humphries.tech/phase#strategies|https://humphries.tech/phase/model/example-business-case#strategy"
+- id: "https://humphries.tech/phase/model/example-business-case#commercial|https://humphries.tech/phase#strategies|https://humphries.tech/phase/model/example-business-case#sourcing"
   type_iri: "https://humphries.tech/phase#strategies"
   source: "https://humphries.tech/phase/model/example-business-case#commercial"
-  target: "https://humphries.tech/phase/model/example-business-case#strategy"
+  target: "https://humphries.tech/phase/model/example-business-case#sourcing"
 - id: "https://humphries.tech/phase/model/example-business-case#risk|https://humphries.tech/phase#threatens|https://humphries.tech/phase/model/example-business-case#project"
   type_iri: "https://humphries.tech/phase#threatens"
   source: "https://humphries.tech/phase/model/example-business-case#risk"

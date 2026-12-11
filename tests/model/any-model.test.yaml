@@ -43,6 +43,13 @@ tests:
     query: |
       SELECT ?name WHERE { ?d default:informedBy ?t . ?d default:name ?name . FILTER NOT EXISTS { ?t a/rdfs:subClassOf* ?k . FILTER (?k IN (default:Measure, default:Evidence)) } }
     expect: {empty: true}
+  - id: a-control-enforces-a-decision-or-a-standard
+    covers: [A57, A64]
+    tags: [model]
+    description: "`enforces` points at a decision or at a standard."
+    query: |
+      SELECT ?name WHERE { ?c default:enforces ?t . ?c default:name ?name . FILTER NOT EXISTS { ?t a/rdfs:subClassOf* ?k . FILTER (?k IN (default:Decision, default:Standard)) } }
+    expect: {empty: true}
   - id: an-actual-conforms-to-a-design-of-its-kind
     covers: [A21]
     tags: [model, mixin]

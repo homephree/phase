@@ -28,9 +28,9 @@ flowchart LR
     c3 -->|"hasMilestone, hasOption<br/>incurs"| c2
     c3 -->|"ownedBy, compliesWith"| c5
     c4 -->|"serves, addresses"| c0
-    c4 -->|"incurs"| c2
+    c4 -->|"requires, incurs"| c2
     c4 -->|"ownedBy, compliesWith"| c5
-    c5 -->|"decidesOn, informedBy<br/>threatens, tracks"| c7
+    c5 -->|"decidesOn, informedBy<br/>threatens, enforces<br/>tracks"| c7
     c7 -->|"evidencedBy"| c6
 ```
 

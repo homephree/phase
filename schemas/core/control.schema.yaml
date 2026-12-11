@@ -25,7 +25,9 @@ classes:
       - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
   - name: Control
     extends: Element
-    description: "A means of making sure a decision is enacted."
+    description: "A safeguard or check: it reduces a risk, or makes sure a decision or a standard is followed."
+    properties:
+      - {name: enforces, range: Element, multivalued: true, description: "What it makes sure is followed: a decision or a standard."}
   - name: Owner
     extends: Element
     description: "The person or body accountable."

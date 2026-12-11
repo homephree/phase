@@ -41,6 +41,7 @@ flowchart LR
     Risk -->|"threatens"| Element
     Risk -->|"mitigatedBy"| Control
     Risk -->|"ownedBy"| Owner
+    Control -->|"enforces"| Element
     Standard -->|"ownedBy"| Owner
     Measure -->|"tracks"| Element
     classDef outside stroke-dasharray: 4 3
@@ -55,7 +56,7 @@ flowchart LR
 |---|---|---|---|
 | `Decision` | A choice that was made. | `date` (text) | `decidesOn` → `Element`<br/>`informedBy` → `Element`<br/>`ownedBy` → `Owner` |
 | `Risk` | Something uncertain that may harm what is intended. | `likelihood` (text)<br/>`impact` (text) | `threatens` → `Element`<br/>`mitigatedBy` → `Control`<br/>`ownedBy` → `Owner` |
-| `Control` | A means of making sure a decision is enacted. |  |  |
+| `Control` | A safeguard or check: it reduces a risk, or makes sure a decision or a standard is followed. |  | `enforces` → `Element` |
 | `Owner` | The person or body accountable. |  |  |
 | `Standard` | A rule or specification that must be met. |  | `ownedBy` → `Owner` |
 | `Measure` | A defined way of quantifying how well something is met. | `target` (text) | `tracks` → `Element` |

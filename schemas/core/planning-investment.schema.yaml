@@ -22,7 +22,7 @@ classes:
       - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}
   - name: Option
     extends: Element
-    description: "A candidate course of action."
+    description: "A candidate way of carrying out a programme or project, appraised against the others: one is preferred and the rest rejected. Not the approach itself, which is a strategy."
     properties:
       - {name: status, range: string, description: "Where it stands, as text: longlisted, shortlisted, preferred or rejected."}
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
@@ -49,7 +49,7 @@ classes:
       - {name: amount, range: string, description: "How much, as text."}
   - name: Capability
     extends: Element
-    description: "The ability to do something, which an investment builds or relies on."
+    description: "The ability to do something. It links an investment to the services that go on needing it: an option builds or relies on it, a service requires it, a system realises it."
     properties:
       - {name: realisedBy, range: System, multivalued: true, description: "A system that provides it in practice."}
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}

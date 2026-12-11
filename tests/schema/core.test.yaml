@@ -2,7 +2,7 @@
 #   gulliver test @phase --tests tests/schema/core.test.yaml
 # They are the design's claims about the core (design/02-core.md): a small executive model, text only, with every link an owned reference.
 id: core
-about: "design/02-core.md; register entries A13, A18, A53, A56, A57, A58, A63"
+about: "design/02-core.md; register entries A13, A18, A53, A56, A57, A58, A63, A64"
 tests:
   - id: everything-extends-element
     covers: [A13]
@@ -56,14 +56,15 @@ tests:
         - [Evidence and Research, Claim]
         - [Evidence and Research, Evidence]
   - id: only-a-strategy-extends-another-class
-    covers: [A56]
+    covers: [A56, A64]
     tags: [structure]
-    description: "The core is flat: the one class that is a kind of another is Strategy, a kind of Intervention."
+    description: "The core is flat: two classes are a kind of another. Strategy is a kind of Intervention, and Problem a kind of Condition."
     query: |
       SELECT ?kind ?parent WHERE { ?c rdfs:subClassOf ?p . FILTER (?p != default:Element) BIND(REPLACE(STR(?c), "^.*#", "") AS ?kind) BIND(REPLACE(STR(?p), "^.*#", "") AS ?parent) }
     expect:
       rows:
         - [Strategy, Intervention]
+        - [Problem, Condition]
   - id: every-class-has-a-description
     covers: [A18]
     tags: [readability]
@@ -110,12 +111,12 @@ tests:
   - id: the-references
     covers: [A57]
     tags: [catalogue]
-    description: "The names of the core's references: 35. A name means one thing wherever it is used (ownedBy is always to an Owner)."
+    description: "The names of the core's references: 38. A name means one thing wherever it is used (ownedBy is always to an Owner)."
     query: |
       SELECT DISTINCT ?reference WHERE { ?s sh:property ?p . ?p sh:path ?path ; sh:class ?t . BIND(REPLACE(STR(?path), "^.*#", "") AS ?reference) }
     expect:
-      rows: [evidencedBy, sets, addresses, achieves, remediates, leadsTo, incurs, needs, supports, contradicts, decidesOn, informedBy, ownedBy, threatens, mitigatedBy, tracks,
-             hasProject, delivers, hasOutcome, hasMilestone, hasOption, dependsOn, limitedBy, favouredBy, changes, yields, uses, realisedBy, produces, compliesWith, serves, implements, performedBy, replaces, operatedBy]
+      rows: [evidencedBy, sets, addresses, hinders, achieves, remediates, leadsTo, incurs, needs, supports, contradicts, decidesOn, informedBy, ownedBy, threatens, mitigatedBy, tracks,
+             hasProject, delivers, hasOutcome, hasMilestone, hasOption, dependsOn, limitedBy, favouredBy, changes, yields, uses, realisedBy, produces, compliesWith, serves, requires, enforces, implements, performedBy, replaces, operatedBy]
   - id: no-class-is-an-island
     covers: [A56]
     tags: [structure]

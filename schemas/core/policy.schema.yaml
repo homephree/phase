@@ -17,8 +17,10 @@ classes:
     properties:
       - {name: addresses, range: Need, multivalued: true, description: "A need it is there to meet."}
   - name: Problem
-    extends: Element
-    description: "What stands in the way of an objective."
+    extends: Condition
+    description: "A condition that stands in the way of an objective. Being a condition, it can also limit an option, or be what an option sets out to change."
+    properties:
+      - {name: hinders, range: Objective, multivalued: true, description: "An objective it stands in the way of."}
   - name: Intervention
     extends: Element
     description: "A change made to achieve an objective."
@@ -29,4 +31,4 @@ classes:
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
   - name: Strategy
     extends: Intervention
-    description: "A structured approach to achieving objectives."
+    description: "The standing approach to achieving objectives: what will be done and why, whichever way it is carried out. The candidate ways of carrying it out are options."

@@ -12,6 +12,7 @@ classes:
     properties:
       - {name: serves, range: Population, multivalued: true, description: "A population the service is for."}
       - {name: realisedBy, range: System, multivalued: true, description: "A system that provides it."}
+      - {name: requires, range: Capability, multivalued: true, description: "A capability it needs in order to run."}
       - {name: addresses, range: Need, multivalued: true, description: "A need it is there to meet."}
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
       - {name: ownedBy, range: Owner, multivalued: true, description: "Who is accountable for it."}

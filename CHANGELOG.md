@@ -4,6 +4,20 @@ All notable changes to PHASe are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (see [design/06-versioning.md](design/06-versioning.md)).
 
+## [0.11.0] - 2026-12-11
+
+Four points of the core settled (A64). Nothing here breaks an existing model.
+
+### Added
+
+- Core: `Problem.hinders`, to an `Objective`; `Control.enforces`, to a decision or a standard (a test for any model holds it to those); `Service.requires`, to a `Capability`.
+
+### Changed
+
+- Core: `Problem` is now a kind of `Condition`, so an option can be limited by a problem or set out to change one.
+- Core: `Control`, `Strategy`, `Option` and `Capability` are described more exactly. A control is a safeguard or check; a strategy is the standing approach and an option a candidate way of carrying it out; a capability links an investment to the services that need it.
+- The business case example no longer gives a strategy and an option the same name, and its commercial case points at a sourcing strategy of its own.
+
 ## [0.10.1] - 2026-12-10
 
 ### Changed
@@ -300,6 +314,7 @@ First version: a design draft, with the tooling around it. Nothing in the design
 
 Requires Gulliver 0.11.0 or later, for `gulliver test`.
 
+[0.11.0]: https://github.com/homephree/phase/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/homephree/phase/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/homephree/phase/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/homephree/phase/compare/v0.8.1...v0.9.0

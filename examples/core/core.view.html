@@ -62,6 +62,7 @@ flowchart TD
     https___humphries_tech_phase_model_example_core_programme --&gt;|"delivers"| https___humphries_tech_phase_model_example_core_intervention
     https___humphries_tech_phase_model_example_core_project --&gt;|"delivers"| https___humphries_tech_phase_model_example_core_system
     https___humphries_tech_phase_model_example_core_programme --&gt;|"dependsOn"| https___humphries_tech_phase_model_example_core_programme_workforce
+    https___humphries_tech_phase_model_example_core_control --&gt;|"enforces"| https___humphries_tech_phase_model_example_core_standard
     https___humphries_tech_phase_model_example_core_benefit --&gt;|"evidencedBy"| https___humphries_tech_phase_model_example_core_claim
     https___humphries_tech_phase_model_example_core_option_buy --&gt;|"favouredBy"| https___humphries_tech_phase_model_example_core_condition_online
     https___humphries_tech_phase_model_example_core_programme --&gt;|"hasMilestone"| https___humphries_tech_phase_model_example_core_milestone
@@ -71,6 +72,7 @@ flowchart TD
     https___humphries_tech_phase_model_example_core_project --&gt;|"hasOption"| https___humphries_tech_phase_model_example_core_option_buy
     https___humphries_tech_phase_model_example_core_programme --&gt;|"hasOutcome"| https___humphries_tech_phase_model_example_core_outcome
     https___humphries_tech_phase_model_example_core_programme --&gt;|"hasProject"| https___humphries_tech_phase_model_example_core_project
+    https___humphries_tech_phase_model_example_core_problem --&gt;|"hinders"| https___humphries_tech_phase_model_example_core_objective
     https___humphries_tech_phase_model_example_core_process --&gt;|"implements"| https___humphries_tech_phase_model_example_core_service
     https___humphries_tech_phase_model_example_core_strategy --&gt;|"incurs"| https___humphries_tech_phase_model_example_core_cost_licence
     https___humphries_tech_phase_model_example_core_programme --&gt;|"incurs"| https___humphries_tech_phase_model_example_core_cost_team
@@ -103,6 +105,7 @@ flowchart TD
     https___humphries_tech_phase_model_example_core_strategy --&gt;|"remediates"| https___humphries_tech_phase_model_example_core_problem
     https___humphries_tech_phase_model_example_core_intervention --&gt;|"remediates"| https___humphries_tech_phase_model_example_core_problem
     https___humphries_tech_phase_model_example_core_system --&gt;|"replaces"| https___humphries_tech_phase_model_example_core_system_old
+    https___humphries_tech_phase_model_example_core_service --&gt;|"requires"| https___humphries_tech_phase_model_example_core_capability
     https___humphries_tech_phase_model_example_core_service --&gt;|"serves"| https___humphries_tech_phase_model_example_core_pop
     https___humphries_tech_phase_model_example_core_policy --&gt;|"sets"| https___humphries_tech_phase_model_example_core_objective
     https___humphries_tech_phase_model_example_core_evidence_for --&gt;|"supports"| https___humphries_tech_phase_model_example_core_claim

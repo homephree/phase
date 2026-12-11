@@ -9,7 +9,8 @@ elements:
   - {id: pop, type: Population, properties: {name: ["Brackenshire outpatients"]}, references: {needs: [need]}}
   - {id: need, type: Need, properties: {name: ["A booking that can be changed without a phone call"]}}
   - {id: objective, type: "bcase:BusinessCaseObjective", properties: {name: ["Every outpatient can rebook online by 2029"], basis: ["Outcome"], targetDate: ["2029-03-31"]}, references: {addresses: [need], realisedBy: [service]}}
-  - {id: strategy, type: Strategy, properties: {name: ["Buy a booking product"]}, references: {achieves: [objective]}}
+  - {id: strategy, type: Strategy, properties: {name: ["Let outpatients manage their own bookings online"]}, references: {achieves: [objective]}}
+  - {id: sourcing, type: Strategy, properties: {name: ["Buy the software from a framework; configure it in-house"]}}
   - {id: programme, type: Programme, properties: {name: ["Brackenshire outpatient booking programme"]}, references: {hasProject: [project], delivers: [strategy], hasOutcome: [outcome], hasOption: [option-buy, option-keep], addresses: [need], limitedBy: [condition-capital]}}
   - {id: outcome, type: Outcome, properties: {name: ["Fewer missed appointments"]}, references: {yields: [benefit]}}
   - {id: option-buy, type: Option, properties: {name: ["Buy a booking product"], status: ["preferred"]}, references: {incurs: [cost], yields: [benefit], limitedBy: [condition-capital]}}
@@ -29,7 +30,7 @@ elements:
   - {id: approval, type: Decision, properties: {name: ["Approve the full business case"], date: ["2027-01"]}, references: {decidesOn: [case], ownedBy: [board]}}
   - {id: strategic, type: "bcase:StrategicCase", properties: {name: ["Strategic case"]}, references: {needs: [need], objectives: [objective], outcomes: [outcome]}}
   - {id: economic, type: "bcase:EconomicCase", properties: {name: ["Economic case"], appraisal: ["Buying has the better net present value of the two options."]}, references: {options: [option-buy, option-keep], preferredOption: [option-buy], conditions: [condition-capital], benefits: [benefit]}}
-  - {id: commercial, type: "bcase:CommercialCase", properties: {name: ["Commercial case"]}, references: {strategies: [strategy], sources: [system], risks: [risk]}}
+  - {id: commercial, type: "bcase:CommercialCase", properties: {name: ["Commercial case"]}, references: {strategies: [sourcing], sources: [system], risks: [risk]}}
   - {id: financial, type: "bcase:FinancialCase", properties: {name: ["Financial case"]}, references: {costs: [cost], budgets: [condition-capital]}}
   - {id: management, type: "bcase:ManagementCase", properties: {name: ["Management case"]}, references: {owners: [sro, board], controls: [control], milestones: [milestone], risks: [risk]}}
   - {id: case, type: "bcase:BusinessCase", properties: {name: ["Outpatient booking: Full Business Case"], stage: ["FBC"], document: ["Brackenshire Health Partnership, outpatient booking, Full Business Case (made up)"]}, references: {programme: [programme], project: [project], approvals: [approval], strategicCase: [strategic], economicCase: [economic], commercialCase: [commercial], financialCase: [financial], managementCase: [management]}}

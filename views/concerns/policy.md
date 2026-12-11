@@ -21,17 +21,20 @@ flowchart LR
         Programme["Programme"]
         Outcome["Outcome"]
         Cost["Cost"]
+        Condition["Condition"]
     end
     Policy -->|"sets"| Objective
     Objective -->|"addresses"| Need
+    Problem -->|"hinders"| Objective
     Intervention -->|"achieves"| Objective
     Intervention -->|"remediates"| Problem
     Intervention -->|"leadsTo"| Outcome
     Intervention -->|"incurs"| Cost
     Programme -->|"delivers"| Intervention
+    Problem -.->|"is a kind of"| Condition
     Strategy -.->|"is a kind of"| Intervention
     classDef outside stroke-dasharray: 4 3
-    class Need,Programme,Outcome,Cost outside
+    class Need,Programme,Outcome,Cost,Condition outside
 ```
 
 **How to read it.** A frame groups classes and is titled with its kind in guillemets. A solid arrow is a reference: it is owned by the class at its tail, and its label is the name used in a model. A dashed arrow reads "is a kind of". A class drawn with a dashed border belongs to another page.
@@ -42,9 +45,9 @@ flowchart LR
 |---|---|---|---|
 | `Policy` | A stated intent or mandate of government or of a body. |  | `sets` → `Objective` |
 | `Objective` | A specific result a policy sets out to achieve. |  | `addresses` → [`Need`](interest.md) |
-| `Problem` | What stands in the way of an objective. |  |  |
+| `Problem` | A condition that stands in the way of an objective. Being a condition, it can also limit an option, or be what an option sets out to change. A kind of [`Condition`](planning-investment.md). |  | `hinders` → `Objective` |
 | `Intervention` | A change made to achieve an objective. |  | `achieves` → `Objective`<br/>`remediates` → `Problem`<br/>`leadsTo` → [`Outcome`](planning-investment.md)<br/>`incurs` → [`Cost`](planning-investment.md) |
-| `Strategy` | A structured approach to achieving objectives. A kind of `Intervention`. |  |  |
+| `Strategy` | The standing approach to achieving objectives: what will be done and why, whichever way it is carried out. The candidate ways of carrying it out are options. A kind of `Intervention`. |  |  |
 
 Every class is also an `Element`, so it has a `name`, may have a `description`, and may be `evidencedBy` a `Claim` ([overview](../README.md#every-class-is-an-element)).
 

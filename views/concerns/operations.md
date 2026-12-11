@@ -32,6 +32,7 @@ flowchart LR
     Project -->|"delivers"| System
     Service -->|"serves"| Population
     Service -->|"realisedBy"| System
+    Service -->|"requires"| Capability
     Service -->|"addresses"| Need
     Service -->|"incurs"| Cost
     Service -->|"ownedBy"| Owner
@@ -54,7 +55,7 @@ flowchart LR
 
 | Class | What it is | Text | References |
 |---|---|---|---|
-| `Service` | Something provided to a population on agreed terms. |  | `serves` → [`Population`](interest.md)<br/>`realisedBy` → `System`<br/>`addresses` → [`Need`](interest.md)<br/>`incurs` → [`Cost`](planning-investment.md)<br/>`ownedBy` → [`Owner`](control.md)<br/>`compliesWith` → [`Standard`](control.md) |
+| `Service` | Something provided to a population on agreed terms. |  | `serves` → [`Population`](interest.md)<br/>`realisedBy` → `System`<br/>`requires` → [`Capability`](planning-investment.md)<br/>`addresses` → [`Need`](interest.md)<br/>`incurs` → [`Cost`](planning-investment.md)<br/>`ownedBy` → [`Owner`](control.md)<br/>`compliesWith` → [`Standard`](control.md) |
 | `Process` | A repeatable sequence of operational activity. |  | `implements` → `Service`<br/>`performedBy` → `Staff`<br/>`compliesWith` → [`Standard`](control.md) |
 | `System` | An operated assembly that provides a service. |  | `replaces` → `System`<br/>`operatedBy` → `Staff`<br/>`incurs` → [`Cost`](planning-investment.md)<br/>`ownedBy` → [`Owner`](control.md)<br/>`compliesWith` → [`Standard`](control.md) |
 | `Staff` | The people who deliver and operate. |  |  |

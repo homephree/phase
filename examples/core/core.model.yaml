@@ -9,7 +9,7 @@ elements:
   - {id: need, type: Need, properties: {name: ["To be seen quickly for a joint problem"]}}
   - {id: policy, type: Policy, properties: {name: ["Brackenshire musculoskeletal care policy"]}, references: {sets: [objective]}}
   - {id: objective, type: Objective, properties: {name: ["First physiotherapy contact within two weeks by 2029"]}, references: {addresses: [need]}}
-  - {id: problem, type: Problem, properties: {name: ["Too few physiotherapists in community clinics"]}}
+  - {id: problem, type: Problem, properties: {name: ["Too few physiotherapists in community clinics"]}, references: {hinders: [objective]}}
   - {id: strategy, type: Strategy, properties: {name: ["Self-referral with a digital triage"]}, references: {achieves: [objective], remediates: [problem], leadsTo: [outcome], incurs: [cost-licence]}}
   - {id: intervention, type: Intervention, properties: {name: ["Weekend clinics"]}, references: {remediates: [problem]}}
   - {id: programme, type: Programme, properties: {name: ["Brackenshire joint care programme"]}, references: {hasProject: [project], delivers: [strategy, intervention], hasOutcome: [outcome], hasMilestone: [milestone], hasOption: [option-buy, option-build], dependsOn: [programme-workforce], addresses: [need], limitedBy: [condition-capital], incurs: [cost-team], ownedBy: [owner]}}
@@ -29,14 +29,14 @@ elements:
   - {id: milestone, type: Milestone, properties: {name: ["Self-referral open countywide"], date: ["2027-09"]}}
   - {id: project, type: Project, properties: {name: ["Triage service rollout"]}, references: {produces: [output], delivers: [system], hasMilestone: [milestone], hasOption: [option-buy], incurs: [cost-team], ownedBy: [owner]}}
   - {id: output, type: Output, properties: {name: ["Triage service configured for every clinic"]}, references: {compliesWith: [standard]}}
-  - {id: service, type: Service, properties: {name: ["Community physiotherapy"]}, references: {serves: [pop], realisedBy: [system], addresses: [need], incurs: [cost-licence], ownedBy: [owner], compliesWith: [standard]}}
+  - {id: service, type: Service, properties: {name: ["Community physiotherapy"]}, references: {serves: [pop], realisedBy: [system], requires: [capability], addresses: [need], incurs: [cost-licence], ownedBy: [owner], compliesWith: [standard]}}
   - {id: process, type: Process, properties: {name: ["Triage and book"]}, references: {implements: [service], performedBy: [staff], compliesWith: [standard]}}
   - {id: system, type: System, properties: {name: ["Online triage service"]}, references: {replaces: [system-old], operatedBy: [staff], incurs: [cost-licence], ownedBy: [owner], compliesWith: [standard]}}
   - {id: system-old, type: System, properties: {name: ["Paper referral forms"]}}
   - {id: staff, type: Staff, properties: {name: ["Physiotherapy booking team"]}}
   - {id: decision, type: Decision, properties: {name: ["Buy the triage service"], date: ["2027-02"]}, references: {decidesOn: [option-buy], informedBy: [measure, evidence-for], ownedBy: [owner]}}
   - {id: risk, type: Risk, properties: {name: ["Urgent cases are triaged as routine"], likelihood: ["low"], impact: ["high"]}, references: {threatens: [service], mitigatedBy: [control], ownedBy: [owner]}}
-  - {id: control, type: Control, properties: {name: ["Clinician review of every red-flag answer"]}}
+  - {id: control, type: Control, properties: {name: ["Clinician review of every red-flag answer"]}, references: {enforces: [standard]}}
   - {id: owner, type: Owner, properties: {name: ["Director of community services"]}}
   - {id: standard, type: Standard, properties: {name: ["Musculoskeletal triage standard"]}, references: {ownedBy: [owner]}}
   - {id: measure, type: Measure, properties: {name: ["Days from referral to first contact"], target: ["14 days or fewer"]}, references: {tracks: [objective]}}
