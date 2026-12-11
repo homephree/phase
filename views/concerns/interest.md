@@ -55,4 +55,4 @@ A profile class is a kind of a core class, so it can be used wherever that class
 
 | Core class | Profile classes |
 |---|---|
-| `Population` | [`PatientCohort`](../profiles/phase-clinical.md), [`Segment`](../profiles/phase-population-health.md) |
+| `Population` | [`Segment`](../profiles/phase-population-health.md) |

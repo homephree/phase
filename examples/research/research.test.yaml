@@ -1,0 +1,15 @@
+# Questions the research example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-research --tests examples/research/research.test.yaml
+id: example-research
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: how-well-a-benefit-is-supported
+    covers: [A60, A65]
+    tags: [example, question]
+    description: "How far can each benefit be relied on? For each: the claim it rests on, the study that tested the claim, what it found and how strong the finding is."
+    query: |
+      SELECT ?benefit ?claim ?study ?finding ?strength WHERE { ?b a default:Benefit ; default:name ?benefit ; default:evidencedBy ?c . ?c default:name ?claim .
+      ?s default:tests ?c ; default:reports ?f ; default:name ?study . ?f default:supports ?c ; default:name ?finding ; default:strength ?strength }
+    expect:
+      rows:
+        - ["Fewer GP appointments for joint pain", "Self-referral reduces GP appointments", "Evaluation of the self-referral pilot", "GP appointments for joint pain fell by a tenth in the pilot clinics", "Moderate"]

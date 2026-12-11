@@ -36,8 +36,8 @@ flowchart LR
 |---|---|---|---|---|
 | `PolicyLever` | [`Intervention`](../concerns/policy.md) | An intervention by the means government has to hand. | `lever` (one of Legislate, Regulate, Fund, Tax, Provide, Inform, Convene, required) |  |
 | `Pilot` | [`Intervention`](../concerns/policy.md) | A small-scale trial of an intervention, run to learn whether it works. | `scale` (text) | `trials` → [`Intervention`](../concerns/policy.md)<br/>`tests` → [`Claim`](../concerns/evidence-research.md) |
-| `UnintendedConsequence` | [`Outcome`](../concerns/planning-investment.md) | An outcome of an intervention that was not its purpose. |  |  |
+| `UnintendedConsequence` | [`Outcome`](../concerns/planning-investment.md) | An outcome of an intervention that was not its purpose. It adds nothing but the name: the core's `leadsTo` does not say whether an outcome was intended. |  |  |
 
 ## Example
 
-[examples/policy-lab/](../../examples/policy-lab/) uses every class, value and reference here, with made-up names. Its drawing is [policy-lab.view.html](../../examples/policy-lab/policy-lab.view.html).
+The [policy lab example](../../examples/policy-lab/README.md) uses every class, value and reference here, with made-up names, and answers a question a specialist would ask.

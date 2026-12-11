@@ -111,12 +111,12 @@ tests:
   - id: the-references
     covers: [A57]
     tags: [catalogue]
-    description: "The names of the core's references: 38. A name means one thing wherever it is used (ownedBy is always to an Owner)."
+    description: "The names of the core's references: 39. A name means one thing wherever it is used (ownedBy is always to an Owner)."
     query: |
       SELECT DISTINCT ?reference WHERE { ?s sh:property ?p . ?p sh:path ?path ; sh:class ?t . BIND(REPLACE(STR(?path), "^.*#", "") AS ?reference) }
     expect:
       rows: [evidencedBy, sets, addresses, hinders, achieves, remediates, leadsTo, incurs, needs, supports, contradicts, decidesOn, informedBy, ownedBy, threatens, mitigatedBy, tracks,
-             hasProject, delivers, hasOutcome, hasMilestone, hasOption, dependsOn, limitedBy, favouredBy, changes, yields, uses, realisedBy, produces, compliesWith, serves, requires, enforces, implements, performedBy, replaces, operatedBy]
+             hasProject, delivers, hasOutcome, hasMilestone, hasOption, dependsOn, limitedBy, favouredBy, changes, yields, uses, realisedBy, produces, introduces, compliesWith, serves, requires, enforces, implements, performedBy, replaces, operatedBy]
   - id: no-class-is-an-island
     covers: [A56]
     tags: [structure]

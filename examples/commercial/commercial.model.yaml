@@ -1,14 +1,30 @@
-# The commercial profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# The joint care programme, as commercial sees it: the preferred option is to buy, so there is a sourcing strategy, a procurement and a contract. The contract is not signed yet, so it is a forecast.
+# One element for each class of the commercial profile. The system supplied and the programme are the core example's.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-commercial
 schemas:
   - default:@phase
   - commercial:@phase-commercial
   - time:@phase-time
+imports:
+  - core:@example-core
 
 elements:
-  - {id: system, type: System, properties: {name: ["Brackenshire scheduling system"]}}
-  - {id: strategy, type: "commercial:SourcingStrategy", properties: {name: ["Buy scheduling software"], category: ["Software"], approach: ["Buy"]}}
-  - {id: supplier, type: "commercial:Supplier", properties: {name: ["Made-Up Software Ltd"]}}
-  - {id: contract, type: "commercial:Contract", properties: {name: ["Scheduling software contract"], startDate: ["2027-04"], endDate: ["2032-03"], value: ["750000"], basis: ["Forecast"], timeframe: ["Near"]}, references: {supplier: [supplier], supplies: [system]}}
-  - {id: procurement, type: "commercial:Procurement", properties: {name: ["Scheduling software procurement"], route: ["Framework call-off"]}, references: {awards: [contract]}}
+  - id: sourcing
+    type: "commercial:SourcingStrategy"
+    properties: {name: "Buy the triage service from a framework", category: "Software", approach: "Buy"}
+  - id: supplier
+    type: "commercial:Supplier"
+    properties: {name: "Made-Up Triage Ltd"}
+  - id: contract
+    type: "commercial:Contract"
+    properties: {name: "Triage service contract", startDate: "2027-04", endDate: "2030-03", value: "240000", basis: "Forecast", timeframe: "Near"}
+    references: {supplier: [supplier], supplies: ["core:system"]}
+  - id: procurement
+    type: "commercial:Procurement"
+    properties: {name: "Triage service procurement", route: "Framework call-off"}
+    references: {awards: [contract]}
+
+links:
+  - {source: "core:programme", property: hasProject, target: procurement}
+  - {source: "core:programme", property: delivers, target: sourcing}

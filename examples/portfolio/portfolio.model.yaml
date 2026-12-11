@@ -1,17 +1,28 @@
-# The portfolio profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# The joint care programme, as the portfolio office sees it: one of several things the Partnership is changing, with a project that has reached a gateway. What is in the portfolio, and how confident was the last review?
+# One element for each class of the portfolio profile. The programmes and the triage project are the core example's.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-portfolio
 schemas:
   - default:@phase
   - portfolio:@phase-portfolio
+imports:
+  - core:@example-core
 
 elements:
-  - {id: need, type: Need, properties: {name: ["To see test results without a phone call"]}}
-  - {id: programme, type: Programme, properties: {name: ["Brackenshire digital front door"]}}
-  - {id: project, type: Project, properties: {name: ["Test results in the app"]}, references: {produces: [output]}}
-  - {id: output, type: Output, properties: {name: ["Test results shown in the app"]}}
-  - {id: portfolio, type: "portfolio:Portfolio", properties: {name: ["Brackenshire change portfolio"]}, references: {programmes: [programme], projects: [project]}}
-  - {id: method, type: "portfolio:Method", properties: {name: ["Agile delivery in two-week sprints"]}}
-  - {id: gateway, type: "portfolio:Gateway", properties: {name: ["Beta readiness review"], date: ["2027-11"], confidence: ["AmberGreen"]}}
-  - {id: stage, type: "portfolio:Stage", properties: {name: ["Private beta"]}, references: {stageOf: [project], method: [method], endsAt: [gateway]}}
-  - {id: requirement, type: "portfolio:Requirement", properties: {name: ["Results appear within a day of the test"]}, references: {arisesFrom: [need], metBy: [output]}}
+  - id: portfolio
+    type: "portfolio:Portfolio"
+    properties: {name: "Brackenshire change portfolio"}
+    references: {programmes: ["core:programme", "core:programme-workforce"], projects: [record-upgrade]}
+  - id: record-upgrade
+    type: Project
+    properties: {name: "Shared care record upgrade"}
+  - id: pilot-stage
+    type: "portfolio:Stage"
+    properties: {name: "Pilot in two clinics"}
+    references: {stageOf: ["core:project"], endsAt: [readiness]}
+  - id: readiness
+    type: "portfolio:Gateway"
+    properties: {name: "Readiness review before opening countywide", date: "2027-07", confidence: "AmberGreen"}
+
+links:
+  - {source: "core:project", property: hasMilestone, target: readiness}

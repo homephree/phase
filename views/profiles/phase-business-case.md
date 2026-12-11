@@ -25,8 +25,6 @@ flowchart LR
         Programme["Programme"]
         Option["Option"]
         Outcome["Outcome"]
-        Benefit["Benefit"]
-        Cost["Cost"]
         Condition["Condition"]
         Milestone["Milestone"]
     end
@@ -56,20 +54,18 @@ flowchart LR
     StrategicCase -->|"outcomes"| Outcome
     EconomicCase -->|"options<br/>preferredOption"| Option
     EconomicCase -->|"conditions"| Condition
-    EconomicCase -->|"benefits"| Benefit
     CommercialCase -->|"strategies"| Strategy
     CommercialCase -->|"sources"| System
     CommercialCase -->|"risks"| Risk
-    FinancialCase -->|"costs"| Cost
     FinancialCase -->|"budgets"| Condition
     ManagementCase -->|"owners"| Owner
     ManagementCase -->|"controls"| Control
     ManagementCase -->|"milestones"| Milestone
     ManagementCase -->|"risks"| Risk
-    BusinessCaseObjective -->|"realisedBy"| Service
+    BusinessCaseObjective -->|"service"| Service
     BusinessCaseObjective -.->|"is a kind of"| Objective
     classDef outside stroke-dasharray: 4 3
-    class Need,Objective,Strategy,Programme,Option,Outcome,Benefit,Cost,Condition,Milestone,Project,Service,System,Decision,Risk,Control,Owner outside
+    class Need,Objective,Strategy,Programme,Option,Outcome,Condition,Milestone,Project,Service,System,Decision,Risk,Control,Owner outside
 ```
 
 **How to read it.** A frame groups classes and is titled with its kind in guillemets. A solid arrow is a reference: it is owned by the class at its tail, and its label is the name used in a model. A dashed arrow reads "is a kind of". A class drawn with a dashed border belongs to another page.
@@ -80,12 +76,12 @@ flowchart LR
 |---|---|---|---|---|
 | `BusinessCase` | `Element` | The case for a proposal at one stage of its development, and the document that makes it. It points down to its five cases; nothing points back up. | `stage` (one of SOC, OBC, FBC, required)<br/>`document` (text) | `programme` → [`Programme`](../concerns/planning-investment.md)<br/>`project` → [`Project`](../concerns/delivery.md)<br/>`approvals` → [`Decision`](../concerns/control.md)<br/>`strategicCase` → `StrategicCase`<br/>`economicCase` → `EconomicCase`<br/>`commercialCase` → `CommercialCase`<br/>`financialCase` → `FinancialCase`<br/>`managementCase` → `ManagementCase` |
 | `StrategicCase` | `Element` | The rationale and objectives for the intervention. |  | `needs` → [`Need`](../concerns/interest.md)<br/>`objectives` → [`Objective`](../concerns/policy.md)<br/>`outcomes` → [`Outcome`](../concerns/planning-investment.md) |
-| `EconomicCase` | `Element` | The options for achieving the objectives, and the preferred option. | `appraisal` (text) | `options` → [`Option`](../concerns/planning-investment.md)<br/>`preferredOption` → [`Option`](../concerns/planning-investment.md)<br/>`conditions` → [`Condition`](../concerns/planning-investment.md)<br/>`benefits` → [`Benefit`](../concerns/planning-investment.md) |
+| `EconomicCase` | `Element` | The options for achieving the objectives, and the preferred option. Its benefits are those the preferred option yields, so the case does not list them again. | `appraisal` (text) | `options` → [`Option`](../concerns/planning-investment.md)<br/>`preferredOption` → [`Option`](../concerns/planning-investment.md)<br/>`conditions` → [`Condition`](../concerns/planning-investment.md) |
 | `CommercialCase` | `Element` | How what the preferred option needs will be sourced. |  | `strategies` → [`Strategy`](../concerns/policy.md)<br/>`sources` → [`System`](../concerns/operations.md)<br/>`risks` → [`Risk`](../concerns/control.md) |
-| `FinancialCase` | `Element` | The affordability of the proposal. |  | `costs` → [`Cost`](../concerns/planning-investment.md)<br/>`budgets` → [`Condition`](../concerns/planning-investment.md) |
+| `FinancialCase` | `Element` | The affordability of the proposal. The costs to be funded are those the preferred option incurs, so the case does not list them again. |  | `budgets` → [`Condition`](../concerns/planning-investment.md) |
 | `ManagementCase` | `Element` | The arrangements for implementation. |  | `owners` → [`Owner`](../concerns/control.md)<br/>`controls` → [`Control`](../concerns/control.md)<br/>`milestones` → [`Milestone`](../concerns/planning-investment.md)<br/>`risks` → [`Risk`](../concerns/control.md) |
-| `BusinessCaseObjective` | [`Objective`](../concerns/policy.md) | An objective of a proposal, which must be SMART: specific, measurable, achievable, realistic and time-limited. | `basis` (one of Outcome, Output, required)<br/>`targetDate` (text) | `realisedBy` → [`Service`](../concerns/operations.md) |
+| `BusinessCaseObjective` | [`Objective`](../concerns/policy.md) | An objective of a proposal, which must be SMART: specific, measurable, achievable, realistic and time-limited. | `statedAs` (one of Outcome, Output, required)<br/>`targetDate` (text) | `service` → [`Service`](../concerns/operations.md) |
 
 ## Example
 
-[examples/business-case/](../../examples/business-case/) uses every class, value and reference here, with made-up names. Its drawing is [business-case.view.html](../../examples/business-case/business-case.view.html).
+The [business case example](../../examples/business-case/README.md) uses every class, value and reference here, with made-up names, and answers a question a specialist would ask.

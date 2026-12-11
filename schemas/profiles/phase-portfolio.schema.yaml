@@ -1,4 +1,4 @@
-# PHASe profile: portfolio and delivery, specialist. How change is carried out and overseen: portfolios, the stages and gateways of a project, and what it is asked to meet.
+# PHASe profile: portfolio and delivery, specialist. How change is carried out and overseen: portfolios, and the stages and gateways of a project.
 # A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
 # extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
 id: phase-portfolio
@@ -14,26 +14,16 @@ classes:
       - {name: programmes, range: "phase:Programme", multivalued: true, description: "The programmes in it."}
       - {name: projects, range: "phase:Project", multivalued: true, description: "The projects in it that are in no programme."}
   - name: Stage
-    extends: "phase:Project"
-    description: "A stage of a project."
+    extends: "phase:Element"
+    description: "A stage in the life of a project: discovery, pilot, rollout. Not a project itself, so a count of projects does not count its stages."
     properties:
       - {name: stageOf, range: "phase:Project", required: true, description: "The project it is a stage of."}
-      - {name: method, range: Method, description: "The method it is carried out by."}
       - {name: endsAt, range: Gateway, description: "The gateway that closes it."}
   - name: Gateway
     extends: "phase:Milestone"
     description: "A milestone at which a review decides whether the work goes on."
     properties:
       - {name: confidence, range: DeliveryConfidence, description: "The review's confidence that the work will deliver."}
-  - name: Method
-    extends: "phase:Element"
-    description: "A way of carrying out delivery work."
-  - name: Requirement
-    extends: "phase:Element"
-    description: "What a thing must do or be."
-    properties:
-      - {name: arisesFrom, range: "phase:Need", multivalued: true, description: "The need it states in a form a project can deliver."}
-      - {name: metBy, range: "phase:Output", multivalued: true, description: "The output that satisfies it."}
 
 enums:
   - {name: DeliveryConfidence, values: [Green, AmberGreen, Amber, AmberRed, Red]}

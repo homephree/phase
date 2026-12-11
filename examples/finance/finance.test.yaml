@@ -1,0 +1,17 @@
+# Questions the finance example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-finance --tests examples/finance/finance.test.yaml
+id: example-finance
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: forecast-spend-against-the-budget
+    covers: [A59, A60, A65]
+    tags: [example, question]
+    description: "Is the year's forecast spending within the budget? For each budget: its limit, and the forecast costs for its year of everything it funds (a programme's own costs and those of its preferred option)."
+    query: |
+      SELECT ?budget ?year ?limit (SUM(xsd:decimal(?v)) AS ?forecast) WHERE { { SELECT DISTINCT ?budget ?year ?limit ?c ?v WHERE {
+      ?b a default:Budget ; default:name ?budget ; default:financialYear ?year ; default:value ?limit ; default:funds ?x .
+      { ?x default:incurs ?c } UNION { ?x default:hasOption ?o . ?o default:status "preferred" ; default:incurs ?c }
+      ?c default:financialYear ?year ; default:basis "Forecast" ; default:value ?v } } } GROUP BY ?budget ?year ?limit
+    expect:
+      rows:
+        - ["Community services transformation budget, 2027/28", "2027/28", "250000", "205000"]

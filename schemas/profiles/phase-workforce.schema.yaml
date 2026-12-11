@@ -1,4 +1,4 @@
-# PHASe profile: workforce and organisation, specialist. Who does the work and where they sit: organisations, staff groups, the roles designed and the posts that exist.
+# PHASe profile: workforce and organisation, specialist. Who does the work and where they sit: organisations, the roles designed and the posts that exist.
 # A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
 # extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
 id: phase-workforce
@@ -12,19 +12,16 @@ classes:
     description: "A body that can be held accountable: a department, a trust, a directorate, a team."
     properties:
       - {name: partOf, range: Organisation, description: "The organisation it is part of."}
-  - name: StaffGroup
-    extends: "phase:Staff"
-    description: "A cohort of staff by profession: nursing and midwifery, medical and dental, allied health."
   - name: Role
     extends: ["phase:Staff", "abstraction:Abstraction"]
     description: "The design of a job: what whoever holds it does."
     properties:
-      - {name: group, range: StaffGroup, description: "The staff group it belongs to."}
+      - {name: group, range: "phase:Staff", description: "The staff group it belongs to: nursing and midwifery, medical and dental, allied health."}
       - {name: grade, range: string, description: "Its pay band or grade."}
   - name: Post
     extends: ["phase:Staff", "actual:Actual", "time:Time"]
     description: "Posts that exist in an organisation. They point at their role with conformsTo."
     properties:
-      - {name: within, range: Organisation, required: true, description: "The organisation the posts are in."}
+      - {name: organisation, range: Organisation, required: true, description: "The organisation the posts are in."}
       - {name: wholeTimeEquivalent, range: decimal, description: "How many, as whole-time equivalents."}
       - {name: vacant, range: decimal, description: "How many of them are unfilled."}

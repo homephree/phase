@@ -1,45 +1,181 @@
-# The core. De minimis: one element for each of the 29 core classes, joined into one story, using every core property and reference. Written in the core alone.
+# The joint care programme, as the executive sees it. Brackenshire wants people with a joint problem seen quickly, and has too few physiotherapists. Its programme lets people refer themselves through an online triage, bought not built.
+# Written in the core alone: one element for each of the 29 core classes, joined into one story, using every core property and reference. Each profile's example imports this one and adds what its specialist sees.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-core
 schemas:
   - default:@phase
 
 elements:
-  - {id: pop, type: Population, properties: {name: ["Residents of Brackenshire"], description: ["Everyone living in the (made-up) county of Brackenshire."]}, references: {needs: [need]}}
-  - {id: need, type: Need, properties: {name: ["To be seen quickly for a joint problem"]}}
-  - {id: policy, type: Policy, properties: {name: ["Brackenshire musculoskeletal care policy"]}, references: {sets: [objective]}}
-  - {id: objective, type: Objective, properties: {name: ["First physiotherapy contact within two weeks by 2029"]}, references: {addresses: [need]}}
-  - {id: problem, type: Problem, properties: {name: ["Too few physiotherapists in community clinics"]}, references: {hinders: [objective]}}
-  - {id: strategy, type: Strategy, properties: {name: ["Self-referral with a digital triage"]}, references: {achieves: [objective], remediates: [problem], leadsTo: [outcome], incurs: [cost-licence]}}
-  - {id: intervention, type: Intervention, properties: {name: ["Weekend clinics"]}, references: {remediates: [problem]}}
-  - {id: programme, type: Programme, properties: {name: ["Brackenshire joint care programme"]}, references: {hasProject: [project], delivers: [strategy, intervention], hasOutcome: [outcome], hasMilestone: [milestone], hasOption: [option-buy, option-build], dependsOn: [programme-workforce], addresses: [need], limitedBy: [condition-capital], incurs: [cost-team], ownedBy: [owner]}}
-  - {id: programme-workforce, type: Programme, properties: {name: ["Brackenshire therapy workforce programme"]}}
-  - {id: option-buy, type: Option, properties: {name: ["Buy a triage service"], status: ["preferred"]}, references: {incurs: [cost-licence], yields: [benefit], uses: [capability], limitedBy: [condition-capital, condition-staff], favouredBy: [condition-online], changes: [condition-gp]}}
-  - {id: option-build, type: Option, properties: {name: ["Build triage into the existing booking system"], status: ["rejected"]}}
-  - {id: outcome, type: Outcome, properties: {name: ["People are seen sooner"]}, references: {leadsTo: [outcome-work], yields: [benefit]}}
-  - {id: outcome-work, type: Outcome, properties: {name: ["Fewer days off work with joint pain"]}}
-  - {id: benefit, type: Benefit, properties: {name: ["Fewer GP appointments for joint pain"], amount: ["£300,000 a year"]}, references: {evidencedBy: [claim]}}
-  - {id: cost-licence, type: Cost, properties: {name: ["Triage service licence"], amount: ["£80,000 a year"]}}
-  - {id: cost-team, type: Cost, properties: {name: ["Programme team"], amount: ["£250,000 over two years"]}}
-  - {id: capability, type: Capability, properties: {name: ["Triage of self-referrals"]}, references: {realisedBy: [system], incurs: [cost-licence]}}
-  - {id: condition-online, type: Condition, properties: {name: ["Most residents already book appointments online"]}}
-  - {id: condition-staff, type: Condition, properties: {name: ["Clinic staff have had three new systems in two years"]}}
-  - {id: condition-gp, type: Condition, properties: {name: ["Clinics take referrals only from a GP"]}}
-  - {id: condition-capital, type: Condition, properties: {name: ["No new capital before 2028"]}}
-  - {id: milestone, type: Milestone, properties: {name: ["Self-referral open countywide"], date: ["2027-09"]}}
-  - {id: project, type: Project, properties: {name: ["Triage service rollout"]}, references: {produces: [output], delivers: [system], hasMilestone: [milestone], hasOption: [option-buy], incurs: [cost-team], ownedBy: [owner]}}
-  - {id: output, type: Output, properties: {name: ["Triage service configured for every clinic"]}, references: {compliesWith: [standard]}}
-  - {id: service, type: Service, properties: {name: ["Community physiotherapy"]}, references: {serves: [pop], realisedBy: [system], requires: [capability], addresses: [need], incurs: [cost-licence], ownedBy: [owner], compliesWith: [standard]}}
-  - {id: process, type: Process, properties: {name: ["Triage and book"]}, references: {implements: [service], performedBy: [staff], compliesWith: [standard]}}
-  - {id: system, type: System, properties: {name: ["Online triage service"]}, references: {replaces: [system-old], operatedBy: [staff], incurs: [cost-licence], ownedBy: [owner], compliesWith: [standard]}}
-  - {id: system-old, type: System, properties: {name: ["Paper referral forms"]}}
-  - {id: staff, type: Staff, properties: {name: ["Physiotherapy booking team"]}}
-  - {id: decision, type: Decision, properties: {name: ["Buy the triage service"], date: ["2027-02"]}, references: {decidesOn: [option-buy], informedBy: [measure, evidence-for], ownedBy: [owner]}}
-  - {id: risk, type: Risk, properties: {name: ["Urgent cases are triaged as routine"], likelihood: ["low"], impact: ["high"]}, references: {threatens: [service], mitigatedBy: [control], ownedBy: [owner]}}
-  - {id: control, type: Control, properties: {name: ["Clinician review of every red-flag answer"]}, references: {enforces: [standard]}}
-  - {id: owner, type: Owner, properties: {name: ["Director of community services"]}}
-  - {id: standard, type: Standard, properties: {name: ["Musculoskeletal triage standard"]}, references: {ownedBy: [owner]}}
-  - {id: measure, type: Measure, properties: {name: ["Days from referral to first contact"], target: ["14 days or fewer"]}, references: {tracks: [objective]}}
-  - {id: claim, type: Claim, properties: {name: ["Self-referral reduces GP appointments"]}}
-  - {id: evidence-for, type: Evidence, properties: {name: ["Six-month pilot in two clinics"]}, references: {supports: [claim]}}
-  - {id: evidence-against, type: Evidence, properties: {name: ["Audit showing no change in one practice"]}, references: {contradicts: [claim]}}
+  # Interest
+  - id: pop
+    type: Population
+    properties: {name: "Residents of Brackenshire", description: "Everyone living in the (made-up) county of Brackenshire."}
+    references: {needs: [need]}
+  - id: need
+    type: Need
+    properties: {name: "To be seen quickly for a joint problem"}
+
+  # Policy
+  - id: policy
+    type: Policy
+    properties: {name: "Brackenshire musculoskeletal care policy"}
+    references: {sets: [objective]}
+  - id: objective
+    type: Objective
+    properties: {name: "First physiotherapy contact within two weeks by 2029"}
+    references: {addresses: [need]}
+  - id: problem
+    type: Problem
+    properties: {name: "Too few physiotherapists in community clinics"}
+    references: {hinders: [objective]}
+  - id: strategy
+    type: Strategy
+    properties: {name: "Self-referral with a digital triage"}
+    references: {achieves: [objective], remediates: [problem], leadsTo: [outcome], incurs: [cost-licence]}
+  - id: intervention
+    type: Intervention
+    properties: {name: "Weekend clinics"}
+    references: {remediates: [problem]}
+
+  # Planning and Investment
+  - id: programme
+    type: Programme
+    properties: {name: "Brackenshire joint care programme"}
+    references:
+      hasProject: [project]
+      delivers: [strategy, intervention]
+      hasOutcome: [outcome]
+      hasMilestone: [milestone]
+      hasOption: [option-buy, option-build]
+      dependsOn: [programme-workforce]
+      addresses: [need]
+      limitedBy: [condition-capital]
+      incurs: [cost-team]
+      ownedBy: [owner]
+  - id: programme-workforce
+    type: Programme
+    properties: {name: "Brackenshire therapy workforce programme"}
+  - id: option-buy
+    type: Option
+    properties: {name: "Buy a triage service", status: "preferred"}
+    references:
+      incurs: [cost-licence]
+      yields: [benefit]
+      uses: [capability]
+      limitedBy: [condition-capital, condition-staff]
+      favouredBy: [condition-online]
+      changes: [condition-gp]
+  - id: option-build
+    type: Option
+    properties: {name: "Build triage into the existing booking system", status: "rejected"}
+  - id: outcome
+    type: Outcome
+    properties: {name: "People are seen sooner"}
+    references: {leadsTo: [outcome-work], yields: [benefit]}
+  - id: outcome-work
+    type: Outcome
+    properties: {name: "Fewer days off work with joint pain"}
+  - id: benefit
+    type: Benefit
+    properties: {name: "Fewer GP appointments for joint pain", amount: "£300,000 a year"}
+    references: {evidencedBy: [claim]}
+  - id: cost-licence
+    type: Cost
+    properties: {name: "Triage service licence", amount: "£80,000 a year"}
+  - id: cost-team
+    type: Cost
+    properties: {name: "Programme team", amount: "£250,000 over two years"}
+  - id: capability
+    type: Capability
+    properties: {name: "Triage of self-referrals"}
+    references: {realisedBy: [system], incurs: [cost-licence]}
+  - id: condition-online
+    type: Condition
+    properties: {name: "Most residents already book appointments online"}
+  - id: condition-staff
+    type: Condition
+    properties: {name: "Clinic staff have had three new systems in two years"}
+  - id: condition-gp
+    type: Condition
+    properties: {name: "Clinics take referrals only from a GP"}
+  - id: condition-capital
+    type: Condition
+    properties: {name: "No new capital before 2028"}
+  - id: milestone
+    type: Milestone
+    properties: {name: "Self-referral open countywide", date: "2027-09"}
+
+  # Delivery
+  - id: project
+    type: Project
+    properties: {name: "Triage service rollout"}
+    references: {produces: [output], introduces: [system], hasMilestone: [milestone], hasOption: [option-buy], incurs: [cost-team], ownedBy: [owner]}
+  - id: output
+    type: Output
+    properties: {name: "Triage service configured for every clinic"}
+    references: {compliesWith: [standard]}
+
+  # Operations
+  - id: service
+    type: Service
+    properties: {name: "Community physiotherapy"}
+    references:
+      serves: [pop]
+      realisedBy: [system]
+      requires: [capability]
+      addresses: [need]
+      incurs: [cost-licence]
+      ownedBy: [owner]
+      compliesWith: [standard]
+  - id: process
+    type: Process
+    properties: {name: "Triage and book"}
+    references: {implements: [service], performedBy: [staff], compliesWith: [standard]}
+  - id: system
+    type: System
+    properties: {name: "Online triage service"}
+    references: {replaces: [system-old], operatedBy: [staff], incurs: [cost-licence], ownedBy: [owner], compliesWith: [standard]}
+  - id: system-old
+    type: System
+    properties: {name: "Paper referral forms"}
+  - id: staff
+    type: Staff
+    properties: {name: "Physiotherapy booking team"}
+
+  # Control
+  - id: decision
+    type: Decision
+    properties: {name: "Buy the triage service", date: "2027-02"}
+    references: {decidesOn: [option-buy], informedBy: [measure, evidence-for], ownedBy: [owner]}
+  - id: risk
+    type: Risk
+    properties: {name: "Urgent cases are triaged as routine", likelihood: "low", impact: "high"}
+    references: {threatens: [service], mitigatedBy: [control], ownedBy: [owner]}
+  - id: control
+    type: Control
+    properties: {name: "Clinician review of every red-flag answer"}
+    references: {enforces: [standard]}
+  - id: owner
+    type: Owner
+    properties: {name: "Director of community services"}
+  - id: standard
+    type: Standard
+    properties: {name: "Musculoskeletal triage standard"}
+    references: {ownedBy: [owner]}
+  - id: measure
+    type: Measure
+    properties: {name: "Days from referral to first contact", target: "14 days or fewer"}
+    references: {tracks: [objective]}
+
+  # Evidence and Research
+  - id: claim
+    type: Claim
+    properties: {name: "Self-referral reduces GP appointments"}
+  - id: evidence-for
+    type: Evidence
+    properties: {name: "Report of the six-month pilot in two clinics"}
+    references: {supports: [claim]}
+  - id: evidence-against
+    type: Evidence
+    properties: {name: "Audit showing no change in one practice"}
+    references: {contradicts: [claim]}

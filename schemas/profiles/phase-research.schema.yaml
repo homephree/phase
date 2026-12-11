@@ -1,4 +1,4 @@
-# PHASe profile: research, specialist. What is being found out and how well it is known: studies, the hypotheses they test and the findings they report.
+# PHASe profile: research, specialist. What is being found out and how well it is known: studies, the claims they test and the findings they report.
 # A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
 # extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
 id: phase-research
@@ -12,11 +12,8 @@ classes:
     description: "A bounded piece of work that produces findings."
     properties:
       - {name: design, range: StudyDesign, required: true, description: "The kind of study."}
-      - {name: tests, range: Hypothesis, multivalued: true, description: "A hypothesis it tests."}
+      - {name: tests, range: "phase:Claim", multivalued: true, description: "A claim it is run to test: its hypothesis."}
       - {name: reports, range: Finding, multivalued: true, description: "A finding it reports."}
-  - name: Hypothesis
-    extends: "phase:Claim"
-    description: "A claim put forward to be tested."
   - name: Finding
     extends: "phase:Evidence"
     description: "What a study found."

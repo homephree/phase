@@ -41,5 +41,4 @@ A profile class is a kind of a core class, so it can be used wherever that class
 
 | Core class | Profile classes |
 |---|---|
-| `Claim` | [`Hypothesis`](../profiles/phase-research.md) |
 | `Evidence` | [`Finding`](../profiles/phase-research.md) |

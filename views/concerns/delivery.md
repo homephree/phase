@@ -26,7 +26,7 @@ flowchart LR
     end
     Programme -->|"hasProject"| Project
     Project -->|"produces"| Output
-    Project -->|"delivers"| System
+    Project -->|"introduces"| System
     Project -->|"hasMilestone"| Milestone
     Project -->|"hasOption"| Option
     Project -->|"incurs"| Cost
@@ -42,7 +42,7 @@ flowchart LR
 
 | Class | What it is | Text | References |
 |---|---|---|---|
-| `Project` | A bounded piece of work that produces an output. |  | `produces` → `Output`<br/>`delivers` → [`System`](operations.md)<br/>`hasMilestone` → [`Milestone`](planning-investment.md)<br/>`hasOption` → [`Option`](planning-investment.md)<br/>`incurs` → [`Cost`](planning-investment.md)<br/>`ownedBy` → [`Owner`](control.md) |
+| `Project` | A bounded piece of work that produces an output. |  | `produces` → `Output`<br/>`introduces` → [`System`](operations.md)<br/>`hasMilestone` → [`Milestone`](planning-investment.md)<br/>`hasOption` → [`Option`](planning-investment.md)<br/>`incurs` → [`Cost`](planning-investment.md)<br/>`ownedBy` → [`Owner`](control.md) |
 | `Output` | What a project produces. |  | `compliesWith` → [`Standard`](control.md) |
 
 Every class is also an `Element`, so it has a `name`, may have a `description`, and may be `evidencedBy` a `Claim` ([overview](../README.md#every-class-is-an-element)).
@@ -59,4 +59,4 @@ A profile class is a kind of a core class, so it can be used wherever that class
 
 | Core class | Profile classes |
 |---|---|
-| `Project` | [`Procurement`](../profiles/phase-commercial.md), [`CapitalScheme`](../profiles/phase-estates.md), [`Stage`](../profiles/phase-portfolio.md), [`Study`](../profiles/phase-research.md) |
+| `Project` | [`Procurement`](../profiles/phase-commercial.md), [`CapitalScheme`](../profiles/phase-estates.md), [`Study`](../profiles/phase-research.md) |

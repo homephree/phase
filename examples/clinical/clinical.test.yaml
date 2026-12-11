@@ -1,0 +1,15 @@
+# Questions the clinical example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-clinical --tests examples/clinical/clinical.test.yaml
+id: example-clinical
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: hazards-on-the-pathway
+    covers: [A60, A65]
+    tags: [example, question]
+    description: "Which hazards threaten a service on a pathway, and what is in place against each?"
+    query: |
+      SELECT ?pathway ?service ?hazard ?control WHERE { ?p a default:CarePathway ; default:name ?pathway ; default:includes ?s . ?s default:name ?service .
+      ?h a default:ClinicalHazard ; default:threatens ?s ; default:name ?hazard . OPTIONAL { ?h default:mitigatedBy ?c . ?c default:name ?control } }
+    expect:
+      rows:
+        - ["Joint pain pathway", "First-contact physiotherapy assessment", "A fracture or infection is missed at triage", "Clinician review of every red-flag answer"]

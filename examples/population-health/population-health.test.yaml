@@ -1,0 +1,16 @@
+# Questions the population-health example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-population-health --tests examples/population-health/population-health.test.yaml
+id: example-population-health
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: how-wide-the-gap-is
+    covers: [A60, A65]
+    tags: [example, question]
+    description: "Which objective does an inequality stand in the way of, and how wide is the gap? For each inequality: the objective it hinders, and the recorded value for each segment it lies between."
+    query: |
+      SELECT ?inequality ?objective ?segment ?value ?unit WHERE { ?g a default:Inequality ; default:name ?inequality ; default:hinders ?o ; default:between ?s .
+      ?o default:name ?objective . ?s default:name ?segment . ?m default:of ?s ; default:basis "Record" ; default:value ?value ; default:unit ?unit }
+    expect:
+      rows:
+        - ["People in the most deprived neighbourhoods wait twice as long for physiotherapy", "First physiotherapy contact within two weeks by 2029", "Residents of the most deprived fifth of Brackenshire", "31", "days"]
+        - ["People in the most deprived neighbourhoods wait twice as long for physiotherapy", "First physiotherapy contact within two weeks by 2029", "Residents of the least deprived fifth of Brackenshire", "15", "days"]

@@ -1,0 +1,39 @@
+# Questions that cross from one specialist's view to another's, asked of the whole Brackenshire story (examples/brackenshire.model.yaml).
+#   gulliver test @example-brackenshire --tests examples/brackenshire.test.yaml
+id: example-brackenshire
+about: "design/04-testing.md; register entry A65"
+tests:
+  - id: one-service-from-every-side
+    covers: [A25, A65]
+    tags: [example, question]
+    description: "What does one service rest on? For community physiotherapy: the building it runs from and its condition (estates), the posts empty today (workforce), who supplies its system and until when (commercial), and the data that system holds (digital)."
+    query: |
+      SELECT ?service ?facility ?condition ?vacantPosts ?supplier ?contractEnds ?data WHERE { ?s default:name ?service ; default:realisedBy ?sys .
+      ?f default:hosts ?s ; default:name ?facility ; default:condition ?condition .
+      ?proc default:implements ?s ; default:performedBy ?p . ?p default:basis "Record" ; default:vacant ?vacantPosts .
+      ?c default:supplies ?sys ; default:supplier ?sup ; default:endDate ?contractEnds . ?sup default:name ?supplier .
+      ?a default:componentOf ?sys ; default:holds ?d . ?d default:name ?data }
+    expect:
+      rows:
+        - ["Community physiotherapy", "Physiotherapy clinic rooms", "Poor", "6", "Made-Up Triage Ltd", "2030-03", "Triage answers"]
+  - id: the-evidence-behind-the-business-case
+    covers: [A25, A65]
+    tags: [example, question]
+    description: "What does the case for the preferred option rest on? Its benefit (core), the claim the benefit rests on, the pilot run to test the claim (policy lab), and what the study found and how strong the finding is (research)."
+    query: |
+      SELECT ?preferredOption ?benefit ?claim ?pilot ?finding ?strength WHERE { ?e default:preferredOption ?o . ?o default:name ?preferredOption ; default:yields ?b .
+      ?b default:name ?benefit ; default:evidencedBy ?c . ?c default:name ?claim . ?p a default:Pilot ; default:tests ?c ; default:name ?pilot .
+      ?f default:supports ?c ; default:strength ?strength ; default:name ?finding }
+    expect:
+      rows:
+        - ["Buy a triage service", "Fewer GP appointments for joint pain", "Self-referral reduces GP appointments", "Self-referral pilot in two clinics", "GP appointments for joint pain fell by a tenth in the pilot clinics", "Moderate"]
+  - id: what-stands-in-the-way-of-the-objective
+    covers: [A25, A64, A65]
+    tags: [example, question]
+    description: "What stands in the way of the objective? A question asked in the core's terms finds the executive's problem and public health's inequality, without naming a profile."
+    query: |
+      SELECT ?objective ?kind ?problem WHERE { ?x default:hinders ?o ; default:name ?problem ; a ?t . ?o default:name ?objective . BIND(REPLACE(STR(?t), "^.*#", "") AS ?kind) }
+    expect:
+      rows:
+        - ["First physiotherapy contact within two weeks by 2029", "Problem", "Too few physiotherapists in community clinics"]
+        - ["First physiotherapy contact within two weeks by 2029", "Inequality", "People in the most deprived neighbourhoods wait twice as long for physiotherapy"]

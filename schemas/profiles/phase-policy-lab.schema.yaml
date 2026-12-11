@@ -21,7 +21,7 @@ classes:
       - {name: scale, range: string, description: "How large it is: the places and the people."}
   - name: UnintendedConsequence
     extends: "phase:Outcome"
-    description: "An outcome of an intervention that was not its purpose."
+    description: "An outcome of an intervention that was not its purpose. It adds nothing but the name: the core's `leadsTo` does not say whether an outcome was intended."
 
 enums:
   - {name: LeverKind, values: [Legislate, Regulate, Fund, Tax, Provide, Inform, Convene]}

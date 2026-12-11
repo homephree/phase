@@ -1,11 +1,19 @@
-# The research profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# The joint care programme, as a researcher sees it: the benefit that pays for the programme rests on one claim, and one study has tested it. How far can its finding be relied on?
+# One element for each class of the research profile. The claim is the core example's.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-research
 schemas:
   - default:@phase
   - research:@phase-research
+imports:
+  - core:@example-core
 
 elements:
-  - {id: hypothesis, type: "research:Hypothesis", properties: {name: ["Text reminders reduce missed appointments"]}}
-  - {id: finding, type: "research:Finding", properties: {name: ["Missed appointments fell in the pilot clinics"], strength: ["Moderate"]}, references: {supports: [hypothesis]}}
-  - {id: study, type: "research:Study", properties: {name: ["Reminder pilot evaluation"], design: ["Evaluation"]}, references: {tests: [hypothesis], reports: [finding]}}
+  - id: study
+    type: "research:Study"
+    properties: {name: "Evaluation of the self-referral pilot", design: "Evaluation"}
+    references: {tests: ["core:claim"], reports: [finding]}
+  - id: finding
+    type: "research:Finding"
+    properties: {name: "GP appointments for joint pain fell by a tenth in the pilot clinics", strength: "Moderate"}
+    references: {supports: ["core:claim"]}

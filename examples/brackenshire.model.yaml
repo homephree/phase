@@ -1,0 +1,33 @@
+# The whole Brackenshire story: the core example and every profile's example, read together. It adds nothing of its own. It is here so that a question can cross
+# from one specialist's view to another's (examples/brackenshire.test.yaml), and so that tests of the whole scheme have a model that names every module (tests/schema/all-modules.test.yaml).
+# Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
+id: example-brackenshire
+schemas:
+  - default:@phase
+  - abstraction:@phase-abstraction
+  - actual:@phase-actual
+  - time:@phase-time
+  - bcase:@phase-business-case
+  - clinical:@phase-clinical
+  - commercial:@phase-commercial
+  - digital:@phase-digital
+  - estates:@phase-estates
+  - finance:@phase-finance
+  - lab:@phase-policy-lab
+  - pophealth:@phase-population-health
+  - portfolio:@phase-portfolio
+  - research:@phase-research
+  - workforce:@phase-workforce
+imports:
+  - core-example:@example-core
+  - business-case-example:@example-business-case
+  - clinical-example:@example-clinical
+  - commercial-example:@example-commercial
+  - digital-example:@example-digital
+  - estates-example:@example-estates
+  - finance-example:@example-finance
+  - policy-lab-example:@example-policy-lab
+  - population-health-example:@example-population-health
+  - portfolio-example:@example-portfolio
+  - research-example:@example-research
+  - workforce-example:@example-workforce

@@ -1,15 +1,36 @@
-# The population health profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# The joint care programme, as public health sees it: the two-week objective is met in some neighbourhoods and far from met in others. The gap is a problem in its own right, with its own measures and its own intervention.
+# One element for each class of the population health profile. The population and the objective are the core example's.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-population-health
 schemas:
   - default:@phase
   - pophealth:@phase-population-health
   - time:@phase-time
+imports:
+  - core:@example-core
 
 elements:
-  - {id: pop, type: Population, properties: {name: ["Residents of Brackenshire"]}}
-  - {id: most, type: "pophealth:Segment", properties: {name: ["Residents of the most deprived fifth of Brackenshire"], criteria: ["Most deprived fifth of neighbourhoods"]}, references: {within: [pop]}}
-  - {id: least, type: "pophealth:Segment", properties: {name: ["Residents of the least deprived fifth of Brackenshire"], criteria: ["Least deprived fifth of neighbourhoods"]}, references: {within: [pop]}}
-  - {id: gap, type: "pophealth:Inequality", properties: {name: ["Gap in healthy life expectancy"], dimension: ["Deprivation"]}, references: {between: [most, least]}}
-  - {id: prevention, type: "pophealth:Prevention", properties: {name: ["Blood pressure checks in community pharmacies"], level: ["Secondary"]}, references: {remediates: [gap]}}
-  - {id: measure, type: "pophealth:PopulationMeasure", properties: {name: ["Healthy life expectancy, most deprived fifth"], value: ["54"], unit: ["years"], basis: ["Record"], timeframe: ["Current"]}, references: {of: [most]}}
+  - id: most
+    type: "pophealth:Segment"
+    properties: {name: "Residents of the most deprived fifth of Brackenshire", criteria: "Most deprived fifth of neighbourhoods"}
+    references: {within: ["core:pop"]}
+  - id: least
+    type: "pophealth:Segment"
+    properties: {name: "Residents of the least deprived fifth of Brackenshire", criteria: "Least deprived fifth of neighbourhoods"}
+    references: {within: ["core:pop"]}
+  - id: gap
+    type: "pophealth:Inequality"
+    properties: {name: "People in the most deprived neighbourhoods wait twice as long for physiotherapy", dimension: "Deprivation"}
+    references: {between: [most, least], hinders: ["core:objective"]}
+  - id: classes
+    type: "pophealth:Prevention"
+    properties: {name: "Exercise classes for early joint pain in the most deprived neighbourhoods", level: "Secondary"}
+    references: {remediates: [gap]}
+  - id: wait-most
+    type: "pophealth:PopulationMeasure"
+    properties: {name: "Days from referral to first contact, most deprived fifth", value: "31", unit: "days", basis: "Record", timeframe: "Current"}
+    references: {of: [most], tracks: ["core:objective"]}
+  - id: wait-least
+    type: "pophealth:PopulationMeasure"
+    properties: {name: "Days from referral to first contact, least deprived fifth", value: "15", unit: "days", basis: "Record", timeframe: "Current"}
+    references: {of: [least], tracks: ["core:objective"]}

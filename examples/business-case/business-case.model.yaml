@@ -1,36 +1,61 @@
-# The business case profile. De minimis: one element for each class of the profile, a full business case with two options, and the core elements its five cases point at.
+# The joint care programme, as its Full Business Case: a summary that points at what the other examples already say. The options, the conditions and the owner are the core's; the sourcing strategy is the commercial example's; the budget is the finance example's; the approving body is the workforce example's.
+# One element for each class of the business case profile. What it adds of its own is small: the case and its five parts, a SMART objective, the approval, and one delivery risk with its control.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-business-case
 schemas:
   - default:@phase
   - bcase:@phase-business-case
+imports:
+  - core:@example-core
+  - commercial:@example-commercial
+  - finance:@example-finance
+  - workforce:@example-workforce
 
 elements:
-  - {id: pop, type: Population, properties: {name: ["Brackenshire outpatients"]}, references: {needs: [need]}}
-  - {id: need, type: Need, properties: {name: ["A booking that can be changed without a phone call"]}}
-  - {id: objective, type: "bcase:BusinessCaseObjective", properties: {name: ["Every outpatient can rebook online by 2029"], basis: ["Outcome"], targetDate: ["2029-03-31"]}, references: {addresses: [need], realisedBy: [service]}}
-  - {id: strategy, type: Strategy, properties: {name: ["Let outpatients manage their own bookings online"]}, references: {achieves: [objective]}}
-  - {id: sourcing, type: Strategy, properties: {name: ["Buy the software from a framework; configure it in-house"]}}
-  - {id: programme, type: Programme, properties: {name: ["Brackenshire outpatient booking programme"]}, references: {hasProject: [project], delivers: [strategy], hasOutcome: [outcome], hasOption: [option-buy, option-keep], addresses: [need], limitedBy: [condition-capital]}}
-  - {id: outcome, type: Outcome, properties: {name: ["Fewer missed appointments"]}, references: {yields: [benefit]}}
-  - {id: option-buy, type: Option, properties: {name: ["Buy a booking product"], status: ["preferred"]}, references: {incurs: [cost], yields: [benefit], limitedBy: [condition-capital]}}
-  - {id: option-keep, type: Option, properties: {name: ["Keep telephone booking"], status: ["rejected"]}, references: {incurs: [cost-phones]}}
-  - {id: cost, type: Cost, properties: {name: ["Booking product, five years"], amount: ["£900,000"]}}
-  - {id: cost-phones, type: Cost, properties: {name: ["Telephone booking staff, five years"], amount: ["£1.2 million"]}}
-  - {id: benefit, type: Benefit, properties: {name: ["Clinic slots no longer wasted"], amount: ["£400,000 a year"]}}
-  - {id: condition-capital, type: Condition, properties: {name: ["Capital is capped at £1 million"]}}
-  - {id: milestone, type: Milestone, properties: {name: ["Online booking live in every clinic"], date: ["2028-06"]}}
-  - {id: project, type: Project, properties: {name: ["Booking product rollout"]}, references: {delivers: [system], hasMilestone: [milestone], ownedBy: [sro]}}
-  - {id: service, type: Service, properties: {name: ["Outpatient booking"]}, references: {serves: [pop], realisedBy: [system]}}
-  - {id: system, type: System, properties: {name: ["Online booking system"]}}
-  - {id: sro, type: Owner, properties: {name: ["Chief operating officer: senior responsible owner"]}}
-  - {id: board, type: Owner, properties: {name: ["Brackenshire Health Partnership board"]}}
-  - {id: control, type: Control, properties: {name: ["Supplier paid on delivered milestones"]}}
-  - {id: risk, type: Risk, properties: {name: ["Supplier delivery slips"], likelihood: ["medium"], impact: ["medium"]}, references: {threatens: [project], mitigatedBy: [control]}}
-  - {id: approval, type: Decision, properties: {name: ["Approve the full business case"], date: ["2027-01"]}, references: {decidesOn: [case], ownedBy: [board]}}
-  - {id: strategic, type: "bcase:StrategicCase", properties: {name: ["Strategic case"]}, references: {needs: [need], objectives: [objective], outcomes: [outcome]}}
-  - {id: economic, type: "bcase:EconomicCase", properties: {name: ["Economic case"], appraisal: ["Buying has the better net present value of the two options."]}, references: {options: [option-buy, option-keep], preferredOption: [option-buy], conditions: [condition-capital], benefits: [benefit]}}
-  - {id: commercial, type: "bcase:CommercialCase", properties: {name: ["Commercial case"]}, references: {strategies: [sourcing], sources: [system], risks: [risk]}}
-  - {id: financial, type: "bcase:FinancialCase", properties: {name: ["Financial case"]}, references: {costs: [cost], budgets: [condition-capital]}}
-  - {id: management, type: "bcase:ManagementCase", properties: {name: ["Management case"]}, references: {owners: [sro, board], controls: [control], milestones: [milestone], risks: [risk]}}
-  - {id: case, type: "bcase:BusinessCase", properties: {name: ["Outpatient booking: Full Business Case"], stage: ["FBC"], document: ["Brackenshire Health Partnership, outpatient booking, Full Business Case (made up)"]}, references: {programme: [programme], project: [project], approvals: [approval], strategicCase: [strategic], economicCase: [economic], commercialCase: [commercial], financialCase: [financial], managementCase: [management]}}
+  - id: case
+    type: "bcase:BusinessCase"
+    properties: {name: "Joint care programme: Full Business Case", stage: "FBC", document: "Brackenshire Health Partnership, joint care programme, Full Business Case, version 1.0 (made up)"}
+    references:
+      programme: ["core:programme"]
+      project: ["core:project"]
+      approvals: [approval]
+      strategicCase: [strategic]
+      economicCase: [economic]
+      commercialCase: [commercial-case]
+      financialCase: [financial]
+      managementCase: [management]
+  - id: strategic
+    type: "bcase:StrategicCase"
+    properties: {name: "Strategic case"}
+    references: {needs: ["core:need"], objectives: [triaged-in-two-days, "core:objective"], outcomes: ["core:outcome"]}
+  - id: economic
+    type: "bcase:EconomicCase"
+    properties: {name: "Economic case", appraisal: "Buying has the better net present value: building would take a year longer and needs capital that is not there."}
+    references: {options: ["core:option-buy", "core:option-build"], preferredOption: ["core:option-buy"], conditions: ["core:condition-capital", "core:condition-staff"]}
+  - id: commercial-case
+    type: "bcase:CommercialCase"
+    properties: {name: "Commercial case"}
+    references: {strategies: ["commercial:sourcing"], sources: ["core:system"], risks: [slip]}
+  - id: financial
+    type: "bcase:FinancialCase"
+    properties: {name: "Financial case"}
+    references: {budgets: ["finance:budget"]}
+  - id: management
+    type: "bcase:ManagementCase"
+    properties: {name: "Management case"}
+    references: {owners: ["core:owner", "workforce:partnership"], controls: [staged-payment, "core:control"], milestones: ["core:milestone"], risks: [slip, "core:risk"]}
+  - id: triaged-in-two-days
+    type: "bcase:BusinessCaseObjective"
+    properties: {name: "Nine in ten self-referrals triaged within two working days by March 2028", statedAs: "Output", targetDate: "2028-03-31"}
+    references: {addresses: ["core:need"], service: ["core:service"]}
+  - id: approval
+    type: Decision
+    properties: {name: "Approve the Full Business Case", date: "2027-01"}
+    references: {decidesOn: [case], ownedBy: ["workforce:partnership"]}
+  - id: slip
+    type: Risk
+    properties: {name: "The supplier delivers late", likelihood: "medium", impact: "medium"}
+    references: {threatens: ["core:project"], mitigatedBy: [staged-payment]}
+  - id: staged-payment
+    type: Control
+    properties: {name: "Supplier paid on delivered milestones"}

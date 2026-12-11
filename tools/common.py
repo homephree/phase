@@ -53,13 +53,3 @@ def examples():
     """The example names: one folder each under examples/, holding <name>.model.yaml."""
     return sorted(d.name for d in (ROOT / "examples").iterdir() if (d / f"{d.name}.model.yaml").is_file())
 
-
-def viewpoints():
-    """The viewpoint ids, read from the `id:` line of each file in viewpoints/."""
-    ids = []
-    for f in sorted((ROOT / "viewpoints").glob("*.viewpoint.yaml")):
-        for line in read(f).splitlines():
-            if line.startswith("id:"):
-                ids.append(line.split(":", 1)[1].strip())
-                break
-    return ids

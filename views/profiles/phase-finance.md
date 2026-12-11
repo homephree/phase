@@ -50,4 +50,4 @@ A class that applies a mixin also carries the mixin's values ([overview](../READ
 
 ## Example
 
-[examples/finance/](../../examples/finance/) uses every class, value and reference here, with made-up names. Its drawing is [finance.view.html](../../examples/finance/finance.view.html).
+The [finance example](../../examples/finance/README.md) uses every class, value and reference here, with made-up names, and answers a question a specialist would ask.

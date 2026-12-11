@@ -19,12 +19,12 @@ classes:
     properties:
       - {name: site, range: Site, required: true, description: "The site it is on."}
       - {name: hosts, range: "phase:Service", multivalued: true, description: "The services run from it."}
-      - {name: condition, range: Condition, description: "Its physical condition."}
+      - {name: condition, range: PhysicalCondition, description: "Its physical condition."}
   - name: CapitalScheme
     extends: "phase:Project"
     description: "A project that builds, refurbishes or disposes of a facility."
     properties:
-      - {name: changes, range: Facility, multivalued: true, description: "The facilities it changes."}
+      - {name: facilities, range: Facility, multivalued: true, description: "The facilities it builds, refurbishes or disposes of."}
   - name: BacklogMaintenance
     extends: ["phase:Cost", "time:Time"]
     description: "The cost of bringing a facility back to an acceptable condition."
@@ -34,4 +34,4 @@ classes:
 
 enums:
   - {name: Tenure, values: [Freehold, Leasehold, PFI]}
-  - {name: Condition, values: [Good, Acceptable, Poor, Unacceptable]}
+  - {name: PhysicalCondition, values: [Good, Acceptable, Poor, Unacceptable]}

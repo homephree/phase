@@ -70,7 +70,7 @@ schemas/                      the PHASe vocabulary
   profiles/                   the eleven profiles
 viewpoints/                   a viewpoint per concern, for drawing a model one concern at a time
 views/                        the views of the schema (overview, concerns/, profiles/), generated as Markdown by tools/gen_views.py
-examples/                     a de minimis model for the core and for each profile, with its view, all made up
+examples/                     one made-up story: a model for the core and one per profile that imports it, each with its questions and its page
 tests/                        tests of the schema (schema/) and of any model written in it (model/)
 design/                       these documents; problems_solved/ holds the problems and their prose
 ```

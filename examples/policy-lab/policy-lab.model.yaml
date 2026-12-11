@@ -1,13 +1,22 @@
-# The policy lab profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# The joint care programme, as a policy lab sees it: before self-referral was adopted across the county, the lever was tried small. The pilot was run to test the claim the benefit rests on, and it showed something nobody intended.
+# One element for each class of the policy lab profile. The strategy, the objective and the claim are the core example's.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-policy-lab
 schemas:
   - default:@phase
   - lab:@phase-policy-lab
+imports:
+  - core:@example-core
 
 elements:
-  - {id: objective, type: Objective, properties: {name: ["Fewer falls among people over 75 in Brackenshire"]}}
-  - {id: lever, type: "lab:PolicyLever", properties: {name: ["Fund strength and balance classes"], lever: ["Fund"]}, references: {achieves: [objective], leadsTo: [side-effect]}}
-  - {id: claim, type: Claim, properties: {name: ["Group classes reduce falls"]}}
-  - {id: pilot, type: "lab:Pilot", properties: {name: ["Classes in two Brackenshire towns"], scale: ["Two towns, about 400 people"]}, references: {trials: [lever], tests: [claim]}}
-  - {id: side-effect, type: "lab:UnintendedConsequence", properties: {name: ["Longer waits for community halls"]}}
+  - id: lever
+    type: "lab:PolicyLever"
+    properties: {name: "Fund clinics to take self-referrals", lever: "Fund"}
+    references: {achieves: ["core:objective"], leadsTo: [side-effect]}
+  - id: pilot
+    type: "lab:Pilot"
+    properties: {name: "Self-referral pilot in two clinics", scale: "Two clinics, about 900 referrals in six months"}
+    references: {trials: ["core:strategy"], tests: ["core:claim"], leadsTo: [side-effect]}
+  - id: side-effect
+    type: "lab:UnintendedConsequence"
+    properties: {name: "Longer waits for people referred by their GP"}

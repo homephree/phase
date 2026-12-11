@@ -11,7 +11,8 @@ the rules in [design/02-core.md](design/02-core.md) and [design/03-mixins-and-pr
 
 - the core stays small and text only; a link is an owned reference, and a relationship type is used only for a link with properties;
 - a profile class extends the core class it is a kind of, and applies the mixins with discipline (a design or an actual; every figure a record or a forecast);
-- each example stays de minimis and uses only made-up names.
+- each example stays small, tells the one Brackenshire story, uses only made-up names, and answers a question in its test file;
+- a property name keeps one meaning and one range across every schema.
 
 ## Before you open a pull request
 

@@ -1,0 +1,15 @@
+# Questions the commercial example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-commercial --tests examples/commercial/commercial.test.yaml
+id: example-commercial
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: what-is-bought-and-until-when
+    covers: [A60, A65]
+    tags: [example, question]
+    description: "Which services depend on something bought? For each: the system, who supplies it, and when the contract ends."
+    query: |
+      SELECT ?service ?system ?supplier ?ends WHERE { ?c a default:Contract ; default:supplier ?s ; default:supplies ?y ; default:endDate ?ends .
+      ?s default:name ?supplier . ?y default:name ?system . ?v default:realisedBy ?y ; default:serves ?anyone ; default:name ?service }
+    expect:
+      rows:
+        - ["Community physiotherapy", "Online triage service", "Made-Up Triage Ltd", "2030-03"]

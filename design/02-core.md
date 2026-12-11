@@ -11,7 +11,8 @@ Three rules keep it tight.
 2. **Links are owned references** [A57]. A link is a property of the class it is a fact about (`Programme.hasOption`,
    `Risk.mitigatedBy`), filled from a model's `references:`. The core has no relationship types. A relationship type is kept for a
    link that has properties of its own, and so far only a profile has one (`dataFlow`, in digital). A reference name means one
-   thing wherever it is used: `ownedBy` is always to an `Owner`, `incurs` always to a `Cost`.
+   thing wherever it is used: `ownedBy` is always to an `Owner`, `incurs` always to a `Cost`. That holds across the core, the mixins
+   and the profiles, and a test holds it [A9].
 3. **Text only** [A53, A58]. Every element has a `name` and may have a `description`. Beyond those the core has eight properties,
    all text, each where an executive would ask for the value. Numbers, dates and enumerations belong to profiles, because each
    use wants its own kind.
@@ -35,7 +36,7 @@ Three rules keep it tight.
 | | `Capability` | The ability to do something. It links an investment to the services that go on needing it. | | `realisedBy` → System, `incurs` |
 | | `Condition` | A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which. | | |
 | | `Milestone` | A point at which progress is assessed. | `date` | |
-| Delivery | `Project` | A bounded piece of work that produces an output. | | `produces` → Output, `delivers` → System, `hasMilestone`, `hasOption`, `incurs`, `ownedBy` |
+| Delivery | `Project` | A bounded piece of work that produces an output. | | `produces` → Output, `introduces` → System, `hasMilestone`, `hasOption`, `incurs`, `ownedBy` |
 | | `Output` | What a project produces. | | `compliesWith` → Standard |
 | Operations | `Service` | Something provided to a population on agreed terms. | | `serves` → Population, `realisedBy` → System, `requires` → Capability, `addresses`, `incurs`, `ownedBy`, `compliesWith` |
 | | `Process` | A repeatable sequence of operational activity. | | `implements` → Service, `performedBy` → Staff, `compliesWith` |
@@ -55,11 +56,16 @@ Any element may also be `evidencedBy` a Claim: the claim it rests on.
 A reference has one range, so the three that may point at several kinds (`threatens`, `tracks`, `informedBy`) have the range
 `Element`, and the kinds they may point at are held by tests that run on every model (`tests/model/any-model.test.yaml`).
 
+## One name, one meaning
+
+`Programme.delivers` points at an intervention, so a project does not also `deliver` a system: it `introduces` one. Up to 0.11.0 both were
+`delivers`, with two ranges, against [A9]. The rule and its test are in [03](03-mixins-and-profiles.md#one-name-one-meaning).
+
 ## The thread
 
 The references join the concerns into one story, which `examples/core/` tells in a single connected model and asks in one
 query: a population **needs** something; an objective **addresses** the need; a strategy **achieves** the objective; a programme
-**delivers** the strategy, **has options** and **has projects**; a project **delivers** a system and is **owned by** an owner; a
+**delivers** the strategy, **has options** and **has projects**; a project **introduces** a system and is **owned by** an owner; a
 service is **realised by** the system and **serves** the population; a risk **threatens** the service and is **mitigated by** a
 control; a decision **decides on** the option, **informed by** a measure and evidence.
 
@@ -67,11 +73,11 @@ control; a decision **decides on** the option, **informed by** a measure and evi
 
 Merged: `Consequence` into `Outcome`; `Preference` into `Need`; `Quality` into `Measure`; `User` into `Population`. Cut: `Interest`
 and `Delivery` (abstract parents), `Authority`. Moved to profiles: `Asset` and `Contingency` (finance); `Stage`, `Method` and
-`Requirement` (portfolio); `Component` and `Incident` (digital and clinical have their own kinds); `Result` (research, as
-`Finding`). The links module is folded in: its ten relationships are owned references on the classes they are facts about.
+`Requirement` (portfolio; `Method` and `Requirement` were later dropped from it [A66]); `Component` and `Incident` (digital and
+clinical have their own kinds); `Result` (research, as `Finding`). The links module is folded in: its ten relationships are owned references on the classes they are facts about.
 
 ## Open
 
 - Whether `Owner` should become an organisation with ownership as a reference to it. For now an `Organisation` is a kind of Owner in
   the workforce profile.
-- Whether a system should be made of systems in the core. For now the digital profile's `partOf` says it.
+- Whether a system should be made of systems in the core. For now the digital profile's `componentOf` says it.

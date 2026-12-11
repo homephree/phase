@@ -1,0 +1,27 @@
+# Questions the business-case example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-business-case --tests examples/business-case/business-case.test.yaml
+id: example-business-case
+about: "design/08-green-book.md"
+tests:
+  - id: what-the-preferred-option-costs
+    covers: [A52, A65, A66]
+    tags: [example, question]
+    description: "What is to be funded, and from which budget? The costs are the preferred option's, so the case does not list them: the executive's figure and the finance example's figure for the year both appear."
+    query: |
+      SELECT ?option ?cost ?amount ?budget WHERE { ?case a default:BusinessCase ; default:economicCase ?e ; default:financialCase ?f . ?e default:preferredOption ?o .
+      ?o default:name ?option ; default:incurs ?c . ?c default:name ?cost ; default:amount ?amount . ?f default:budgets ?b . ?b default:name ?budget }
+    expect:
+      rows:
+        - ["Buy a triage service", "Triage service licence", "£80,000 a year", "Community services transformation budget, 2027/28"]
+        - ["Buy a triage service", "Triage service licence, 2027/28", "£80,000", "Community services transformation budget, 2027/28"]
+  - id: what-was-chosen-and-who-approved-it
+    covers: [A52, A65]
+    tags: [example, question]
+    description: "What was chosen over what, how will it be sourced, and who approved the case?"
+    query: |
+      SELECT ?chosen ?rejected ?sourcing ?approvedBy WHERE { ?case a default:BusinessCase ; default:economicCase ?e ; default:commercialCase ?c ; default:approvals ?d .
+      ?e default:preferredOption ?o ; default:options ?x . FILTER (?x != ?o) ?o default:name ?chosen . ?x default:name ?rejected .
+      ?c default:strategies ?s . ?s default:name ?sourcing . ?d default:ownedBy ?who . ?who default:name ?approvedBy }
+    expect:
+      rows:
+        - ["Buy a triage service", "Build triage into the existing booking system", "Buy the triage service from a framework", "Brackenshire Health Partnership"]

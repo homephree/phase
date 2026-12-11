@@ -1,0 +1,16 @@
+# Questions the workforce example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-workforce --tests examples/workforce/workforce.test.yaml
+id: example-workforce
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: posts-behind-a-service
+    covers: [A59, A60, A65]
+    tags: [example, question]
+    description: "Who carries out each service? For each: the role, how many posts there are and how many are empty, as recorded and as forecast."
+    query: |
+      SELECT ?service ?role ?basis ?posts ?vacant WHERE { ?proc default:implements ?s ; default:performedBy ?p . ?s default:name ?service .
+      ?p a default:Post ; default:conformsTo ?r ; default:basis ?basis ; default:wholeTimeEquivalent ?posts . ?r default:name ?role . OPTIONAL { ?p default:vacant ?vacant } }
+    expect:
+      rows:
+        - {service: "Community physiotherapy", role: "Community physiotherapist", basis: "Record", posts: "42", vacant: "6"}
+        - {service: "Community physiotherapy", role: "Community physiotherapist", basis: "Forecast", posts: "50"}

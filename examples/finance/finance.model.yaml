@@ -1,16 +1,39 @@
-# The finance profile. De minimis: one element for each class of the profile, and the few core elements they need. Every figure says whether it is a record or a forecast.
+# The joint care programme, as finance sees it: the executive's "£80,000 a year" and "£250,000 over two years" become figures by year, each marked as a record or a forecast, set against the budget they fall in.
+# One element for each class of the finance profile. The programme, the preferred option and the capability are the core example's; the links at the end say which of them each figure belongs to.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-finance
 schemas:
   - default:@phase
   - finance:@phase-finance
   - time:@phase-time
+imports:
+  - core:@example-core
 
 elements:
-  - {id: project, type: Project, properties: {name: ["Brackenshire clinic refit"]}}
-  - {id: capability, type: Capability, properties: {name: ["Same-day diagnostics in the community"]}}
-  - {id: cost, type: "finance:CostLine", properties: {name: ["Refit of two clinics"], amount: ["£1.4 million"], value: ["1400000"], kind: ["Capital"], financialYear: ["2027/28"], recurring: ["false"], basis: ["Forecast"], timeframe: ["Near"]}}
-  - {id: contingency, type: "finance:Contingency", properties: {name: ["Ten per cent on the refit"], value: ["140000"], basis: ["Forecast"]}, references: {covers: [cost]}}
-  - {id: benefit, type: "finance:FinancialBenefit", properties: {name: ["Fewer hospital referrals"], value: ["250000"], cashReleasing: ["false"], financialYear: ["2028/29"], basis: ["Forecast"], timeframe: ["Medium"]}}
-  - {id: budget, type: "finance:Budget", properties: {name: ["Brackenshire capital programme"], purpose: ["Transform"], value: ["5000000"], financialYear: ["2027/28"], basis: ["Record"], timeframe: ["Current"]}, references: {funds: [project]}}
-  - {id: asset, type: "finance:Asset", properties: {name: ["Portable ultrasound units"], value: ["90000"], basis: ["Record"], timeframe: ["Current"]}, references: {provides: [capability]}}
+  - id: licence-2728
+    type: "finance:CostLine"
+    properties: {name: "Triage service licence, 2027/28", amount: "£80,000", value: "80000", kind: "Revenue", financialYear: "2027/28", recurring: "true", basis: "Forecast", timeframe: "Near"}
+  - id: team-2728
+    type: "finance:CostLine"
+    properties: {name: "Programme team, 2027/28", amount: "£125,000", value: "125000", kind: "Revenue", financialYear: "2027/28", recurring: "false", basis: "Forecast", timeframe: "Near"}
+  - id: contingency
+    type: "finance:Contingency"
+    properties: {name: "Ten per cent on the programme team", amount: "£12,500", value: "12500", basis: "Forecast", timeframe: "Near"}
+    references: {covers: [team-2728]}
+  - id: saving-2829
+    type: "finance:FinancialBenefit"
+    properties: {name: "Fewer GP appointments for joint pain, 2028/29", amount: "£300,000", value: "300000", cashReleasing: "false", financialYear: "2028/29", basis: "Forecast", timeframe: "Medium"}
+  - id: budget
+    type: "finance:Budget"
+    properties: {name: "Community services transformation budget, 2027/28", purpose: "Transform", value: "250000", financialYear: "2027/28", basis: "Record", timeframe: "Current"}
+    references: {funds: ["core:programme"]}
+  - id: tablets
+    type: "finance:Asset"
+    properties: {name: "Clinic tablets for self-referral", value: "18000", basis: "Record", timeframe: "Current"}
+    references: {provides: ["core:capability"]}
+
+links:
+  - {source: "core:option-buy", property: incurs, target: licence-2728}
+  - {source: "core:option-buy", property: yields, target: saving-2829}
+  - {source: "core:programme", property: incurs, target: team-2728}
+  - {source: "core:programme", property: limitedBy, target: budget}

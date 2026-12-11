@@ -1,0 +1,15 @@
+# Questions the digital example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-digital --tests examples/digital/digital.test.yaml
+id: example-digital
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: sensitive-data-on-the-move
+    covers: [A57, A60, A65]
+    tags: [example, question]
+    description: "Which special category data passes from one system to another, and under what agreement?"
+    query: |
+      SELECT ?data ?from ?to ?agreement WHERE { ?f a default:dataFlow ; gul:source ?a ; gul:target ?b ; default:carries ?d .
+      ?d default:classification "SpecialCategory" ; default:name ?data . ?a default:name ?from . ?b default:name ?to . OPTIONAL { ?f default:agreement ?agreement } }
+    expect:
+      rows:
+        - ["Triage answers", "Brackenshire triage questionnaire", "Clinic booking system", "Brackenshire triage data sharing agreement (made up)"]

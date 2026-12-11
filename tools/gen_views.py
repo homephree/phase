@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Generates every view.
+"""Generates every view: Markdown pages with Mermaid diagrams, which GitHub draws in place.
 
-Views of the schema are Markdown pages with Mermaid diagrams, which GitHub draws in place. They are drawn here, not by
-`gulliver view`, because a PHASe link is an owned reference and Gulliver's schema view draws only relationship types:
+Views of the schema are drawn here, not by `gulliver view`, because a PHASe link is an owned reference and Gulliver's schema
+view draws only relationship types:
 
   views/README.md                    the overview: the concerns and how they connect, one thread through them, and an index
   views/concerns/<concern>.md        one per concern of the core: its classes, every reference in or out, and the profile classes of each kind
   views/profiles/<profile>.md        one per profile: its classes, what each is a kind of, its values and references
 
-Views of the examples are drawn by `gulliver view`, as YAML and HTML:
+Views of the examples are drawn from each model and from the questions in its test file:
 
-  examples/<name>/<name>.view.*      one per example
+  examples/README.md                 the one story the examples tell, how they build on each other, and the questions that cross them
+  examples/<name>/README.md          one per example: its picture, the questions it answers with their answers, and its elements
 
     python tools/gen_views.py           write them
     python tools/gen_views.py --check   write nothing; fail if any is missing, stale or left over
@@ -19,7 +20,6 @@ import csv
 import io
 import re
 import sys
-import tempfile
 from pathlib import Path
 
 from common import CORE_CONCERNS, ROOT, examples, profiles, read, run, write
@@ -30,7 +30,7 @@ MIXINS = ["phase-abstraction", "phase-actual", "phase-time"]
 # One question that crosses six concerns, drawn on the overview. Each step is checked against the schema, and the core
 # example's test `the-executive-thread` asks it of a model.
 THREAD = [("Objective", "addresses", "Need"), ("Strategy", "achieves", "Objective"), ("Programme", "delivers", "Strategy"),
-          ("Programme", "hasOption", "Option"), ("Programme", "hasProject", "Project"), ("Project", "delivers", "System"),
+          ("Programme", "hasOption", "Option"), ("Programme", "hasProject", "Project"), ("Project", "introduces", "System"),
           ("Project", "ownedBy", "Owner")]
 
 Q_CLASSES = """SELECT ?c ?package ?description ?parent ?relationship WHERE { ?c a rdfs:Class .
@@ -54,10 +54,17 @@ def slug(name):
 
 
 def query(target, sparql, own):
+    return table(target, sparql, own)[1]
+
+
+def table(target, sparql, own=False):
+    """The answer to a query: (column names, rows as dicts)."""
     code, out = run("query", target, *(["--own"] if own else []), "--sparql", " ".join(sparql.split()), "--format", "csv")
     if code != 0:
         sys.exit(f"gulliver query {target} failed:\n{out}")
-    return list(csv.DictReader(io.StringIO(out)))
+    reader = csv.DictReader(io.StringIO("\n".join(l for l in out.splitlines() if not l.startswith("warning:"))))
+    rows = list(reader)
+    return reader.fieldnames or [], rows
 
 
 def order_in(text, names, start=0, pattern="name: {}"):
@@ -306,8 +313,8 @@ def profile_page(s, prof):
     if used:
         lines += ["", "## Mixins applied", "", "A class that applies a mixin also carries the mixin's values ([overview](../README.md#mixins)).", ""]
         lines += [f"- `{m}`: {s.mixins[m]['description']} Adds {values_cell(s.mixins[m]).replace('<br/>', ', ')}." for m in used]
-    lines += ["", "## Example", "", f"[examples/{example}/](../../examples/{example}/) uses every class, value and reference here, with made-up names. "
-              f"Its drawing is [{example}.view.html](../../examples/{example}/{example}.view.html)."]
+    lines += ["", "## Example", "", f"The [{label.lower()} example](../../examples/{example}/README.md) uses every class, value and reference here, with made-up names, "
+              "and answers a question a specialist would ask."]
     return "\n".join(lines) + "\n"
 
 
@@ -349,8 +356,8 @@ def overview(s):
            f"The rounded box, {ANY}, is for a reference that may start from or point at a class of any concern.", "", concerns, "",
            "## One thread through the concerns", "",
            "One question an executive asks crosses six concerns: for a need, which objective addresses it, which strategy achieves that, "
-           "which option was chosen, which system is delivered, and who answers for it. Each arrow is a reference in the core, and the kind above each class is its concern. "
-           "The core example answers it ([core.test.yaml](../examples/core/core.test.yaml)).", "", thread, "",
+           "which option was chosen, which system is introduced, and who answers for it. Each arrow is a reference in the core, and the kind above each class is its concern. "
+           "The [core example](../examples/core/README.md) answers it.", "", thread, "",
            "## The core, concern by concern", "", "| Concern | What it covers | Who looks at it | Classes |", "|---|---|---|---|"]
     for c in CORE_CONCERNS:
         members = ", ".join(f"`{k}`" for k in s.core if s.core[k]["package"] == c)
@@ -365,38 +372,313 @@ def overview(s):
     out += ["", "## Mixins", "", "A mixin is a small set of values that a profile class applies. Nothing is typed as a mixin alone.", "",
             "| Mixin | What it says | Values |", "|---|---|---|"]
     out += [f"| `{m}` | {cell(t['description'])} | {values_cell(t)} |" for m, t in s.mixins.items()]
-    out += ["", "## Examples", "", "Each example is a small made-up model with its own drawing: the [core](../examples/core/) and one per profile, under [examples/](../examples/)."]
+    out += ["", "## Examples", "", "The [examples](../examples/README.md) tell one made-up story: the [core example](../examples/core/README.md) as the executive sees it, "
+            "and one example per profile that builds on it. Each has a page with its picture and the questions it answers."]
     return "\n".join(out) + "\n"
 
 
 # ---- Writing and checking
 
-def schema_views():
-    s = Schemas()
+def schema_views(s):
     pages = {"views/README.md": overview(s)}
     pages.update({f"views/concerns/{slug(c)}.md": concern_page(s, c) for c in CORE_CONCERNS})
     pages.update({f"views/profiles/{p}.md": profile_page(s, p) for p in s.profiles})
     return pages
 
 
-def example_views(tmp):
-    pages = {}
-    for e in examples():
-        for ext, fmt in (("yaml", "text"), ("html", "html")):
-            out = Path(tmp) / "view.out"
-            args = [f"@example-{e}", "--label-property", "name", "--format", fmt]   # an example is drawn by its names
-            code, text = run("view", *args, "--save-to", str(out))
-            if code != 0:
-                sys.exit(f"gulliver view {' '.join(args)} failed:\n{text}")
-            pages[f"examples/{e}/{e}.view.{ext}"] = read(out)
+# ---- Examples
+
+WHOLE = "brackenshire"   # examples/brackenshire.model.yaml: every example read together
+MOST_BOXES = 20          # more than this, and an example's picture is drawn in parts
+EXAMPLE_HOW_TO_READ = ("**How to read it.** A box is an element: its class in guillemets, then its name. An arrow is a reference, owned by the element at its "
+                       "tail; its label is the name used in the model.")
+
+
+def model_base():
+    """The start of every model element's IRI, from `namespace_base` in gulliver.yaml."""
+    return re.search(r'^namespace_base:\s*"([^"]+)"', read("gulliver.yaml"), re.M).group(1) + "/model/example-"
+
+
+class ModelFile:
+    """What is read from an example's YAML as text: its header comment, what it imports, and the order things are written in.
+    The examples are written in one regular shape, so this needs no YAML parser (the tools use the standard library only)."""
+
+    def __init__(self, name):
+        self.name = name
+        self.path = f"examples/{name}.model.yaml" if name == WHOLE else f"examples/{name}/{name}.model.yaml"
+        self.tests = self.path.replace(".model.yaml", ".test.yaml")
+        self.text = read(self.path)
+        self.intro = []
+        for line in self.text.splitlines():
+            if not line.startswith("#"):
+                break
+            self.intro.append(line[1:].strip())
+        self.imports = re.findall(r"^  - [\w-]+:@example-([\w-]+)$", self.text, re.M)
+        self.blocks = {m.group(1): (m.start(), m.group(2)) for m in re.finditer(r"^  - id: (\S+)\n((?:    .*\n?)*)", self.text, re.M)}
+
+    def position(self, ident, prop=None):
+        start, block = self.blocks.get(ident, (len(self.text), ""))
+        if prop is None:
+            return start
+        m = re.search(r"\b" + re.escape(prop) + r":", block)
+        return m.start() if m else len(block)
+
+
+class Example:
+    """An example as Gulliver reads it: its own elements and those of the examples it imports."""
+
+    def __init__(self, name, files):
+        self.name, self.file, self.files = name, files[name], files
+        base, target = model_base(), f"@example-{name}"
+        things = {}
+
+        def thing(iri):
+            example, ident = iri[len(base):].split("#", 1)
+            return things.setdefault(iri, {"iri": iri, "id": ident, "example": example, "types": [], "name": None, "values": {}, "refs": [], "source": None, "target": None})
+
+        for r in table(target, f'SELECT ?e ?type WHERE {{ ?e a ?type . FILTER (STRSTARTS(STR(?e), "{base}")) }}')[1]:
+            thing(r["e"])["types"].append(local(r["type"]))
+        for r in table(target, f'SELECT ?s ?p ?o ?iri WHERE {{ ?s ?p ?o . FILTER (STRSTARTS(STR(?s), "{base}")) FILTER (?p != rdf:type) BIND(isIRI(?o) AS ?iri) }}')[1]:
+            t, prop = thing(r["s"]), local(r["p"])
+            if r["iri"] == "true" and "/gulliver#" in r["p"]:
+                t[prop] = r["o"]            # a relationship's source or target
+            elif r["iri"] == "true":
+                t["refs"].append((prop, r["o"]))
+            elif prop == "name":
+                t["name"] = r["o"]
+            else:
+                t["values"].setdefault(prop, []).append(r["o"])
+        order = lambda t: (0 if t["example"] == name else 1 + ([*self.file.imports, t["example"]].index(t["example"])), files[t["example"]].position(t["id"]))
+        self.things = {t["iri"]: t for t in sorted(things.values(), key=order)}
+        for t in self.things.values():
+            f = files[t["example"]]
+            t["types"].sort()
+            t["values"] = {k: sorted(t["values"][k]) for k in sorted(t["values"], key=lambda k: (f.position(t["id"], k), k))}
+            t["refs"].sort(key=lambda r: (f.position(t["id"], r[0]), order(self.things[r[1]])))
+        self.elements = [t for t in self.things.values() if t["source"] is None]
+        self.relationships = [t for t in self.things.values() if t["source"] is not None]
+        self.own = [t for t in self.elements if t["example"] == name]
+
+    def edges(self, keep):
+        """References and relationships as (from, label, to), for those `keep` accepts."""
+        out = [(t["iri"], prop, o) for t in self.elements for prop, o in t["refs"] if keep(t, self.things[o])]
+        out += [(r["source"], f"«relationship» {r['types'][0]}", r["target"]) for r in self.relationships if keep(self.things[r["source"]], self.things[r["target"]])]
+        return out
+
+
+def label_text(text):
+    return (text or "").replace('"', "#quot;")
+
+
+def status(t):
+    """An element's status, where it has one, shown under its name: which option is preferred is part of the picture."""
+    return "".join(f"<br/><i>{label_text(v)}</i>" for v in t["values"].get("status", []))
+
+
+def picture(frames, edges, outside=()):
+    """frames: [(title or None, [element, ...])]. Elements in `outside` are drawn dashed."""
+    ids = {}
+    nid = lambda iri: ids.setdefault(iri, f"e{len(ids)}")
+    lines = ["```mermaid", "flowchart LR"]
+    for i, (title, things) in enumerate(frames):
+        pad = "    "
+        if title:
+            lines.append(f'    subgraph f{i}["{title}"]')
+            pad = "        "
+        lines += [f'{pad}{nid(t["iri"])}["«{", ".join(t["types"])}»<br/>{label_text(t["name"])}{status(t)}"]' for t in things]
+        if title:
+            lines.append("    end")
+    lines += edge_lines([(nid(a), label, nid(b)) for a, label, b in edges])
+    if outside:
+        lines.append("    classDef outside stroke-dasharray: 4 3")
+        lines.append(f"    class {','.join(nid(t['iri']) for t in outside)} outside")
+    return "\n".join(lines + ["```"])
+
+
+def example_label(s, name):
+    return profile_title(f"phase-{name}")[0] if f"phase-{name}" in s.profiles else capital(name)
+
+
+def class_link(s, cls, up):
+    if s.concern_of(cls):
+        return f"[`{cls}`]({up}views/concerns/{slug(s.concern_of(cls))}.md)"
+    for prof, things in s.profiles.items():
+        if cls in things:
+            return f"[`{cls}`]({up}views/profiles/{prof}.md)"
+    return f"`{cls}`"
+
+
+def words(variable):
+    """A query's column name as a heading: vacantPosts becomes Vacant posts."""
+    return capital(re.sub(r"(?<=[a-z])(?=[A-Z])", " ", variable).lower())
+
+
+def tests_in(path):
+    """The tests of a test file as (id, tags, description, query). Read as text: see ModelFile."""
+    out = []
+    for block in re.split(r"\n  - id: ", read(path).split("\ntests:", 1)[1])[1:]:
+        tags = re.search(r"\n    tags: \[(.*?)\]", block)
+        description = re.search(r'\n    description: "(.*)"', block)
+        q = re.search(r"\n    query: \|\n((?:      .*\n?)+)", block)
+        out.append((block.split("\n", 1)[0].strip(), [x.strip() for x in tags.group(1).split(",")] if tags else [],
+                    description.group(1) if description else "", "\n".join(l[6:] for l in q.group(1).splitlines()) if q else ""))
+    return out
+
+
+def questions(name, path, link):
+    """The tests tagged `question`, each with the answer the model gives now. The test holds the answer to what is expected."""
+    lines = []
+    for tid, tags, description, sparql in tests_in(path):
+        if "question" not in tags:
+            continue
+        fields, rows = table(f"@example-{name}", sparql)
+        rows.sort(key=lambda r: [r[f] for f in fields])     # a query returns rows in no order: the page must be the same wherever it is made
+        lines += [f"**{description}**", "", "| " + " | ".join(words(f) for f in fields) + " |", "|" + "---|" * len(fields)]
+        lines += ["| " + " | ".join(cell(r[f]) or "—" for f in fields) + " |" for r in rows]
+        lines += ["", f'<details><summary>The query: test <code>{tid}</code> in <a href="{link}">{Path(path).name}</a></summary>', "", "```sparql", sparql, "```", "", "</details>", ""]
+    return lines
+
+
+def element_rows(s, ex, things, up, note=True):
+    """Table rows: element, class, values, references."""
+    def named(iri):
+        t = ex.things[iri]
+        return cell(t["name"] or t["id"]) + (f" *({t['example']})*" if note and t["example"] != ex.name else "")
+    rows = []
+    for t in things:
+        values = "<br/>".join(f"`{k}`: {cell(', '.join(v))}" for k, v in t["values"].items())
+        refs = "<br/>".join(f"`{prop}` → {named(o)}" for prop, o in t["refs"])
+        first = f"{named(t['source'])} → {named(t['target'])}" if t["source"] else cell(t["name"])
+        rows.append(f"| {first} | {', '.join(class_link(s, c, up) for c in t['types'])} | {values} | {refs} |")
+    return rows
+
+
+def intro_lines(f):
+    return [x for line in f.intro for x in ((f"*{line}*" if line.startswith("Everything here is made up") else line), "")]
+
+
+def example_page(s, ex):
+    name, f, up = ex.name, ex.file, "../../"
+    label = example_label(s, name)
+    lines = [GENERATED.replace("the schemas", "the model and its tests").replace("change the schema", "change those"), f"# {label} example", ""] + intro_lines(f)
+    about = [f"**Model:** [{name}.model.yaml]({name}.model.yaml)", f"**Questions:** [{name}.test.yaml]({name}.test.yaml)"]
+    if f"phase-{name}" in s.profiles:
+        about.insert(0, f"**Profile:** [{label}]({up}views/profiles/phase-{name}.md)")
+    if f.imports:
+        about.append("**Builds on:** " + ", ".join(f"[{example_label(s, i).lower()}](../{i}/README.md)" for i in f.imports))
+    lines += [" · ".join(about) + " · [all the examples](../README.md)", ""]
+
+    if f.imports:      # a profile's example: its own elements, and those of other examples it points at or says something about
+        edges = ex.edges(lambda a, b: name in (a["example"], b["example"]))
+
+        def part(part_edges, all_own):
+            touched = {i for a, _, b in part_edges for i in (a, b)}
+            frames = [(f"«Example» {label}", [t for t in ex.own if all_own or t["iri"] in touched])]
+            frames += [(f"«Example» {example_label(s, i)}", [t for t in ex.elements if t["example"] == i and t["iri"] in touched]) for i in f.imports]
+            return picture([fr for fr in frames if fr[1]], part_edges, [t for _, things in frames[1:] for t in things])
+
+        how = EXAMPLE_HOW_TO_READ + " A frame holds the elements of one example; a box with a dashed border is an element of an example this one builds on."
+        boxes = len({i for a, _, b in edges for i in (a, b)} | {t["iri"] for t in ex.own})
+        hubs = [t for t in ex.own if len({b for a, _, b in edges if a == t["iri"]}) >= 3]
+        if boxes <= MOST_BOXES or not hubs:
+            lines += ["## The picture", "", part(edges, True), "", how, ""]
+        else:           # too many boxes for one picture: one part for each element that points at three or more others, and one for the rest
+            lines += ["## The picture", "", f"There are {boxes} boxes, too many for one picture, so it is drawn in parts: one for each element that points at three or more "
+                      "others, then one for the rest.", ""]
+            for t in hubs:
+                lines += [f"### {t['name']}", "", part([e for e in edges if e[0] == t["iri"]], False), ""]
+            rest = [e for e in edges if e[0] not in {t["iri"] for t in hubs}]
+            linked = {i for a, _, b in edges for i in (a, b)}
+            if rest or any(t["iri"] not in linked for t in ex.own):
+                lines += ["### The rest", "", part(rest, False), ""]
+            lines += [how, ""]
+    else:              # the core example: one thread across the concerns here, then a picture per concern below
+        kind = lambda t, cls: any(cls in s.kinds(c) for c in t["types"])
+        on_thread = lambda a, prop, b: any(prop == p and kind(a, src) and kind(b, tgt) for src, p, tgt in THREAD)
+        edges = [(a, prop, b) for a, prop, b in ex.edges(lambda a, b: True) if on_thread(ex.things[a], prop, ex.things[b])]
+        touched = {i for a, _, b in edges for i in (a, b)}
+        lines += ["## The thread", "", "One question crosses six concerns: for the need, which objective addresses it, which strategy achieves that, which options there were, "
+                  "which system is introduced, and who answers for it. These are the elements that answer it.", "",
+                  picture([(None, [t for t in ex.elements if t["iri"] in touched])], edges), "", EXAMPLE_HOW_TO_READ, ""]
+
+    lines += ["## The questions it answers", "", "Each question is a test: the table is the answer the model gives, and the test fails if the answer changes.", ""]
+    lines += questions(name, f.tests, f"{name}.test.yaml")
+    also = [d for _, tags, d, _ in tests_in(f.tests) if "question" not in tags and d]
+    lines += ["The example is also held to the tests every model must pass and to using every class and property it is the example of "
+              f"([tests/model/]({up}tests/model/))." + "".join(f" And: {d}" for d in also), ""]
+
+    if f.imports:
+        lines += ["## Its elements", "", "| Element | Class | Values | References |", "|---|---|---|---|"] + element_rows(s, ex, ex.own, up)
+        if any(r["example"] == name for r in ex.relationships):
+            lines += ["", "## Its relationships", "", "A link is written as a relationship, not a reference, only when it has values or references of its own.", "",
+                      "| From → to | Relationship | Values | References |", "|---|---|---|---|"]
+            lines += element_rows(s, ex, [r for r in ex.relationships if r["example"] == name], up)
+        added = [(t, prop, o) for t in ex.elements if t["example"] != name for prop, o in t["refs"] if ex.things[o]["example"] == name]
+        if added:
+            lines += ["", "## What it adds to other examples' elements", "", "A fact about an element of another example, written here as a link.", "",
+                      "| Element | Reference | Element here |", "|---|---|---|"]
+            lines += [f"| {cell(t['name'])} *({t['example']})* | `{prop}` | {cell(ex.things[o]['name'])} |" for t, prop, o in added]
+    else:
+        lines += ["## The story, concern by concern", ""]
+        concern = lambda t: s.concern_of(t["types"][0])
+        for c in CORE_CONCERNS:
+            own = [t for t in ex.elements if concern(t) == c]
+            edges = ex.edges(lambda a, b: c in (concern(a), concern(b)))
+            touched = {i for a, _, b in edges for i in (a, b)}
+            shown = [t for t in ex.elements if t in own or t["iri"] in touched]
+            frames = [(f"«Concern» {k}", [t for t in shown if concern(t) == k]) for k in [c] + [k for k in CORE_CONCERNS if k != c]]
+            lines += [f"### {c}", "", f"{capital(s.about[c])} ([the classes]({up}views/concerns/{slug(c)}.md))", "",
+                      picture([fr for fr in frames if fr[1]], edges, [t for t in shown if t not in own]), "",
+                      "| Element | Class | Values | References |", "|---|---|---|---|"] + element_rows(s, ex, own, up) + [""]
+        lines += ["A box with a dashed border is an element of another concern."]
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def examples_index(s, files, pages_of):
+    whole = files[WHOLE]
+    lines = [GENERATED.replace("the schemas", "the models and their tests").replace("change the schema", "change those"), "# The examples: one made-up story", "",
+             "Brackenshire is a made-up county. It wants people with a joint problem seen quickly, and it has too few physiotherapists. Its joint care programme lets "
+             "people refer themselves to physiotherapy through an online triage, which it buys instead of building.", "",
+             "The [core example](core/README.md) tells that story as an executive would, in the core alone. Each profile's example tells the same story as one specialist "
+             "sees it: it imports the core example, adds only what that specialist adds, and points at the core's elements where it means the same thing. So the "
+             "examples can be read one at a time, or all together.", "",
+             "*Everything in them is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.*", "",
+             "## How they build on each other", "", "An arrow reads \"builds on\": the example at its tail imports the one at its head.", ""]
+    names = sorted((n for n in files if n != WHOLE), key=lambda n: (n != "core", n))
+    lines += ["```mermaid", "flowchart RL"] + [f'    {n.replace("-", "_")}["{example_label(s, n)}"]' for n in names]
+    lines += [f'    {n.replace("-", "_")} --> {i.replace("-", "_")}' for n in names for i in files[n].imports] + ["```", ""]
+    lines += ["## The examples", "", "| Example | What it shows | Elements of its own | Builds on |", "|---|---|---|---|"]
+    for n in names:
+        f = files[n]
+        builds = ", ".join(example_label(s, i).lower() for i in f.imports) or "nothing: it is the base"
+        lines.append(f"| [{example_label(s, n)}]({n}/README.md) | {cell(f.intro[0])} | {pages_of[n]} | {builds} |")
+    lines += ["", "Each example's page has its picture, the questions it answers with their answers, and its elements.", "",
+              "## Questions that cross the views", "",
+              f"[{WHOLE}.model.yaml]({WHOLE}.model.yaml) imports every example and adds nothing, so a question can run from one specialist's view to another's. "
+              "Each question is a test: the table is the answer the models give together, and the test fails if the answer changes.", ""]
+    lines += questions(WHOLE, whole.tests, f"{WHOLE}.test.yaml")
+    lines += ["## How they are kept honest", "",
+              "- Every example passes the tests that hold for any model ([tests/model/any-model.test.yaml](../tests/model/any-model.test.yaml)).",
+              "- The core example uses every class and property of the core, and each profile's example every class and property of its profile "
+              "([tests/model/coverage.test.yaml](../tests/model/coverage.test.yaml)).",
+              "- Every question on these pages is a test with its expected answer, beside the model it is asked of.",
+              "- The pages are generated by `python tools/gen_views.py`, and CI fails if one is out of date."]
+    return "\n".join(lines) + "\n"
+
+
+def example_views(s):
+    files = {n: ModelFile(n) for n in [*examples(), WHOLE]}
+    built = {n: Example(n, files) for n in examples()}
+    pages = {f"examples/{n}/README.md": example_page(s, ex) for n, ex in built.items()}
+    pages["examples/README.md"] = examples_index(s, files, {n: len(ex.own) + sum(r["example"] == n for r in ex.relationships) for n, ex in built.items()})
     return pages
 
 
 def main():
     check = "--check" in sys.argv[1:]
     problems = []
-    with tempfile.TemporaryDirectory() as tmp:
-        pages = {**schema_views(), **example_views(tmp)}
+    s = Schemas()
+    pages = {**schema_views(s), **example_views(s)}
     for path, text in pages.items():
         text = text.replace("\r\n", "\n")
         current = read(path).replace("\r\n", "\n") if Path(path).is_file() else None
@@ -408,7 +690,7 @@ def main():
         elif current != text:
             write(path, text)
             print(f"wrote {path}")
-    for f in sorted([*(p for p in ROOT.glob("views/**/*") if p.is_file()), *ROOT.glob("examples/*/*.view.*")]):
+    for f in sorted([*(p for p in ROOT.glob("views/**/*") if p.is_file()), *ROOT.glob("examples/**/*.view.*"), *ROOT.glob("examples/**/README.md")]):
         rel = f.relative_to(ROOT).as_posix()
         if rel not in pages and f.name != ".DS_Store":
             if check:

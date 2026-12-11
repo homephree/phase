@@ -29,7 +29,7 @@ flowchart LR
         Standard["Standard"]
     end
     Capability -->|"realisedBy"| System
-    Project -->|"delivers"| System
+    Project -->|"introduces"| System
     Service -->|"serves"| Population
     Service -->|"realisedBy"| System
     Service -->|"requires"| Capability
@@ -67,7 +67,7 @@ Every class is also an `Element`, so it has a `name`, may have a `description`, 
 | From | Reference | To |
 |---|---|---|
 | [`Capability`](planning-investment.md) | `realisedBy` | `System` |
-| [`Project`](delivery.md) | `delivers` | `System` |
+| [`Project`](delivery.md) | `introduces` | `System` |
 
 ## Profile classes of these kinds
 
@@ -77,5 +77,5 @@ A profile class is a kind of a core class, so it can be used wherever that class
 |---|---|
 | `Service` | [`ClinicalService`](../profiles/phase-clinical.md), [`DigitalService`](../profiles/phase-digital.md) |
 | `Process` | [`CarePathway`](../profiles/phase-clinical.md), [`CarePathwayActual`](../profiles/phase-clinical.md) |
-| `System` | [`Application`](../profiles/phase-digital.md), [`ApplicationActual`](../profiles/phase-digital.md), [`Platform`](../profiles/phase-digital.md) |
-| `Staff` | [`StaffGroup`](../profiles/phase-workforce.md), [`Role`](../profiles/phase-workforce.md), [`Post`](../profiles/phase-workforce.md) |
+| `System` | [`Application`](../profiles/phase-digital.md), [`ApplicationActual`](../profiles/phase-digital.md) |
+| `Staff` | [`Role`](../profiles/phase-workforce.md), [`Post`](../profiles/phase-workforce.md) |

@@ -11,7 +11,7 @@ classes:
     description: "A bounded piece of work that produces an output."
     properties:
       - {name: produces, range: Output, multivalued: true, description: "What the project produces."}
-      - {name: delivers, range: System, multivalued: true, description: "A system the project puts into operation."}
+      - {name: introduces, range: System, multivalued: true, description: "A system the project puts into operation."}
       - {name: hasMilestone, range: Milestone, multivalued: true, description: "A point at which its progress is assessed."}
       - {name: hasOption, range: Option, multivalued: true, description: "A candidate course of action for it."}
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}

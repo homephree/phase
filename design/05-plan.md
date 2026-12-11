@@ -7,6 +7,7 @@ relationship, a property or a profile enters only when a scenario test needs it.
 
 The core was tightened into an executive model at 0.7.0 (A56 to A59): 29 classes, owned references in place of relationship types, eight text properties, and eleven profiles built by derivation.
 At 0.8.0 the examples were replaced by de minimis ones, one for the core and one per profile, all made up, and the repository was prepared to be public.
+After 0.11.0 the examples were rewritten as one made-up story, each profile's example importing the core's, each with a question it answers and a generated page (A65); the property names with two meanings were fixed and the profiles trimmed (A66).
 The stages below are the history of how it got here; their class, module, file and tool names are those of the time.
 
 ## The loop

@@ -4,6 +4,38 @@ All notable changes to PHASe are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (see [design/06-versioning.md](design/06-versioning.md)).
 
+## [0.12.0] - 2026-12-11
+
+The name clashes fixed, the profiles trimmed, and the examples rewritten as one story with a page and a question each (A65, A66). Several changes here break an existing model: see Changed and Removed.
+
+### Added
+
+- A test that a property name has one range wherever it is declared, in the core, a mixin or a profile (A9): `tests/schema/all-modules.test.yaml`. `tools/check.py` also fails if a list of values shares a name with a class.
+- A question test beside every example (`examples/<name>/<name>.test.yaml`): what its specialist would ask, with the expected answer. `tools/check.py` fails if an example has none.
+- A page for every example (`examples/<name>/README.md`), generated from the model and its tests: its picture, the questions it answers with the answers the model gives, and its elements. `examples/README.md` tells the story and shows how the examples build on each other.
+- `examples/brackenshire.model.yaml`, which imports every example, and `examples/brackenshire.test.yaml`, three questions that cross from one profile to another.
+- Digital profile: `ApplicationActual.hosting` (it was on `Platform`).
+
+### Changed
+
+- The examples tell one made-up story, the Brackenshire joint care programme. Each profile's example imports the core example, adds only what its specialist adds, and points at the core's elements. The models are laid out one property group to a line.
+- Core: `Project.delivers` is renamed `introduces`, because `Programme.delivers` points at an intervention and a name has one range. A model renames the reference on its projects.
+- Business case profile: on `BusinessCaseObjective`, `realisedBy` is renamed `service` and `basis` is renamed `statedAs` (its list of values is now `ObjectiveKind`).
+- Estates profile: `CapitalScheme.changes` is renamed `facilities`; the list of values `Condition` is renamed `PhysicalCondition`, so it no longer shares a name with the core class.
+- Digital profile: `ApplicationActual.partOf` is renamed `componentOf`.
+- Workforce profile: `Post.within` is renamed `organisation`; `Role.group` now points at a core `Staff`.
+- Clinical profile: `CarePathway.cohort` now points at a core `Population`.
+- Research profile: `Study.tests` now points at a core `Claim`, as the policy lab's `Pilot.tests` does.
+- Portfolio profile: `Stage` extends `Element`, not `Project`, so a count of projects does not count stages.
+
+### Removed
+
+- Profile classes that added only a name a reference already gave: `DiagnosticService` and `PatientCohort` (clinical), `Hypothesis` (research), `StaffGroup` (workforce), `Method` (portfolio). A model retypes such an element as the core class: `ClinicalService`, `Population`, `Claim`, `Staff`.
+- Digital profile: `Platform`, `ApplicationActual.hostedOn` and `ApplicationActual.supplier`.
+- Portfolio profile: `Requirement` (with `arisesFrom` and `metBy`) and `Stage.method`.
+- Business case profile: `EconomicCase.benefits` and `FinancialCase.costs`, and the two tests that kept them equal to the preferred option's. A case's benefits and costs are those its preferred option yields and incurs.
+- The `gulliver view` drawings beside each example (`*.view.yaml`, `*.view.html`): the generated pages replace them.
+
 ## [0.11.0] - 2026-12-11
 
 Four points of the core settled (A64). Nothing here breaks an existing model.
@@ -314,6 +346,7 @@ First version: a design draft, with the tooling around it. Nothing in the design
 
 Requires Gulliver 0.11.0 or later, for `gulliver test`.
 
+[0.12.0]: https://github.com/homephree/phase/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/homephree/phase/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/homephree/phase/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/homephree/phase/compare/v0.9.0...v0.10.0

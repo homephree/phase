@@ -1,0 +1,16 @@
+# Questions the portfolio example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-portfolio --tests examples/portfolio/portfolio.test.yaml
+id: example-portfolio
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: confidence-across-the-portfolio
+    covers: [A60, A65]
+    tags: [example, question]
+    description: "How confident was the last review of each project in the portfolio, whether it is there directly or through a programme? A project with no gateway has had no review."
+    query: |
+      SELECT ?project ?gateway ?date ?confidence WHERE { ?pf a default:Portfolio . { ?pf default:projects ?p } UNION { ?pf default:programmes ?g . ?g default:hasProject ?p }
+      ?p default:name ?project . OPTIONAL { ?st default:stageOf ?p ; default:endsAt ?gw . ?gw default:name ?gateway ; default:date ?date ; default:confidence ?confidence } }
+    expect:
+      rows:
+        - {project: "Triage service rollout", gateway: "Readiness review before opening countywide", date: "2027-07", confidence: "AmberGreen"}
+        - {project: "Shared care record upgrade"}

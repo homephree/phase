@@ -1,4 +1,5 @@
-# The estates profile. De minimis: one element for each class of the profile, and the few core elements they need.
+# The joint care programme, as estates sees it: the triage is online, but the physiotherapy still happens in clinic rooms, and those are in poor condition. With no new capital before 2028, the refurbishment waits.
+# One element for each class of the estates profile. The service is the core example's; the occupier is the workforce example's organisation.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-estates
 schemas:
@@ -6,11 +7,24 @@ schemas:
   - estates:@phase-estates
   - actual:@phase-actual
   - time:@phase-time
+imports:
+  - core:@example-core
+  - workforce:@example-workforce
 
 elements:
-  - {id: owner, type: Owner, properties: {name: ["Brackenshire Health Partnership"]}}
-  - {id: service, type: Service, properties: {name: ["Community outpatient clinics"]}}
-  - {id: site, type: "estates:Site", properties: {name: ["Calder Vale Hospital site"], tenure: ["Freehold"]}, references: {occupier: [owner]}}
-  - {id: facility, type: "estates:Facility", properties: {name: ["Outpatient block"], condition: ["Poor"], basis: ["Record"], timeframe: ["Current"]}, references: {site: [site], hosts: [service]}}
-  - {id: backlog, type: "estates:BacklogMaintenance", properties: {name: ["Outpatient block backlog"], value: ["2100000"], amount: ["£2.1 million"], basis: ["Record"], timeframe: ["Current"]}, references: {facility: [facility]}}
-  - {id: scheme, type: "estates:CapitalScheme", properties: {name: ["Outpatient block refurbishment"]}, references: {changes: [facility], incurs: [backlog]}}
+  - id: site
+    type: "estates:Site"
+    properties: {name: "Calder Vale Health Centre", tenure: "Leasehold"}
+    references: {occupier: ["workforce:partnership"]}
+  - id: rooms
+    type: "estates:Facility"
+    properties: {name: "Physiotherapy clinic rooms", condition: "Poor", basis: "Record", timeframe: "Current"}
+    references: {site: [site], hosts: ["core:service"]}
+  - id: backlog
+    type: "estates:BacklogMaintenance"
+    properties: {name: "Clinic rooms backlog", amount: "£400,000", value: "400000", basis: "Record", timeframe: "Current"}
+    references: {facility: [rooms]}
+  - id: refurbishment
+    type: "estates:CapitalScheme"
+    properties: {name: "Clinic rooms refurbishment"}
+    references: {facilities: [rooms], incurs: [backlog]}

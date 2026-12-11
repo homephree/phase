@@ -21,7 +21,7 @@ classes:
       - {name: awards, range: Contract, multivalued: true, description: "The contracts it leads to."}
   - name: Supplier
     extends: "phase:Element"
-    description: "A body that supplies goods or services under contract."
+    description: "A body that supplies goods or services under contract. It adds nothing but the name: a contract must say who supplies, and a supplier is not an owner."
   - name: Contract
     extends: ["phase:Element", "time:Time"]
     description: "An agreement under which a supplier provides something: signed (a record) or intended (a forecast)."

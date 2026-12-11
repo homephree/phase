@@ -51,4 +51,4 @@ A class that applies a mixin also carries the mixin's values ([overview](../READ
 
 ## Example
 
-[examples/population-health/](../../examples/population-health/) uses every class, value and reference here, with made-up names. Its drawing is [population-health.view.html](../../examples/population-health/population-health.view.html).
+The [population health example](../../examples/population-health/README.md) uses every class, value and reference here, with made-up names, and answers a question a specialist would ask.

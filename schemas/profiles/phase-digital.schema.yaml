@@ -1,4 +1,4 @@
-# PHASe profile: digital, specialist. Digital, data and technology, with information governance and cyber security: the applications and platforms behind a system, the data they hold, and what protects them.
+# PHASe profile: digital, specialist. Digital, data and technology, with information governance and cyber security: the applications behind a system, the data they hold and pass on, and what protects them.
 # A profile class extends the core class it is a kind of, and adds what the specialist needs to judge a strategic prospect; a class with no core parent
 # extends Element. Values (amounts, dates, counts) live here, not in the core, and a class that carries one applies Time (record or forecast).
 id: phase-digital
@@ -19,16 +19,10 @@ classes:
     extends: ["phase:System", "actual:Actual", "time:Time"]
     description: "A piece of software as deployed: this trust's patient record. It points at its design with conformsTo."
     properties:
-      - {name: supplier, range: string, description: "Who supplies it."}
       - {name: lifecycle, range: Lifecycle, description: "Where it is in its life."}
-      - {name: partOf, range: "phase:System", description: "The larger system it is a part of."}
-      - {name: hostedOn, range: Platform, multivalued: true, description: "The platform it runs on."}
-      - {name: holds, range: Dataset, multivalued: true, description: "The data it holds."}
-  - name: Platform
-    extends: ["phase:System", "actual:Actual", "time:Time"]
-    description: "Technology that applications run on: hosting, networks, devices."
-    properties:
       - {name: hosting, range: Hosting, description: "Where it runs."}
+      - {name: componentOf, range: "phase:System", description: "The larger system it is a component of."}
+      - {name: holds, range: Dataset, multivalued: true, description: "The data it holds."}
   - name: Dataset
     extends: "phase:Element"
     description: "A body of data that is governed as one thing: a record, a register, a feed."

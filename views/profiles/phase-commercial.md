@@ -35,7 +35,7 @@ flowchart LR
 |---|---|---|---|---|
 | `SourcingStrategy` | [`Strategy`](../concerns/policy.md) | How one category of what a proposal needs will be sourced. | `category` (one of Software, Infrastructure, Service, People, required)<br/>`approach` (one of Buy, Build, Hybrid, required) |  |
 | `Procurement` | [`Project`](../concerns/delivery.md) | The work of choosing a supplier and agreeing a contract. | `route` (text) | `awards` → `Contract` |
-| `Supplier` | `Element` | A body that supplies goods or services under contract. |  |  |
+| `Supplier` | `Element` | A body that supplies goods or services under contract. It adds nothing but the name: a contract must say who supplies, and a supplier is not an owner. |  |  |
 | `Contract` | `Element`, `Time` (mixin) | An agreement under which a supplier provides something: signed (a record) or intended (a forecast). | `startDate` (text)<br/>`endDate` (text)<br/>`value` (text) | `supplier` → `Supplier`<br/>`supplies` → `Element` |
 
 ## Mixins applied
@@ -46,4 +46,4 @@ A class that applies a mixin also carries the mixin's values ([overview](../READ
 
 ## Example
 
-[examples/commercial/](../../examples/commercial/) uses every class, value and reference here, with made-up names. Its drawing is [commercial.view.html](../../examples/commercial/commercial.view.html).
+The [commercial example](../../examples/commercial/README.md) uses every class, value and reference here, with made-up names, and answers a question a specialist would ask.

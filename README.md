@@ -3,7 +3,7 @@
 A modelling scheme for strategic planning in public health: a set of small, composable [Gulliver](https://github.com/homephree/gulliver)
 schemas, with the examples and tests that hold them in shape.
 
-**Version 0.11.0**, a design draft. See [CHANGELOG.md](CHANGELOG.md). Please read the [disclaimer](DISCLAIMER.md) before relying on anything here.
+**Version 0.12.0**, a design draft. See [CHANGELOG.md](CHANGELOG.md). Please read the [disclaimer](DISCLAIMER.md) before relying on anything here.
 
 ## What it is
 
@@ -14,6 +14,7 @@ schemas, with the examples and tests that hold them in shape.
   digital, finance, commercial, clinical, research, workforce, population health, portfolio and estates.
 
 [views/README.md](views/README.md) draws the scheme: the concerns and how they connect, then each concern and each profile.
+[examples/README.md](examples/README.md) shows it in use: one made-up story, told by the core and then by each profile, with the questions each answers.
 [design/README.md](design/README.md) explains it in a few minutes and says how to read the rest.
 
 ## Layout
@@ -22,8 +23,8 @@ schemas, with the examples and tests that hold them in shape.
 schemas/         the vocabulary: core/, mixins/ and profiles/
 viewpoints/      a viewpoint per concern of the core, for drawing a model one concern at a time
 views/           the views of the schema: an overview, a page per concern and a page per profile, generated as Markdown with diagrams
-examples/        a de minimis example for the core and for each profile, each with its view; everything in them is made up
-tests/           tests of the schema (schema/) and of any model written in it (model/)
+examples/        one made-up story: the core example, and one example per profile that builds on it, each with a page; start at examples/README.md
+tests/           tests of the schema (schema/) and of any model written in it (model/); each example's own questions are beside it
 design/          the design, versioning and the register of assumptions; problems_solved/ holds the problems the core was built against
 tools/           check.py, gen_views.py, gen_problems.py, assumptions.py (Python 3, standard library only); gulliver-version
 gulliver.yaml    the library path: where Gulliver finds schemas, viewpoints and examples by id

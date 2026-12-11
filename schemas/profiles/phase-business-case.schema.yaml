@@ -30,12 +30,11 @@ classes:
       - {name: outcomes, range: "phase:Outcome", multivalued: true, description: "The outcomes the proposal is to bring about."}
   - name: EconomicCase
     extends: "phase:Element"
-    description: "The options for achieving the objectives, and the preferred option."
+    description: "The options for achieving the objectives, and the preferred option. Its benefits are those the preferred option yields, so the case does not list them again."
     properties:
       - {name: options, range: "phase:Option", multivalued: true, description: "The options considered."}
       - {name: preferredOption, range: "phase:Option", description: "The option chosen."}
       - {name: conditions, range: "phase:Condition", multivalued: true, description: "The conditions that limit the options."}
-      - {name: benefits, range: "phase:Benefit", multivalued: true, description: "The benefits the preferred option is to bring."}
       - {name: appraisal, range: string, description: "What the appraisal found, in the case's own words."}
   - name: CommercialCase
     extends: "phase:Element"
@@ -46,10 +45,9 @@ classes:
       - {name: risks, range: "phase:Risk", multivalued: true, description: "The risks the arrangements allocate."}
   - name: FinancialCase
     extends: "phase:Element"
-    description: "The affordability of the proposal."
+    description: "The affordability of the proposal. The costs to be funded are those the preferred option incurs, so the case does not list them again."
     properties:
-      - {name: costs, range: "phase:Cost", multivalued: true, description: "The costs to be funded."}
-      - {name: budgets, range: "phase:Condition", multivalued: true, description: "The budgets the costs fall in."}
+      - {name: budgets, range: "phase:Condition", multivalued: true, description: "The budgets the preferred option's costs fall in."}
   - name: ManagementCase
     extends: "phase:Element"
     description: "The arrangements for implementation."
@@ -62,10 +60,10 @@ classes:
     extends: "phase:Objective"
     description: "An objective of a proposal, which must be SMART: specific, measurable, achievable, realistic and time-limited."
     properties:
-      - {name: basis, range: ObjectiveBasis, required: true, description: "Outcome-based or output-based. Outcomes are preferred."}
+      - {name: statedAs, range: ObjectiveKind, required: true, description: "Whether it is stated as an outcome or as an output. Outcomes are preferred."}
       - {name: targetDate, range: date, description: "When it is to be achieved."}
-      - {name: realisedBy, range: "phase:Service", multivalued: true, description: "The service that realises this objective in particular, finer than the intervention that achieves it."}
+      - {name: service, range: "phase:Service", multivalued: true, description: "The service through which this objective in particular is met, finer than the intervention that achieves it."}
 
 enums:
   - {name: CaseStage, values: [SOC, OBC, FBC]}
-  - {name: ObjectiveBasis, values: [Outcome, Output]}
+  - {name: ObjectiveKind, values: [Outcome, Output]}

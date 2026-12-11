@@ -26,7 +26,7 @@ flowchart LR
     Site -->|"occupier"| Owner
     Facility -->|"site"| Site
     Facility -->|"hosts"| Service
-    CapitalScheme -->|"changes"| Facility
+    CapitalScheme -->|"facilities"| Facility
     BacklogMaintenance -->|"facility"| Facility
     CapitalScheme -.->|"is a kind of"| Project
     BacklogMaintenance -.->|"is a kind of"| Cost
@@ -42,7 +42,7 @@ flowchart LR
 |---|---|---|---|---|
 | `Site` | `Element`, `Actual` (mixin) | A place an organisation occupies. | `tenure` (one of Freehold, Leasehold, PFI) | `occupier` → [`Owner`](../concerns/control.md) |
 | `Facility` | `Element`, `Actual` (mixin), `Time` (mixin) | A building, or a part of one, that services run from. | `condition` (one of Good, Acceptable, Poor, Unacceptable) | `site` → `Site`<br/>`hosts` → [`Service`](../concerns/operations.md) |
-| `CapitalScheme` | [`Project`](../concerns/delivery.md) | A project that builds, refurbishes or disposes of a facility. |  | `changes` → `Facility` |
+| `CapitalScheme` | [`Project`](../concerns/delivery.md) | A project that builds, refurbishes or disposes of a facility. |  | `facilities` → `Facility` |
 | `BacklogMaintenance` | [`Cost`](../concerns/planning-investment.md), `Time` (mixin) | The cost of bringing a facility back to an acceptable condition. | `value` (text) | `facility` → `Facility` |
 
 ## Mixins applied
@@ -54,4 +54,4 @@ A class that applies a mixin also carries the mixin's values ([overview](../READ
 
 ## Example
 
-[examples/estates/](../../examples/estates/) uses every class, value and reference here, with made-up names. Its drawing is [estates.view.html](../../examples/estates/estates.view.html).
+The [estates and infrastructure example](../../examples/estates/README.md) uses every class, value and reference here, with made-up names, and answers a question a specialist would ask.

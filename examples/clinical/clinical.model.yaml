@@ -1,4 +1,5 @@
-# The clinical profile. De minimis: one element for each class of the profile, and the few core elements they need. The pathway is a design; the pathway at one hospital is an actual that conforms to it.
+# The joint care programme, as a clinician sees it: community physiotherapy is one step on a pathway, and the triage in front of it brings a clinical hazard. The pathway is a design; the pathway as run in one locality is an actual that conforms to it.
+# One element for each class of the clinical profile. The need, the staff and the control are the core example's.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-clinical
 schemas:
@@ -7,12 +8,34 @@ schemas:
   - abstraction:@phase-abstraction
   - actual:@phase-actual
   - time:@phase-time
+imports:
+  - core:@example-core
 
 elements:
-  - {id: cohort, type: "clinical:PatientCohort", properties: {name: ["People with suspected hip fracture"]}}
-  - {id: imaging, type: "clinical:DiagnosticService", properties: {name: ["X-ray"], setting: ["Acute"]}, references: {serves: [cohort]}}
-  - {id: ward, type: "clinical:ClinicalService", properties: {name: ["Orthogeriatric ward"], setting: ["Acute"]}, references: {serves: [cohort]}}
-  - {id: guideline, type: "clinical:ClinicalGuideline", properties: {name: ["Hip fracture care guideline"], issuer: ["Brackenshire Clinical Senate (made up)"]}}
-  - {id: pathway, type: "clinical:CarePathway", properties: {name: ["Hip fracture pathway"], abstraction: ["Logical"]}, references: {cohort: [cohort], includes: [imaging, ward], compliesWith: [guideline]}}
-  - {id: pathway-actual, type: "clinical:CarePathwayActual", properties: {name: ["Hip fracture pathway at Calder Vale Hospital"], place: ["Calder Vale Hospital"], basis: ["Record"], timeframe: ["Current"]}, references: {conformsTo: [pathway]}}
-  - {id: hazard, type: "clinical:ClinicalHazard", properties: {name: ["Surgery delayed beyond 36 hours"], likelihood: ["medium"], impact: ["high"]}, references: {threatens: [ward]}}
+  - id: cohort
+    type: Population
+    properties: {name: "Adults in Brackenshire with joint pain"}
+    references: {needs: ["core:need"]}
+  - id: assessment
+    type: "clinical:ClinicalService"
+    properties: {name: "First-contact physiotherapy assessment", setting: "Community"}
+    references: {serves: [cohort]}
+  - id: orthopaedics
+    type: "clinical:ClinicalService"
+    properties: {name: "Orthopaedic clinic", setting: "Acute"}
+    references: {serves: [cohort]}
+  - id: guideline
+    type: "clinical:ClinicalGuideline"
+    properties: {name: "Joint pain referral guideline", issuer: "Brackenshire Clinical Senate (made up)"}
+  - id: pathway
+    type: "clinical:CarePathway"
+    properties: {name: "Joint pain pathway", abstraction: "Logical"}
+    references: {cohort: [cohort], includes: [assessment, orthopaedics], compliesWith: [guideline]}
+  - id: pathway-calder
+    type: "clinical:CarePathwayActual"
+    properties: {name: "Joint pain pathway in Calder Vale", place: "Calder Vale", basis: "Record", timeframe: "Current"}
+    references: {conformsTo: [pathway], performedBy: ["core:staff"]}
+  - id: hazard
+    type: "clinical:ClinicalHazard"
+    properties: {name: "A fracture or infection is missed at triage", likelihood: "low", impact: "high"}
+    references: {threatens: [assessment], mitigatedBy: ["core:control"]}

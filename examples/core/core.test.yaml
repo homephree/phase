@@ -1,4 +1,4 @@
-# Tests particular to the core example. The tests that hold for every example are in tests/model/.
+# Questions the core example answers, and one check particular to it. The tests that hold for every example are in tests/model/.
 #   gulliver test @example-core --tests examples/core/core.test.yaml
 id: example-core
 about: "design/02-core.md"
@@ -12,12 +12,12 @@ tests:
     expect: {empty: true}
   - id: the-executive-thread
     covers: [A56]
-    tags: [example]
-    description: "One question across six concerns: for the need, the objective that addresses it, the strategy that achieves that, the option chosen, the system delivered and who answers."
+    tags: [example, question]
+    description: "One question across six concerns: for the need, which objective addresses it, which strategy achieves that, which option was chosen, which system is introduced, and who answers for it?"
     query: |
       SELECT ?need ?objective ?strategy ?option ?system ?owner WHERE {
         ?o default:addresses ?n . ?o a default:Objective . ?s default:achieves ?o . ?prog default:delivers ?s ; default:hasOption ?opt ; default:hasProject ?proj .
-        ?opt default:status "preferred" . ?proj default:delivers ?sys ; default:ownedBy ?own .
+        ?opt default:status "preferred" . ?proj default:introduces ?sys ; default:ownedBy ?own .
         ?n default:name ?need . ?o default:name ?objective . ?s default:name ?strategy . ?opt default:name ?option . ?sys default:name ?system . ?own default:name ?owner }
     expect:
       rows:

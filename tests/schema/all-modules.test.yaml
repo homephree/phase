@@ -1,0 +1,27 @@
+# Tests of the whole scheme: claims that need every module loaded at once, because a single schema does not show what another declares.
+# Run against a model that names every module (tools/check.py confirms that it does):
+#   gulliver test @example-brackenshire --tests tests/schema/all-modules.test.yaml
+id: all-modules
+about: "design/01-modularity.md, design/03-mixins-and-profiles.md; register entries A9, A66"
+tests:
+  - id: a-property-name-has-one-range
+    covers: [A9]
+    tags: [schema]
+    description: "Wherever a property name is declared, in the core, a mixin or a profile, it has the same range: the same class, the same kind of value, or the same list of values."
+    query: |
+      SELECT DISTINCT ?name WHERE {
+        { { SELECT ?path (COUNT(DISTINCT ?range) AS ?ranges) WHERE { ?b sh:path ?path . OPTIONAL { ?b sh:class ?c } OPTIONAL { ?b sh:pattern ?p } OPTIONAL { ?b sh:in ?l }
+            BIND(COALESCE(STR(?c), ?p, IF(BOUND(?l), "a list of values", "text")) AS ?range) } GROUP BY ?path } FILTER (?ranges > 1) }
+        UNION { ?b1 sh:path ?path ; sh:in ?l1 . ?l1 rdf:rest*/rdf:first ?v . ?b2 sh:path ?path ; sh:in ?l2 . FILTER NOT EXISTS { ?l2 rdf:rest*/rdf:first ?v } }
+        FILTER (?path NOT IN (gul:source, gul:target)) BIND(REPLACE(STR(?path), "^.*#", "") AS ?name) }
+    expect: {empty: true}
+  - id: the-classes-that-add-only-a-name
+    covers: [A66]
+    tags: [schema]
+    description: "A profile class that adds no value, no reference and no mixin is kept only where the name says what nothing else can. There are three, and a fourth needs a reason."
+    query: |
+      SELECT ?class WHERE { ?c gul:package ?k . FILTER (?k NOT IN ("Interest", "Policy", "Planning and Investment", "Delivery", "Operations", "Control", "Evidence and Research"))
+      FILTER NOT EXISTS { ?c a gul:RelationshipType } FILTER NOT EXISTS { ?s sh:targetClass ?c ; sh:property ?p }
+      FILTER NOT EXISTS { ?c rdfs:subClassOf ?m . FILTER (?m IN (default:Abstraction, default:Actual, default:Time)) } BIND(REPLACE(STR(?c), "^.*#", "") AS ?class) }
+    expect:
+      rows: [ClinicalHazard, Supplier, UnintendedConsequence]

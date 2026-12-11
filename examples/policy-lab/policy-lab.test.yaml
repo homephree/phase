@@ -1,0 +1,15 @@
+# Questions the policy-lab example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-policy-lab --tests examples/policy-lab/policy-lab.test.yaml
+id: example-policy-lab
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: what-the-pilot-was-for
+    covers: [A60, A65]
+    tags: [example, question]
+    description: "What was tried small before it was adopted, which claim was it run to test, and what did it cause that nobody intended?"
+    query: |
+      SELECT ?pilot ?trials ?claim ?unintended WHERE { ?p a default:Pilot ; default:name ?pilot ; default:trials ?i ; default:tests ?c ; default:leadsTo ?o .
+      ?o a default:UnintendedConsequence ; default:name ?unintended . ?i default:name ?trials . ?c default:name ?claim }
+    expect:
+      rows:
+        - ["Self-referral pilot in two clinics", "Self-referral with a digital triage", "Self-referral reduces GP appointments", "Longer waits for people referred by their GP"]

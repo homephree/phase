@@ -28,20 +28,6 @@ tests:
     query: |
       SELECT ?e WHERE { ?e a default:EconomicCase ; default:preferredOption ?o . FILTER ( NOT EXISTS { ?e default:options ?o } || NOT EXISTS { ?p default:hasOption ?o } || NOT EXISTS { ?o default:status "preferred" } ) }
     expect: {empty: true}
-  - id: the-financial-case-costs-are-the-preferred-options
-    covers: [A52]
-    tags: [model]
-    description: "The costs to be funded are exactly the costs the preferred option incurs: none missing, none extra."
-    query: |
-      SELECT ?c WHERE { ?e a default:EconomicCase ; default:preferredOption ?o . ?f a default:FinancialCase . { ?o default:incurs ?c . FILTER NOT EXISTS { ?f default:costs ?c } } UNION { ?f default:costs ?c . FILTER NOT EXISTS { ?o default:incurs ?c } } }
-    expect: {empty: true}
-  - id: the-economic-case-benefits-are-the-preferred-options
-    covers: [A52]
-    tags: [model]
-    description: "The benefits in the economic case are exactly the benefits the preferred option yields."
-    query: |
-      SELECT ?b WHERE { ?e a default:EconomicCase ; default:preferredOption ?o . { ?o default:yields ?b . FILTER NOT EXISTS { ?e default:benefits ?b } } UNION { ?e default:benefits ?b . FILTER NOT EXISTS { ?o default:yields ?b } } }
-    expect: {empty: true}
   - id: every-risk-the-commercial-case-allocates-is-managed
     covers: [A52]
     tags: [model]
@@ -82,5 +68,5 @@ tests:
     tags: [model]
     description: "Each system the commercial case sources is delivered by the project, or is part of what is."
     query: |
-      SELECT ?system WHERE { ?c a default:CommercialCase ; default:sources ?y . ?y default:name ?system . ?b a default:BusinessCase ; default:project ?p . FILTER NOT EXISTS { ?p default:delivers ?y } FILTER NOT EXISTS { ?p default:delivers ?z . ?z default:partOf ?w . ?y default:partOf ?w } }
+      SELECT ?system WHERE { ?c a default:CommercialCase ; default:sources ?y . ?y default:name ?system . ?b a default:BusinessCase ; default:project ?p . FILTER NOT EXISTS { ?p default:introduces ?y } FILTER NOT EXISTS { ?p default:introduces ?w . ?y default:componentOf ?w } }
     expect: {empty: true}

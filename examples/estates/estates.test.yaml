@@ -1,0 +1,15 @@
+# Questions the estates example answers. The tests that hold for every example are in tests/model/.
+#   gulliver test @example-estates --tests examples/estates/estates.test.yaml
+id: example-estates
+about: "design/03-mixins-and-profiles.md"
+tests:
+  - id: services-in-poor-buildings
+    covers: [A59, A60, A65]
+    tags: [example, question]
+    description: "Which services run from a facility in poor or unacceptable condition, and what would it cost to put right?"
+    query: |
+      SELECT ?service ?facility ?condition ?backlog WHERE { ?f a default:Facility ; default:name ?facility ; default:condition ?condition ; default:hosts ?s .
+      FILTER (?condition IN ("Poor", "Unacceptable")) ?s default:name ?service . OPTIONAL { ?b default:facility ?f ; default:value ?backlog } }
+    expect:
+      rows:
+        - ["Community physiotherapy", "Physiotherapy clinic rooms", "Poor", "400000"]

@@ -24,7 +24,7 @@ flowchart LR
     c2 -->|"addresses"| c0
     c2 -->|"ownedBy"| c5
     c2 -->|"realisedBy"| c4
-    c3 -->|"delivers"| c4
+    c3 -->|"introduces"| c4
     c3 -->|"hasMilestone, hasOption<br/>incurs"| c2
     c3 -->|"ownedBy, compliesWith"| c5
     c4 -->|"serves, addresses"| c0
@@ -36,7 +36,7 @@ flowchart LR
 
 ## One thread through the concerns
 
-One question an executive asks crosses six concerns: for a need, which objective addresses it, which strategy achieves that, which option was chosen, which system is delivered, and who answers for it. Each arrow is a reference in the core, and the kind above each class is its concern. The core example answers it ([core.test.yaml](../examples/core/core.test.yaml)).
+One question an executive asks crosses six concerns: for a need, which objective addresses it, which strategy achieves that, which option was chosen, which system is introduced, and who answers for it. Each arrow is a reference in the core, and the kind above each class is its concern. The [core example](../examples/core/README.md) answers it.
 
 ```mermaid
 flowchart LR
@@ -53,7 +53,7 @@ flowchart LR
     Programme -->|"delivers"| Strategy
     Programme -->|"hasOption"| Option
     Programme -->|"hasProject"| Project
-    Project -->|"delivers"| System
+    Project -->|"introduces"| System
     Project -->|"ownedBy"| Owner
 ```
 
@@ -85,16 +85,16 @@ A profile adds the classes a specialism needs. Each is a kind of a core class, a
 | Profile | For | Classes |
 |---|---|---|
 | [Business case](profiles/phase-business-case.md) | executive | `BusinessCase`, `StrategicCase`, `EconomicCase`, `CommercialCase`, `FinancialCase`, `ManagementCase`, `BusinessCaseObjective` |
-| [Clinical](profiles/phase-clinical.md) | specialist | `CarePathway`, `CarePathwayActual`, `ClinicalService`, `DiagnosticService`, `PatientCohort`, `ClinicalGuideline`, `ClinicalHazard` |
+| [Clinical](profiles/phase-clinical.md) | specialist | `CarePathway`, `CarePathwayActual`, `ClinicalService`, `ClinicalGuideline`, `ClinicalHazard` |
 | [Commercial](profiles/phase-commercial.md) | specialist | `SourcingStrategy`, `Procurement`, `Supplier`, `Contract` |
-| [Digital](profiles/phase-digital.md) | specialist | `DigitalService`, `Application`, `ApplicationActual`, `Platform`, `Dataset`, `CyberRisk`, `SecurityControl` |
+| [Digital](profiles/phase-digital.md) | specialist | `DigitalService`, `Application`, `ApplicationActual`, `Dataset`, `CyberRisk`, `SecurityControl` |
 | [Estates and infrastructure](profiles/phase-estates.md) | specialist | `Site`, `Facility`, `CapitalScheme`, `BacklogMaintenance` |
 | [Finance](profiles/phase-finance.md) | specialist | `CostLine`, `Contingency`, `FinancialBenefit`, `Budget`, `Asset` |
 | [Policy lab](profiles/phase-policy-lab.md) | executive | `PolicyLever`, `Pilot`, `UnintendedConsequence` |
 | [Population health](profiles/phase-population-health.md) | specialist | `Segment`, `Inequality`, `Prevention`, `PopulationMeasure` |
-| [Portfolio and delivery](profiles/phase-portfolio.md) | specialist | `Portfolio`, `Stage`, `Gateway`, `Method`, `Requirement` |
-| [Research](profiles/phase-research.md) | specialist | `Study`, `Hypothesis`, `Finding` |
-| [Workforce and organisation](profiles/phase-workforce.md) | specialist | `Organisation`, `StaffGroup`, `Role`, `Post` |
+| [Portfolio and delivery](profiles/phase-portfolio.md) | specialist | `Portfolio`, `Stage`, `Gateway` |
+| [Research](profiles/phase-research.md) | specialist | `Study`, `Finding` |
+| [Workforce and organisation](profiles/phase-workforce.md) | specialist | `Organisation`, `Role`, `Post` |
 
 ## Mixins
 
@@ -108,4 +108,4 @@ A mixin is a small set of values that a profile class applies. Nothing is typed 
 
 ## Examples
 
-Each example is a small made-up model with its own drawing: the [core](../examples/core/) and one per profile, under [examples/](../examples/).
+The [examples](../examples/README.md) tell one made-up story: the [core example](../examples/core/README.md) as the executive sees it, and one example per profile that builds on it. Each has a page with its picture and the questions it answers.
