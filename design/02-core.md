@@ -6,8 +6,8 @@ small on purpose. A class is in the core only if an executive would name it [A56
 
 Three rules keep it tight.
 
-1. **Few classes** [A56]. 29 classes under seven concerns, each extending `Element`. The core is flat: two classes are a kind
-   of another, `Strategy` of `Intervention` and `Problem` of `Condition` [A64]. `Condition` replaced `Constraint` at 0.9.0 [A63]. A concern is a package, not a class [A13].
+1. **Few classes** [A56]. 28 classes under seven concerns, each extending `Element`. The core is flat: one class is a kind
+   of another, `Strategy` of `Intervention`. `Problem` is retired: a problem is a `Condition` that `hinders` an objective [A67]. `Condition` replaced `Constraint` at 0.9.0 [A63]. A concern is a package, not a class [A13].
 2. **Links are owned references** [A57]. A link is a property of the class it is a fact about (`Programme.hasOption`,
    `Risk.mitigatedBy`), filled from a model's `references:`. The core has no relationship types. A relationship type is kept for a
    link that has properties of its own, and so far only a profile has one (`dataFlow`, in digital). A reference name means one
@@ -25,8 +25,7 @@ Three rules keep it tight.
 | | `Need` | Something a population requires or wants. | | |
 | Policy | `Policy` | A stated intent or mandate of government or of a body. | | `sets` → Objective |
 | | `Objective` | A specific result a policy sets out to achieve. | | `addresses` → Need |
-| | `Problem` | A condition that stands in the way of an objective. A Condition, so it can also limit an option or be what an option sets out to change. | | `hinders` → Objective |
-| | `Intervention` | A change made to achieve an objective. | | `achieves` → Objective, `remediates` → Problem, `leadsTo` → Outcome, `incurs` → Cost |
+| | `Intervention` | A change made to achieve an objective. | | `achieves` → Objective, `remediates` → Condition, `leadsTo` → Outcome, `incurs` → Cost |
 | | `Strategy` | The standing approach to achieving objectives, whichever way it is carried out. An Intervention. | | (inherited) |
 | Planning and Investment | `Programme` | A coordinated set of projects that together deliver change. | | `hasProject`, `delivers` → Intervention, `hasOutcome`, `hasMilestone`, `hasOption`, `dependsOn` → Programme, `addresses`, `limitedBy` → Condition, `incurs`, `ownedBy` |
 | | `Option` | A candidate way of carrying out a programme or project, appraised against the others. Not the approach itself, which is a strategy. | `status` | `incurs`, `yields` → Benefit, `uses` → Capability, `limitedBy`, `favouredBy`, `changes` → Condition |
@@ -34,7 +33,7 @@ Three rules keep it tight.
 | | `Benefit` | A gain that results from a change. | `amount` | |
 | | `Cost` | What is spent or foregone. | `amount` | |
 | | `Capability` | The ability to do something. It links an investment to the services that go on needing it. | | `realisedBy` → System, `incurs` |
-| | `Condition` | A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which. | | |
+| | `Condition` | A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which. A problem is a condition that hinders an objective. | | `hinders` → Objective |
 | | `Milestone` | A point at which progress is assessed. | `date` | |
 | Delivery | `Project` | A bounded piece of work that produces an output. | | `produces` → Output, `introduces` → System, `hasMilestone`, `hasOption`, `incurs`, `ownedBy` |
 | | `Output` | What a project produces. | | `compliesWith` → Standard |

@@ -19,7 +19,7 @@ the claim that it fails is then out of date.
 
 ## Schema tests
 
-Queries over a schema's own classes (a schema is its own `default:`). `tests/schema/core.test.yaml` holds the core to its three rules: the catalogue of 29 classes in seven concerns, that the
+Queries over a schema's own classes (a schema is its own `default:`). `tests/schema/core.test.yaml` holds the core to its three rules: the catalogue of 28 classes in seven concerns, that the
 core is flat, that it has no relationship types, that it is text only, the eight text properties, the reference names, and that no class is an island. `tests/schema/profiles.test.yaml` runs against
 every profile: each class is described and in a concern, the mixins are abstract, a design is not an actual, every class with a figure says record or forecast, and a relationship type has properties.
 The numbered claims below are the original sketch.
@@ -58,7 +58,7 @@ These run against small models that apply several modules. Each is a test file w
 M1 and M6 are built on the core example, in `examples/core/core.test.yaml`, which also checks that the example is one connected piece. Every
 example is held by `tests/model/coverage.test.yaml` to use every class and property of what it exemplifies; the business case example also runs
 `tests/model/business-case.test.yaml`. M1 is also asked of the whole story: a query for what hinders the objective, written in the core's terms,
-finds the executive's `Problem` and public health's `Inequality` (`examples/brackenshire.test.yaml`). M5 needs no test of its own: `name` is required, so the check in `model-is-sound` enforces it. M1 has also been shown on a toy: one test file, two models, both passing the outcome test.
+finds the executive's `Condition` and public health's `Inequality` (`examples/brackenshire.test.yaml`). M5 needs no test of its own: `name` is required, so the check in `model-is-sound` enforces it. M1 has also been shown on a toy: one test file, two models, both passing the outcome test.
 
 ## Question tests
 

@@ -5,12 +5,12 @@ These pages draw the PHASe schema: the core concern by concern, and each profile
 
 ## The concerns and how they connect
 
-The core has 29 classes under seven concerns. Each box is a concern with its classes. An arrow says that a class in one concern owns a reference to a class in another, and its label names those references. The rounded box, Any element, is for a reference that may start from or point at a class of any concern.
+The core has 28 classes under seven concerns. Each box is a concern with its classes. An arrow says that a class in one concern owns a reference to a class in another, and its label names those references. The rounded box, Any element, is for a reference that may start from or point at a class of any concern.
 
 ```mermaid
 flowchart LR
     c0["<b>Interest</b><br/>Population<br/>Need"]
-    c1["<b>Policy</b><br/>Policy<br/>Objective<br/>Problem<br/>Intervention<br/>Strategy"]
+    c1["<b>Policy</b><br/>Policy<br/>Objective<br/>Intervention<br/>Strategy"]
     c2["<b>Planning and Investment</b><br/>Programme<br/>Option<br/>Outcome<br/>Benefit<br/>Cost<br/>Capability<br/>Condition<br/>Milestone"]
     c3["<b>Delivery</b><br/>Project<br/>Output"]
     c4["<b>Operations</b><br/>Service<br/>Process<br/>System<br/>Staff"]
@@ -18,9 +18,9 @@ flowchart LR
     c6["<b>Evidence and Research</b><br/>Claim<br/>Evidence"]
     c7(["<b>Any element</b>"])
     c1 -->|"addresses"| c0
-    c1 -->|"leadsTo, incurs"| c2
+    c1 -->|"remediates, leadsTo<br/>incurs"| c2
     c2 -->|"hasProject"| c3
-    c2 -->|"delivers"| c1
+    c2 -->|"delivers, hinders"| c1
     c2 -->|"addresses"| c0
     c2 -->|"ownedBy"| c5
     c2 -->|"realisedBy"| c4
@@ -62,7 +62,7 @@ flowchart LR
 | Concern | What it covers | Who looks at it | Classes |
 |---|---|---|---|
 | [Interest](concerns/interest.md) | Whose needs a plan serves. | Sponsors, clinicians, patients, the public | `Population`, `Need` |
-| [Policy](concerns/policy.md) | What is intended and mandated. | Policy owners, legal and regulatory leads | `Policy`, `Objective`, `Problem`, `Intervention`, `Strategy` |
+| [Policy](concerns/policy.md) | What is intended and mandated. | Policy owners, legal and regulatory leads | `Policy`, `Objective`, `Intervention`, `Strategy` |
 | [Planning and Investment](concerns/planning-investment.md) | What is planned, chosen, spent and gained. | Programme boards, finance, investment panels | `Programme`, `Option`, `Outcome`, `Benefit`, `Cost`, `Capability`, `Condition`, `Milestone` |
 | [Delivery](concerns/delivery.md) | The work that carries out change. | Delivery leads, project managers | `Project`, `Output` |
 | [Operations](concerns/operations.md) | What runs day to day. | Operations managers, service owners, technical leads | `Service`, `Process`, `System`, `Staff` |

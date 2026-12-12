@@ -15,21 +15,23 @@ flowchart LR
         Population["Population"]
     end
     subgraph f2["«Concern» Policy"]
-        Problem["Problem"]
         Intervention["Intervention"]
     end
-    subgraph f3["«Concern» Control"]
+    subgraph f3["«Concern» Planning and Investment"]
+        Condition["Condition"]
+    end
+    subgraph f4["«Concern» Control"]
         Measure["Measure"]
     end
     Segment -->|"within"| Population
     Inequality -->|"between"| Population
     PopulationMeasure -->|"of"| Population
     Segment -.->|"is a kind of"| Population
-    Inequality -.->|"is a kind of"| Problem
+    Inequality -.->|"is a kind of"| Condition
     Prevention -.->|"is a kind of"| Intervention
     PopulationMeasure -.->|"is a kind of"| Measure
     classDef outside stroke-dasharray: 4 3
-    class Population,Problem,Intervention,Measure outside
+    class Population,Intervention,Condition,Measure outside
 ```
 
 **How to read it.** A frame groups classes and is titled with its kind in guillemets. A solid arrow is a reference: it is owned by the class at its tail, and its label is the name used in a model. A dashed arrow reads "is a kind of". A class drawn with a dashed border belongs to another page.
@@ -39,7 +41,7 @@ flowchart LR
 | Class | A kind of | What it is | Values | References |
 |---|---|---|---|---|
 | `Segment` | [`Population`](../concerns/interest.md) | A part of a population with something in common that changes what it needs. | `criteria` (text) | `within` → [`Population`](../concerns/interest.md) |
-| `Inequality` | [`Problem`](../concerns/policy.md) | An avoidable gap in health or in care between populations. | `dimension` (text) | `between` → [`Population`](../concerns/interest.md) |
+| `Inequality` | [`Condition`](../concerns/planning-investment.md) | An avoidable gap in health or in care between populations: a condition, and a problem where it hinders an objective. | `dimension` (text) | `between` → [`Population`](../concerns/interest.md) |
 | `Prevention` | [`Intervention`](../concerns/policy.md) | An intervention that stops ill health starting or getting worse. | `level` (one of Primary, Secondary, Tertiary, required) |  |
 | `PopulationMeasure` | [`Measure`](../concerns/control.md), `Time` (mixin) | A measure of a population's health, with its value. | `value` (text)<br/>`unit` (text) | `of` → [`Population`](../concerns/interest.md) |
 

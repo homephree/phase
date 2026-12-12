@@ -2,7 +2,7 @@
 #   gulliver test @phase --tests tests/schema/core.test.yaml
 # They are the design's claims about the core (design/02-core.md): a small executive model, text only, with every link an owned reference.
 id: core
-about: "design/02-core.md; register entries A13, A18, A53, A56, A57, A58, A63, A64"
+about: "design/02-core.md; register entries A13, A18, A53, A56, A57, A58, A63, A64, A67"
 tests:
   - id: everything-extends-element
     covers: [A13]
@@ -21,7 +21,7 @@ tests:
   - id: catalogue
     covers: [A13, A56]
     tags: [catalogue]
-    description: "The core's 29 classes, each in one concern. A class is added here only if an executive would name it on a one-page picture."
+    description: "The core's 28 classes, each in one concern. A class is added here only if an executive would name it on a one-page picture."
     query: |
       SELECT ?concern ?aspect WHERE { ?c gul:package ?concern BIND(REPLACE(STR(?c), "^.*#", "") AS ?aspect) }
     expect:
@@ -30,7 +30,6 @@ tests:
         - [Interest, Need]
         - [Policy, Policy]
         - [Policy, Objective]
-        - [Policy, Problem]
         - [Policy, Intervention]
         - [Policy, Strategy]
         - [Planning and Investment, Programme]
@@ -58,13 +57,12 @@ tests:
   - id: only-a-strategy-extends-another-class
     covers: [A56, A64]
     tags: [structure]
-    description: "The core is flat: two classes are a kind of another. Strategy is a kind of Intervention, and Problem a kind of Condition."
+    description: "The core is flat: one class is a kind of another. Strategy is a kind of Intervention."
     query: |
       SELECT ?kind ?parent WHERE { ?c rdfs:subClassOf ?p . FILTER (?p != default:Element) BIND(REPLACE(STR(?c), "^.*#", "") AS ?kind) BIND(REPLACE(STR(?p), "^.*#", "") AS ?parent) }
     expect:
       rows:
         - [Strategy, Intervention]
-        - [Problem, Condition]
   - id: every-class-has-a-description
     covers: [A18]
     tags: [readability]

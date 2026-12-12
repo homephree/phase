@@ -55,7 +55,9 @@ classes:
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
   - name: Condition
     extends: Element
-    description: "A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which."
+    description: "A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which. A problem is a condition that hinders an objective."
+    properties:
+      - {name: hinders, range: Objective, multivalued: true, description: "An objective it stands in the way of. A condition with this link is a problem."}
   - name: Milestone
     extends: Element
     description: "A point at which progress is assessed."

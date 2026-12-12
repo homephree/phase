@@ -4,6 +4,19 @@ All notable changes to PHASe are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html) (see [design/06-versioning.md](design/06-versioning.md)).
 
+## [0.13.0] - 2026-12-12
+
+`Problem` is retired from the core (A67). This breaks a model that uses it.
+
+### Changed
+
+- Core: `hinders` moves from `Problem` to `Condition`, and `Intervention.remediates` now points at a `Condition`. A problem is a condition that hinders an objective.
+- Population health profile: `Inequality` is a kind of `Condition`.
+
+### Removed
+
+- Core: `Problem`. A model retypes the element as `Condition`; its `hinders` and what `remediates` it are unchanged. The core has 28 classes, and no class in one concern is a kind of a class in another.
+
 ## [0.12.0] - 2026-12-11
 
 The name clashes fixed, the profiles trimmed, and the examples rewritten as one story with a page and a question each (A65, A66). Several changes here break an existing model: see Changed and Removed.
@@ -346,6 +359,7 @@ First version: a design draft, with the tooling around it. Nothing in the design
 
 Requires Gulliver 0.11.0 or later, for `gulliver test`.
 
+[0.13.0]: https://github.com/homephree/phase/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/homephree/phase/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/homephree/phase/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/homephree/phase/compare/v0.10.0...v0.10.1

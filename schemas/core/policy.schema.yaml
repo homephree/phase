@@ -16,17 +16,12 @@ classes:
     description: "A specific result a policy sets out to achieve."
     properties:
       - {name: addresses, range: Need, multivalued: true, description: "A need it is there to meet."}
-  - name: Problem
-    extends: Condition
-    description: "A condition that stands in the way of an objective. Being a condition, it can also limit an option, or be what an option sets out to change."
-    properties:
-      - {name: hinders, range: Objective, multivalued: true, description: "An objective it stands in the way of."}
   - name: Intervention
     extends: Element
     description: "A change made to achieve an objective."
     properties:
       - {name: achieves, range: Objective, multivalued: true, description: "An objective it is to achieve."}
-      - {name: remediates, range: Problem, multivalued: true, description: "A problem it overcomes."}
+      - {name: remediates, range: Condition, multivalued: true, description: "A condition it overcomes: a problem, which is a condition that hinders an objective."}
       - {name: leadsTo, range: Outcome, multivalued: true, description: "A change that results from it, intended or not."}
       - {name: incurs, range: Cost, multivalued: true, description: "A cost it brings."}
   - name: Strategy

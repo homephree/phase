@@ -100,17 +100,17 @@ SELECT ?preferredOption ?benefit ?claim ?pilot ?finding ?strength WHERE { ?e def
 
 </details>
 
-**What stands in the way of the objective? A question asked in the core's terms finds the executive's problem and public health's inequality, without naming a profile.**
+**What stands in the way of the objective? A question asked in the core's terms finds the executive's condition and public health's inequality, without naming a profile.**
 
-| Objective | Kind | Problem |
+| Objective | Kind | Hindered by |
 |---|---|---|
+| First physiotherapy contact within two weeks by 2029 | Condition | Too few physiotherapists in community clinics |
 | First physiotherapy contact within two weeks by 2029 | Inequality | People in the most deprived neighbourhoods wait twice as long for physiotherapy |
-| First physiotherapy contact within two weeks by 2029 | Problem | Too few physiotherapists in community clinics |
 
 <details><summary>The query: test <code>what-stands-in-the-way-of-the-objective</code> in <a href="brackenshire.test.yaml">brackenshire.test.yaml</a></summary>
 
 ```sparql
-SELECT ?objective ?kind ?problem WHERE { ?x default:hinders ?o ; default:name ?problem ; a ?t . ?o default:name ?objective . BIND(REPLACE(STR(?t), "^.*#", "") AS ?kind) }
+SELECT ?objective ?kind ?hinderedBy WHERE { ?x default:hinders ?o ; default:name ?hinderedBy ; a ?t . ?o default:name ?objective . BIND(REPLACE(STR(?t), "^.*#", "") AS ?kind) }
 ```
 
 </details>

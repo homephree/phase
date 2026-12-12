@@ -3,7 +3,7 @@
 
 The joint care programme, as the executive sees it. Brackenshire wants people with a joint problem seen quickly, and has too few physiotherapists. Its programme lets people refer themselves through an online triage, bought not built.
 
-Written in the core alone: one element for each of the 29 core classes, joined into one story, using every core property and reference. Each profile's example imports this one and adds what its specialist sees.
+Written in the core alone: one element for each of the 28 core classes, joined into one story, using every core property and reference. Each profile's example imports this one and adds what its specialist sees.
 
 *Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.*
 
@@ -103,41 +103,40 @@ flowchart LR
     subgraph f0["«Concern» Policy"]
         e0["«Policy»<br/>Brackenshire musculoskeletal care policy"]
         e1["«Objective»<br/>First physiotherapy contact within two weeks by 2029"]
-        e2["«Problem»<br/>Too few physiotherapists in community clinics"]
-        e3["«Strategy»<br/>Self-referral with a digital triage"]
-        e4["«Intervention»<br/>Weekend clinics"]
+        e2["«Strategy»<br/>Self-referral with a digital triage"]
+        e3["«Intervention»<br/>Weekend clinics"]
     end
     subgraph f1["«Concern» Interest"]
-        e5["«Need»<br/>To be seen quickly for a joint problem"]
+        e4["«Need»<br/>To be seen quickly for a joint problem"]
     end
     subgraph f2["«Concern» Planning and Investment"]
-        e6["«Programme»<br/>Brackenshire joint care programme"]
-        e7["«Outcome»<br/>People are seen sooner"]
-        e8["«Cost»<br/>Triage service licence"]
+        e5["«Programme»<br/>Brackenshire joint care programme"]
+        e6["«Outcome»<br/>People are seen sooner"]
+        e7["«Cost»<br/>Triage service licence"]
+        e8["«Condition»<br/>Too few physiotherapists in community clinics"]
     end
     subgraph f3["«Concern» Control"]
         e9["«Measure»<br/>Days from referral to first contact"]
     end
     e0 -->|"sets"| e1
-    e1 -->|"addresses"| e5
-    e2 -->|"hinders"| e1
-    e3 -->|"achieves"| e1
-    e3 -->|"remediates"| e2
-    e3 -->|"leadsTo"| e7
-    e3 -->|"incurs"| e8
-    e4 -->|"remediates"| e2
-    e6 -->|"delivers"| e3
-    e6 -->|"delivers"| e4
+    e1 -->|"addresses"| e4
+    e2 -->|"achieves"| e1
+    e2 -->|"remediates"| e8
+    e2 -->|"leadsTo"| e6
+    e2 -->|"incurs"| e7
+    e3 -->|"remediates"| e8
+    e5 -->|"delivers"| e2
+    e5 -->|"delivers"| e3
+    e8 -->|"hinders"| e1
     e9 -->|"tracks"| e1
     classDef outside stroke-dasharray: 4 3
-    class e5,e6,e7,e8,e9 outside
+    class e4,e5,e6,e7,e8,e9 outside
 ```
 
 | Element | Class | Values | References |
 |---|---|---|---|
 | Brackenshire musculoskeletal care policy | [`Policy`](../../views/concerns/policy.md) |  | `sets` → First physiotherapy contact within two weeks by 2029 |
 | First physiotherapy contact within two weeks by 2029 | [`Objective`](../../views/concerns/policy.md) |  | `addresses` → To be seen quickly for a joint problem |
-| Too few physiotherapists in community clinics | [`Problem`](../../views/concerns/policy.md) |  | `hinders` → First physiotherapy contact within two weeks by 2029 |
 | Self-referral with a digital triage | [`Strategy`](../../views/concerns/policy.md) |  | `achieves` → First physiotherapy contact within two weeks by 2029<br/>`remediates` → Too few physiotherapists in community clinics<br/>`leadsTo` → People are seen sooner<br/>`incurs` → Triage service licence |
 | Weekend clinics | [`Intervention`](../../views/concerns/policy.md) |  | `remediates` → Too few physiotherapists in community clinics |
 
@@ -158,68 +157,73 @@ flowchart LR
         e7["«Cost»<br/>Triage service licence"]
         e8["«Cost»<br/>Programme team"]
         e9["«Capability»<br/>Triage of self-referrals"]
-        e10["«Condition»<br/>Most residents already book appointments online"]
-        e11["«Condition»<br/>Clinic staff have had three new systems in two years"]
-        e12["«Condition»<br/>Clinics take referrals only from a GP"]
-        e13["«Condition»<br/>No new capital before 2028"]
-        e14["«Milestone»<br/>Self-referral open countywide"]
+        e10["«Condition»<br/>Too few physiotherapists in community clinics"]
+        e11["«Condition»<br/>Most residents already book appointments online"]
+        e12["«Condition»<br/>Clinic staff have had three new systems in two years"]
+        e13["«Condition»<br/>Clinics take referrals only from a GP"]
+        e14["«Condition»<br/>No new capital before 2028"]
+        e15["«Milestone»<br/>Self-referral open countywide"]
     end
     subgraph f1["«Concern» Interest"]
-        e15["«Need»<br/>To be seen quickly for a joint problem"]
+        e16["«Need»<br/>To be seen quickly for a joint problem"]
     end
     subgraph f2["«Concern» Policy"]
-        e16["«Strategy»<br/>Self-referral with a digital triage"]
-        e17["«Intervention»<br/>Weekend clinics"]
+        e17["«Objective»<br/>First physiotherapy contact within two weeks by 2029"]
+        e18["«Strategy»<br/>Self-referral with a digital triage"]
+        e19["«Intervention»<br/>Weekend clinics"]
     end
     subgraph f3["«Concern» Delivery"]
-        e18["«Project»<br/>Triage service rollout"]
+        e20["«Project»<br/>Triage service rollout"]
     end
     subgraph f4["«Concern» Operations"]
-        e19["«Service»<br/>Community physiotherapy"]
-        e20["«System»<br/>Online triage service"]
+        e21["«Service»<br/>Community physiotherapy"]
+        e22["«System»<br/>Online triage service"]
     end
     subgraph f5["«Concern» Control"]
-        e21["«Decision»<br/>Buy the triage service"]
-        e22["«Owner»<br/>Director of community services"]
+        e23["«Decision»<br/>Buy the triage service"]
+        e24["«Owner»<br/>Director of community services"]
     end
     subgraph f6["«Concern» Evidence and Research"]
-        e23["«Claim»<br/>Self-referral reduces GP appointments"]
+        e25["«Claim»<br/>Self-referral reduces GP appointments"]
     end
-    e16 -->|"leadsTo"| e4
-    e16 -->|"incurs"| e7
-    e0 -->|"hasProject"| e18
-    e0 -->|"delivers"| e16
-    e0 -->|"delivers"| e17
+    e18 -->|"remediates"| e10
+    e18 -->|"leadsTo"| e4
+    e18 -->|"incurs"| e7
+    e19 -->|"remediates"| e10
+    e0 -->|"hasProject"| e20
+    e0 -->|"delivers"| e18
+    e0 -->|"delivers"| e19
     e0 -->|"hasOutcome"| e4
-    e0 -->|"hasMilestone"| e14
+    e0 -->|"hasMilestone"| e15
     e0 -->|"hasOption"| e2
     e0 -->|"hasOption"| e3
     e0 -->|"dependsOn"| e1
-    e0 -->|"addresses"| e15
-    e0 -->|"limitedBy"| e13
+    e0 -->|"addresses"| e16
+    e0 -->|"limitedBy"| e14
     e0 -->|"incurs"| e8
-    e0 -->|"ownedBy"| e22
+    e0 -->|"ownedBy"| e24
     e2 -->|"incurs"| e7
     e2 -->|"yields"| e6
     e2 -->|"uses"| e9
-    e2 -->|"limitedBy"| e11
-    e2 -->|"limitedBy"| e13
-    e2 -->|"favouredBy"| e10
-    e2 -->|"changes"| e12
+    e2 -->|"limitedBy"| e12
+    e2 -->|"limitedBy"| e14
+    e2 -->|"favouredBy"| e11
+    e2 -->|"changes"| e13
     e4 -->|"leadsTo"| e5
     e4 -->|"yields"| e6
-    e6 -->|"evidencedBy"| e23
-    e9 -->|"realisedBy"| e20
+    e6 -->|"evidencedBy"| e25
+    e9 -->|"realisedBy"| e22
     e9 -->|"incurs"| e7
-    e18 -->|"hasMilestone"| e14
-    e18 -->|"hasOption"| e2
-    e18 -->|"incurs"| e8
-    e19 -->|"requires"| e9
-    e19 -->|"incurs"| e7
-    e20 -->|"incurs"| e7
-    e21 -->|"decidesOn"| e2
+    e10 -->|"hinders"| e17
+    e20 -->|"hasMilestone"| e15
+    e20 -->|"hasOption"| e2
+    e20 -->|"incurs"| e8
+    e21 -->|"requires"| e9
+    e21 -->|"incurs"| e7
+    e22 -->|"incurs"| e7
+    e23 -->|"decidesOn"| e2
     classDef outside stroke-dasharray: 4 3
-    class e15,e16,e17,e18,e19,e20,e21,e22,e23 outside
+    class e16,e17,e18,e19,e20,e21,e22,e23,e24,e25 outside
 ```
 
 | Element | Class | Values | References |
@@ -234,6 +238,7 @@ flowchart LR
 | Triage service licence | [`Cost`](../../views/concerns/planning-investment.md) | `amount`: £80,000 a year |  |
 | Programme team | [`Cost`](../../views/concerns/planning-investment.md) | `amount`: £250,000 over two years |  |
 | Triage of self-referrals | [`Capability`](../../views/concerns/planning-investment.md) |  | `realisedBy` → Online triage service<br/>`incurs` → Triage service licence |
+| Too few physiotherapists in community clinics | [`Condition`](../../views/concerns/planning-investment.md) |  | `hinders` → First physiotherapy contact within two weeks by 2029 |
 | Most residents already book appointments online | [`Condition`](../../views/concerns/planning-investment.md) |  |  |
 | Clinic staff have had three new systems in two years | [`Condition`](../../views/concerns/planning-investment.md) |  |  |
 | Clinics take referrals only from a GP | [`Condition`](../../views/concerns/planning-investment.md) |  |  |

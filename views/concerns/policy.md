@@ -10,7 +10,6 @@ flowchart LR
     subgraph f0["«Concern» Policy"]
         Policy["Policy"]
         Objective["Objective"]
-        Problem["Problem"]
         Intervention["Intervention"]
         Strategy["Strategy"]
     end
@@ -25,13 +24,12 @@ flowchart LR
     end
     Policy -->|"sets"| Objective
     Objective -->|"addresses"| Need
-    Problem -->|"hinders"| Objective
     Intervention -->|"achieves"| Objective
-    Intervention -->|"remediates"| Problem
+    Intervention -->|"remediates"| Condition
     Intervention -->|"leadsTo"| Outcome
     Intervention -->|"incurs"| Cost
     Programme -->|"delivers"| Intervention
-    Problem -.->|"is a kind of"| Condition
+    Condition -->|"hinders"| Objective
     Strategy -.->|"is a kind of"| Intervention
     classDef outside stroke-dasharray: 4 3
     class Need,Programme,Outcome,Cost,Condition outside
@@ -45,8 +43,7 @@ flowchart LR
 |---|---|---|---|
 | `Policy` | A stated intent or mandate of government or of a body. |  | `sets` → `Objective` |
 | `Objective` | A specific result a policy sets out to achieve. |  | `addresses` → [`Need`](interest.md) |
-| `Problem` | A condition that stands in the way of an objective. Being a condition, it can also limit an option, or be what an option sets out to change. A kind of [`Condition`](planning-investment.md). |  | `hinders` → `Objective` |
-| `Intervention` | A change made to achieve an objective. |  | `achieves` → `Objective`<br/>`remediates` → `Problem`<br/>`leadsTo` → [`Outcome`](planning-investment.md)<br/>`incurs` → [`Cost`](planning-investment.md) |
+| `Intervention` | A change made to achieve an objective. |  | `achieves` → `Objective`<br/>`remediates` → [`Condition`](planning-investment.md)<br/>`leadsTo` → [`Outcome`](planning-investment.md)<br/>`incurs` → [`Cost`](planning-investment.md) |
 | `Strategy` | The standing approach to achieving objectives: what will be done and why, whichever way it is carried out. The candidate ways of carrying it out are options. A kind of `Intervention`. |  |  |
 
 Every class is also an `Element`, so it has a `name`, may have a `description`, and may be `evidencedBy` a `Claim` ([overview](../README.md#every-class-is-an-element)).
@@ -56,6 +53,7 @@ Every class is also an `Element`, so it has a `name`, may have a `description`, 
 | From | Reference | To |
 |---|---|---|
 | [`Programme`](planning-investment.md) | `delivers` | `Intervention` |
+| [`Condition`](planning-investment.md) | `hinders` | `Objective` |
 
 ## Profile classes of these kinds
 
@@ -64,6 +62,5 @@ A profile class is a kind of a core class, so it can be used wherever that class
 | Core class | Profile classes |
 |---|---|
 | `Objective` | [`BusinessCaseObjective`](../profiles/phase-business-case.md) |
-| `Problem` | [`Inequality`](../profiles/phase-population-health.md) |
 | `Intervention` | [`PolicyLever`](../profiles/phase-policy-lab.md), [`Pilot`](../profiles/phase-policy-lab.md), [`Prevention`](../profiles/phase-population-health.md) |
 | `Strategy` | [`SourcingStrategy`](../profiles/phase-commercial.md) |

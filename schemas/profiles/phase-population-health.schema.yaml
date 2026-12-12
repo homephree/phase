@@ -14,8 +14,8 @@ classes:
       - {name: within, range: "phase:Population", description: "The population it is a part of."}
       - {name: criteria, range: string, description: "What its members have in common."}
   - name: Inequality
-    extends: "phase:Problem"
-    description: "An avoidable gap in health or in care between populations."
+    extends: "phase:Condition"
+    description: "An avoidable gap in health or in care between populations: a condition, and a problem where it hinders an objective."
     properties:
       - {name: between, range: "phase:Population", multivalued: true, description: "The populations the gap is between."}
       - {name: dimension, range: string, description: "What differs: deprivation, ethnicity, age, place."}

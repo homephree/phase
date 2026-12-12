@@ -1,5 +1,5 @@
 # The joint care programme, as the executive sees it. Brackenshire wants people with a joint problem seen quickly, and has too few physiotherapists. Its programme lets people refer themselves through an online triage, bought not built.
-# Written in the core alone: one element for each of the 29 core classes, joined into one story, using every core property and reference. Each profile's example imports this one and adds what its specialist sees.
+# Written in the core alone: one element for each of the 28 core classes, joined into one story, using every core property and reference. Each profile's example imports this one and adds what its specialist sees.
 # Everything here is made up: the places, the bodies, the people and the figures. Any resemblance to a real organisation is coincidence.
 id: example-core
 schemas:
@@ -24,10 +24,6 @@ elements:
     type: Objective
     properties: {name: "First physiotherapy contact within two weeks by 2029"}
     references: {addresses: [need]}
-  - id: problem
-    type: Problem
-    properties: {name: "Too few physiotherapists in community clinics"}
-    references: {hinders: [objective]}
   - id: strategy
     type: Strategy
     properties: {name: "Self-referral with a digital triage"}
@@ -89,6 +85,10 @@ elements:
     type: Capability
     properties: {name: "Triage of self-referrals"}
     references: {realisedBy: [system], incurs: [cost-licence]}
+  - id: problem
+    type: Condition
+    properties: {name: "Too few physiotherapists in community clinics"}
+    references: {hinders: [objective]}
   - id: condition-online
     type: Condition
     properties: {name: "Most residents already book appointments online"}

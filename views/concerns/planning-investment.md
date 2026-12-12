@@ -21,7 +21,7 @@ flowchart LR
         Need["Need"]
     end
     subgraph f2["«Concern» Policy"]
-        Problem["Problem"]
+        Objective["Objective"]
         Intervention["Intervention"]
     end
     subgraph f3["«Concern» Delivery"]
@@ -34,6 +34,7 @@ flowchart LR
     subgraph f5["«Concern» Control"]
         Owner["Owner"]
     end
+    Intervention -->|"remediates"| Condition
     Intervention -->|"leadsTo"| Outcome
     Intervention -->|"incurs"| Cost
     Programme -->|"hasProject"| Project
@@ -54,15 +55,15 @@ flowchart LR
     Outcome -->|"yields"| Benefit
     Capability -->|"realisedBy"| System
     Capability -->|"incurs"| Cost
+    Condition -->|"hinders"| Objective
     Project -->|"hasMilestone"| Milestone
     Project -->|"hasOption"| Option
     Project -->|"incurs"| Cost
     Service -->|"requires"| Capability
     Service -->|"incurs"| Cost
     System -->|"incurs"| Cost
-    Problem -.->|"is a kind of"| Condition
     classDef outside stroke-dasharray: 4 3
-    class Need,Problem,Intervention,Project,Service,System,Owner outside
+    class Need,Objective,Intervention,Project,Service,System,Owner outside
 ```
 
 **How to read it.** A frame groups classes and is titled with its kind in guillemets. A solid arrow is a reference: it is owned by the class at its tail, and its label is the name used in a model. A dashed arrow reads "is a kind of". A class drawn with a dashed border belongs to another page.
@@ -77,7 +78,7 @@ flowchart LR
 | `Benefit` | A gain that results from a change. | `amount` (text) |  |
 | `Cost` | What is spent or foregone. | `amount` (text) |  |
 | `Capability` | The ability to do something. It links an investment to the services that go on needing it: an option builds or relies on it, a service requires it, a system realises it. |  | `realisedBy` → [`System`](operations.md)<br/>`incurs` → `Cost` |
-| `Condition` | A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which. |  |  |
+| `Condition` | A fact about the setting that bears on what can be done. It may help one option and hinder another: the link says which. A problem is a condition that hinders an objective. |  | `hinders` → [`Objective`](policy.md) |
 | `Milestone` | A point at which progress is assessed. | `date` (text) |  |
 
 Every class is also an `Element`, so it has a `name`, may have a `description`, and may be `evidencedBy` a `Claim` ([overview](../README.md#every-class-is-an-element)).
@@ -86,6 +87,7 @@ Every class is also an `Element`, so it has a `name`, may have a `description`, 
 
 | From | Reference | To |
 |---|---|---|
+| [`Intervention`](policy.md) | `remediates` | `Condition` |
 | [`Intervention`](policy.md) | `leadsTo` | `Outcome` |
 | [`Intervention`](policy.md) | `incurs` | `Cost` |
 | [`Project`](delivery.md) | `hasMilestone` | `Milestone` |
@@ -104,5 +106,5 @@ A profile class is a kind of a core class, so it can be used wherever that class
 | `Outcome` | [`UnintendedConsequence`](../profiles/phase-policy-lab.md) |
 | `Benefit` | [`FinancialBenefit`](../profiles/phase-finance.md) |
 | `Cost` | [`BacklogMaintenance`](../profiles/phase-estates.md), [`CostLine`](../profiles/phase-finance.md), [`Contingency`](../profiles/phase-finance.md) |
-| `Condition` | [`Budget`](../profiles/phase-finance.md) |
+| `Condition` | [`Budget`](../profiles/phase-finance.md), [`Inequality`](../profiles/phase-population-health.md) |
 | `Milestone` | [`Gateway`](../profiles/phase-portfolio.md) |

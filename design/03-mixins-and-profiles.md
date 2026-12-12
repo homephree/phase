@@ -49,7 +49,7 @@ A profile adds what a specialist needs to judge a strategic prospect: crisp and 
 | `phase-clinical` | clinical | `CarePathway`, `CarePathwayActual` (Process); `ClinicalService` (Service); `ClinicalGuideline` (Standard); `ClinicalHazard` (Risk) |
 | `phase-research` | research | `Study` (Project); `Finding` (Evidence) |
 | `phase-workforce` | workforce and organisation | `Organisation` (Owner); `Role`, `Post` (Staff) |
-| `phase-population-health` | population health | `Segment` (Population); `Inequality` (Problem); `Prevention` (Intervention); `PopulationMeasure` (Measure) |
+| `phase-population-health` | population health | `Segment` (Population); `Inequality` (Condition); `Prevention` (Intervention); `PopulationMeasure` (Measure) |
 | `phase-portfolio` | portfolio and delivery | `Portfolio`, `Stage` (Element); `Gateway` (Milestone) |
 | `phase-estates` | estates and infrastructure | `Site`, `Facility` (Element); `CapitalScheme` (Project); `BacklogMaintenance` (Cost) |
 
